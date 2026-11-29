@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro"
+import ServicesTabs from "../components/ServicesTabs.astro"
+import Process from "../components/Process.astro"
+import Head from "../components/Head.astro"
+import ExampleCard from "../components/ExampleCard.astro"
+import Arrow from "../components/Arrow.astro"
+import { hero, emailJob, bookCall, examples } from "../content"
+---
+<Base title="UVX · Office jobs off your desk" description="Quote follow-ups, overdue invoices, missing documents and the Monday numbers, set up in your tools. Nothing reaches a customer until your team approves it.">
+  <section class="lx-hero">
+    <h1 class="lx-h1 lx-serif lx-in">{hero.title}</h1>
+    <p class="lx-lede lx-in" style="animation-delay:80ms">{hero.lede}</p>
+    <div class="lx-actions lx-in" style="animation-delay:140ms">
+      <a href={emailJob.href} class="lx-btn">{emailJob.label}</a>
+      <a href={bookCall.href} class="lx-btn lx-btn-soft" target="_blank" rel="noopener">{bookCall.label}</a>
+    </div>
+    <p class="lx-hero-note lx-in" style="animation-delay:180ms">{hero.note}</p>
+    <div class="lx-field uvx-dark lx-hero-vis uvx-hero-vis lx-in" role="img" aria-label="Three drafts waiting for a team member to approve them">
+      <span class="uvx-label">Waiting for your OK</span>
+      <div class="uvx-queue"><i></i><span><b>Quote for Delgado Supply</b><small>Quiet for 2 days · follow-up drafted</small></span><span class="uvx-ok">Approve</span></div>
+      <div class="uvx-queue"><i></i><span><b>Invoice #1042</b><small>34 days overdue · reminder drafted</small></span><span class="uvx-ok">Approve</span></div>
+      <div class="uvx-queue"><i></i><span><b>Monday numbers</b><small>Sent to you at 7:00 am</small></span><span class="uvx-ok">Read</span></div>
+      <span class="uvx-fine">Illustration. Names are made up.</span>
+    </div>
+  </section>
+
+  <ServicesTabs kicker="What I set up" title="One office job at a time." />
+  <Process kicker="How it works" title="Live in about two weeks." />
+
+  <section class="lx-section" id="examples">
+    <Head kicker="Examples" title="See it run before you pay." sub="Made-up companies, real test runs. Open one and read the drafts it wrote." />
+    <div class="lx-cases">
+      {examples.slice(0, 2).map((ex) => <ExampleCard ex={ex} />)}
+    </div>
+    <div class="lx-more"><a href="/examples/" class="lx-btn lx-btn-soft">All examples <Arrow size={12} /></a></div>
+  </section>
+</Base>

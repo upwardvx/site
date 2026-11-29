@@ -1,0 +1,64 @@
+---
+import Arrow from "./Arrow.astro"
+import DotMark from "./DotMark.astro"
+import Head from "./Head.astro"
+import { services } from "../content"
+const { kicker, title } = Astro.props
+---
+<section class="lx-section" id="services" data-tabs>
+  <Head kicker={kicker} title={title} />
+  <div class="lx-svc lx-rv">
+    <div class="lx-svc-tabs" role="tablist" aria-label="Services" aria-orientation="vertical">
+      {services.map((s, i) => (
+        <button type="button" role="tab" id={`svc-tab-${i}`} aria-controls={`svc-panel-${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} class="lx-svc-tab">
+          <span class="lx-svc-n">{String(i + 1).padStart(2, "0")}</span>
+          <span class="lx-svc-t"><b>{s.name}</b><small><span>{s.promise}</span></small></span>
+          <Arrow size={13} />
+        </button>
+      ))}
+    </div>
+    <div>
+      {services.map((s, i) => (
+        <div class="lx-svc-panel" role="tabpanel" id={`svc-panel-${i}`} aria-labelledby={`svc-tab-${i}`} data-on={i === 0 ? "" : undefined}>
+          <div class="lx-field uvx-dark lx-svc-img">
+            <div class="lx-flow">
+              {s.flow.map((n, j) => (
+                <Fragment>
+                  <span class="lx-node" style={`animation-delay:${j * 90}ms`}><i></i>{n}</span>
+                  {j < s.flow.length - 1 && <span class="lx-wire" style={`animation-delay:${j * 0.45}s`}><b></b></span>}
+                </Fragment>
+              ))}
+            </div>
+          </div>
+          <ul class="lx-svc-points">
+            {s.points.map((p) => (<li><DotMark size={12} />{p}</li>))}
+          </ul>
+          <a class="lx-link" href={`/services/${s.slug}/`}>Take a closer look at {s.name.toLowerCase()} <Arrow size={12} /></a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-tabs]")) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')]
+    const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')]
+    const pick = (n: number, focus = false) => {
+      tabs.forEach((t, i) => {
+        t.setAttribute("aria-selected", String(i === n))
+        t.tabIndex = i === n ? 0 : -1
+      })
+      panels.forEach((p, i) => (i === n ? p.setAttribute("data-on", "") : p.removeAttribute("data-on")))
+      if (focus) tabs[n].focus()
+    }
+    tabs.forEach((t, i) => t.addEventListener("click", () => pick(i)))
+    root.querySelector('[role="tablist"]')?.addEventListener("keydown", (e) => {
+      const k = (e as KeyboardEvent).key
+      const dir = k === "ArrowDown" || k === "ArrowRight" ? 1 : k === "ArrowUp" || k === "ArrowLeft" ? -1 : 0
+      if (!dir) return
+      e.preventDefault()
+      const cur = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true")
+      pick((cur + dir + tabs.length) % tabs.length, true)
+    })
+  }
+</script>

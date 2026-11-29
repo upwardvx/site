@@ -1,0 +1,16 @@
+---
+import { cta, emailJob, bookCall, EMAIL } from "../content"
+---
+<section class="lx-cta-wrap" id="contact">
+  <div class="lx-field uvx-dark lx-cta lx-rv">
+    <div class="lx-cta-in">
+      <h2 class="lx-serif">{cta.title}</h2>
+      <p>{cta.subtitle}</p>
+      <div class="lx-actions">
+        <a href={emailJob.href} class="lx-btn lx-btn-light">{emailJob.label}</a>
+        <a href={bookCall.href} class="lx-btn lx-btn-ghost" target="_blank" rel="noopener">{bookCall.label}</a>
+      </div>
+      <small><a href={"mailto:" + EMAIL}>{EMAIL}</a></small>
+    </div>
+  </div>
+</section>

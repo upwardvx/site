@@ -2,8 +2,11 @@ services:
   - type: web
     name: upwardvx-site
     runtime: static
-    buildCommand: ""
-    staticPublishPath: ./public
+    buildCommand: cd web && npm ci && npm run build
+    staticPublishPath: ./web/dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
     pullRequestPreviewsEnabled: true
     headers:
       - path: /*

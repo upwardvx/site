@@ -1,0 +1,8 @@
+---
+const { kicker, title, sub, align = "center" } = Astro.props
+---
+<div class={"lx-head lx-rv" + (align === "left" ? " lx-head-left" : "")}>
+  {kicker && <span class="lx-pill">{kicker}</span>}
+  <h2 class="lx-h2 lx-serif">{title}</h2>
+  {sub && <p class="lx-lede">{sub}</p>}
+</div>

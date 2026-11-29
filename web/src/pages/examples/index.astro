@@ -1,0 +1,14 @@
+---
+import Base from "../../layouts/Base.astro"
+import ExampleCard from "../../components/ExampleCard.astro"
+import { examples } from "../../content"
+---
+<Base title="Examples · UVX" description="Made-up companies with real test runs. Read the drafts each job wrote and the checks they passed.">
+  <section class="lx-hero lx-hero-cases">
+    <h1 class="lx-h1 lx-serif lx-in">See it run on made-up&nbsp;companies.</h1>
+    <p class="lx-lede lx-in" style="animation-delay:80ms">Each example is a made-up business with a real test run. Open one to read the drafts it wrote and the checks they&nbsp;passed.</p>
+  </section>
+  <div class="lx-cases lx-cases-3" style="margin-top:clamp(36px,5cqw,64px)">
+    {examples.map((ex) => <ExampleCard ex={ex} />)}
+  </div>
+</Base>

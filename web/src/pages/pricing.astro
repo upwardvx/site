@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro"
+import Head from "../components/Head.astro"
+import Faq from "../components/Faq.astro"
+import { pricing } from "../content"
+---
+<Base title="Pricing · UVX" description="$1,500 to set up a job, $500 a month to look after up to three, and no markup on software.">
+  <section class="lx-hero lx-hero-cases">
+    <h1 class="lx-h1 lx-serif lx-in">What it&nbsp;costs.</h1>
+    <p class="lx-lede lx-in" style="animation-delay:80ms">One price to set up each job, one monthly fee to look after it, and no markup on software. All prices are plus any&nbsp;tax.</p>
+  </section>
+  <div class="uvx-tiles lx-in" style="animation-delay:140ms">
+    {pricing.tiles.map((t) => (<div class="uvx-tile"><span class="lx-num">{t.value}</span><p>{t.label}</p><small>{t.note}</small></div>))}
+  </div>
+  <p class="uvx-after">Not sure which job to start with? The <a href="/services/hand-off-plan/">hand-off plan</a> is $1,500 and counts toward your first&nbsp;build.</p>
+  <div class="lx-prose">
+    {pricing.sections.map((sec) => (
+      <section class="lx-prose-sec lx-rv">
+        <span class="lx-pill">{sec.label}</span>
+        <p class="lx-prose-lead lx-serif">{sec.lead}</p>
+        {sec.body && <p class="lx-prose-body">{sec.body}</p>}
+      </section>
+    ))}
+  </div>
+  <section class="lx-section" id="faq">
+    <Head kicker="Questions" title="Before you email." />
+    <Faq items={pricing.faq} />
+  </section>
+</Base>

@@ -1,0 +1,107 @@
+/* UVX additions to the template. Grey preview: no theme yet. */
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/figtree";
+
+html,body{margin:0;background:#f8fafa}
+html[data-theme=dark],html[data-theme=dark] body{background:#0f1213}
+.lx-root{--lx-serif:"Newsreader Variable","Newsreader",Georgia,serif;--lx-sans:"Figtree Variable","Figtree",ui-sans-serif,system-ui,sans-serif;--lx-max:1120px;min-height:100svh}
+.lx-h1,.lx-h2,.lx-lede,.lx-prose-lead,.lx-proc-lead{text-wrap:balance}
+.lx-lede,.lx-prose-body,.uvx-row-promise{text-wrap:pretty}
+
+/* flat pictures in place of the WebGL fields */
+.lx-field{background:var(--lx-soft2)}
+.uvx-dark{background:#2b3134;color:#fff}
+.lx-root[data-theme=dark] .uvx-dark{background:#1d2225}
+.uvx-label{position:absolute;left:16px;top:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+
+/* hero picture: a mock approval queue */
+.uvx-hero-vis{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:56px 16px 48px;cursor:default}
+.uvx-queue{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:min(560px,100%);padding:14px 16px;border-radius:14px;background:rgba(14,16,18,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);text-align:left}
+.uvx-queue i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.85}
+.uvx-queue b{display:block;font-size:14px;font-weight:500}
+.uvx-queue small{display:block;font-size:12px;opacity:.65}
+.uvx-queue span.uvx-ok{font-size:12px;padding:6px 10px;border-radius:8px;background:#eef1f2;color:#111618;white-space:nowrap}
+.uvx-hero-vis .uvx-fine{position:absolute;right:16px;bottom:12px;font-size:11px;opacity:.55}
+.lx-hero-note{margin-top:16px;font-size:13px;color:var(--lx-muted)}
+
+/* services tabs: link out from the panel */
+.lx-svc-panel .lx-link{align-self:flex-start;margin:10px 4px 0}
+html.js .lx-svc-panel:not([data-on]){display:none}
+html:not(.js) .lx-svc-t small{grid-template-rows:1fr;opacity:.72;margin-top:8px}
+html.js .lx-proc-panel:not([data-on]){display:none}
+html:not(.js) .lx-proc-panel+.lx-proc-panel{margin-top:6px}
+html:not(.js) .lx-nav .lx-drawer{max-height:none;opacity:1}
+
+/* metic-style service rows */
+.uvx-rows{border-top:1px solid var(--lx-line)}
+.uvx-row{display:grid;grid-template-columns:56px minmax(0,1.1fr) minmax(0,1.4fr) auto auto;align-items:center;gap:24px;padding:26px 8px;border-bottom:1px solid var(--lx-line);transition:background-color .3s}
+.uvx-row:hover{background:var(--lx-soft)}
+.uvx-row-n{font-size:13px;color:var(--lx-muted);font-variant-numeric:tabular-nums}
+.uvx-row-name{font-family:var(--lx-serif);font-size:clamp(24px,2.6cqw,32px);letter-spacing:-.02em;line-height:1.1}
+.uvx-row-promise{font-size:14px;line-height:1.55;color:var(--lx-ink2)}
+.uvx-row-price{font-size:14px;color:var(--lx-muted);white-space:nowrap}
+.uvx-row-go{display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+.uvx-row-go svg{transition:transform .3s}
+.uvx-row:hover .uvx-row-go svg{transform:translateX(3px)}
+.uvx-after{margin-top:28px;text-align:center;font-size:14px;color:var(--lx-muted)}
+.uvx-after a{color:var(--lx-ink);border-bottom:1px solid var(--lx-line)}
+
+/* example cards: name in place of a client logo */
+.uvx-case-name{font-family:var(--lx-serif);font-size:clamp(24px,2.6cqw,32px);letter-spacing:-.02em;color:var(--lx-ink);text-align:center;padding:0 20px}
+.lx-cases-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* detail pages */
+.lx-banner.uvx-dark .lx-banner-copy{right:20%}
+.uvx-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.uvx-meta a,.uvx-meta span{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:10px;background:var(--lx-soft);font-size:13px;color:var(--lx-ink2)}
+.uvx-meta a:hover{background:var(--lx-soft2)}
+.uvx-demo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:260px;margin-top:18px;padding:32px 20px;border-radius:18px;border:1.5px dashed color-mix(in oklab,var(--lx-ink) 22%,transparent);text-align:center;color:var(--lx-muted);font-size:14px}
+.uvx-statstr{display:block;font-family:var(--lx-serif);font-size:clamp(28px,3.4cqw,40px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* pricing tiles */
+.uvx-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:clamp(36px,5cqw,56px)}
+.uvx-tile{background:var(--lx-soft);border-radius:18px;padding:clamp(24px,3.4cqw,40px) 22px;text-align:center}
+.uvx-tile .lx-num{font-size:clamp(36px,4.4cqw,54px)}
+.uvx-tile p{margin-top:12px;font-size:14px;color:var(--lx-ink2)}
+.uvx-tile small{display:block;margin-top:6px;font-size:12.5px;color:var(--lx-muted)}
+
+/* faq with native details, so it reads without JavaScript */
+.lx-faq details{border-radius:16px;background:var(--lx-soft);transition:background-color .3s}
+.lx-faq details[open]{background:var(--lx-soft2)}
+.lx-faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 22px;font-size:16px;font-weight:500;letter-spacing:-.01em;cursor:pointer;list-style:none}
+.lx-faq summary::-webkit-details-marker{display:none}
+.lx-faq summary i{position:relative;flex:none;width:28px;height:28px;border-radius:8px;background:var(--lx-card);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.lx-faq summary i::before,.lx-faq summary i::after{content:"";position:absolute;left:9px;right:9px;top:13.25px;height:1.5px;background:var(--lx-ink);border-radius:2px}
+.lx-faq summary i::after{transform:rotate(90deg);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.lx-faq details[open] summary i{transform:rotate(180deg)}
+.lx-faq details[open] summary i::after{transform:rotate(0deg)}
+.lx-faq details p{padding:0 22px 22px;max-width:62ch;color:var(--lx-muted);font-size:14.5px;line-height:1.65}
+
+/* about */
+.uvx-about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5cqw,72px);align-items:start;margin-top:clamp(36px,5cqw,64px)}
+.uvx-about img{width:100%;height:auto;border-radius:18px;filter:grayscale(1)}
+.uvx-about .lx-prose{padding-top:0;margin:0}
+
+/* booking and email buttons in the CTA band */
+.lx-cta .lx-actions{margin-top:28px}
+.lx-cta .lx-btn{margin-top:0}
+.lx-btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.lx-cta small a{border-bottom:1px solid rgba(255,255,255,.35)}
+
+@container lx (max-width:860px){
+.uvx-row{grid-template-columns:40px minmax(0,1fr) auto;gap:6px 16px}
+.uvx-row-promise{grid-column:2/-1;grid-row:2}
+.uvx-row-price{grid-column:2;grid-row:3}
+.uvx-row-go{grid-column:3;grid-row:3;justify-self:end}
+.uvx-row-n{grid-row:1}
+.uvx-row-name{grid-column:2/-1}
+}
+@container lx (max-width:720px){
+.uvx-tiles{grid-template-columns:1fr}
+.uvx-about{grid-template-columns:1fr}
+.uvx-about img{max-width:280px}
+.lx-cases-3{grid-template-columns:minmax(0,1fr)}
+.uvx-hero-vis{height:auto;min-height:0;padding:44px 12px 40px}
+.uvx-queue{gap:10px;padding:12px}
+.lx-banner.uvx-dark .lx-banner-copy{right:20px}
+}

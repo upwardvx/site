@@ -1,0 +1,15 @@
+---
+import Arrow from "./Arrow.astro"
+import DotMark from "./DotMark.astro"
+const { ex } = Astro.props
+---
+<a href={`/examples/${ex.id}/`} class="lx-case lx-rv">
+  <span class="lx-field lx-case-img">
+    <span class="lx-case-tag">{ex.tag}</span>
+    <span class="uvx-case-name">{ex.name}</span>
+  </span>
+  <span class="lx-case-text">
+    <span class="lx-case-sum">{ex.summary}</span>
+    <span class="lx-case-foot"><span>See the example <Arrow size={12} /></span><DotMark size={14} /></span>
+  </span>
+</a>
