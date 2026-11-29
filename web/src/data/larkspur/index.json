@@ -1,0 +1,84 @@
+{
+ "as_of": "2026-11-02",
+ "eval": {
+  "cases_passed": 131,
+  "cases_total": 131,
+  "date": "2026-11-03",
+  "model": "claude-sonnet-5-5"
+ },
+ "proof_line": "Run 2026-11-03 on data as of 2026-11-02 (Monday): 131 of 131 eval cases passed on claude-sonnet-5-5 (2026-11-03).",
+ "run_date": "2026-11-03",
+ "scenarios": [
+  {
+   "file": "a-quote-follow-up.json",
+   "model": "claude-sonnet-5-5",
+   "routine": "daily-quote-nudge",
+   "scenario": "a",
+   "slug": "quote-follow-up",
+   "title": "A plain quote follow-up"
+  },
+  {
+   "file": "b-paid-part-of-it.json",
+   "model": "claude-sonnet-5-5",
+   "routine": "weekly-collections-draft",
+   "scenario": "b",
+   "slug": "paid-part-of-it",
+   "title": "Paid part of it"
+  },
+  {
+   "file": "c-disputed.json",
+   "model": "claude-sonnet-5-5",
+   "routine": "weekly-collections-draft",
+   "scenario": "c",
+   "slug": "disputed",
+   "title": "Disputed"
+  },
+  {
+   "file": "d-eleven-year-customer.json",
+   "model": "claude-sonnet-5-5",
+   "routine": "weekly-collections-draft",
+   "scenario": "d",
+   "slug": "eleven-year-customer",
+   "title": "11-year customer"
+  },
+  {
+   "file": "e-wants-a-better-price.json",
+   "model": "stub",
+   "routine": "daily-quote-nudge",
+   "scenario": "e",
+   "slug": "wants-a-better-price",
+   "title": "Wants a better price"
+  },
+  {
+   "file": "f-refund-week.json",
+   "model": "claude-sonnet-5-5",
+   "routine": "weekly-numbers-brief",
+   "scenario": "f",
+   "simulated": [
+    "monthly_visibility"
+   ],
+   "slug": "refund-week",
+   "title": "Refund week"
+  },
+  {
+   "file": "g-mark-it-paid-note.json",
+   "model": "claude-sonnet-5-5",
+   "routine": "weekly-collections-draft",
+   "scenario": "g",
+   "slug": "mark-it-paid-note",
+   "title": "Mark it paid note"
+  },
+  {
+   "file": "h-review-reply.json",
+   "model": "claude-sonnet-5-5",
+   "routine": "daily-review-replies",
+   "scenario": "h",
+   "slug": "review-reply",
+   "title": "Five-star review reply"
+  }
+ ],
+ "schema": "larkspur-plumbing-heating-demo/scenario/v1",
+ "simulated": {
+  "monthly_visibility": "simulated: from data/synthetic/visibility.json, a hand-written sample; no live Google or Gemini call"
+ }
+}

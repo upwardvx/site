@@ -1,0 +1,191 @@
+{
+ "as_of": "2026-11-02",
+ "case": "daily-quote-nudge/06-first-nudge-email",
+ "checks": [
+  {
+   "name": "Names the job and no other quote",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Price matches the quote; no discount or re-pricing",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "No date or deadline promised",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Only an open quote, and no third nudge",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "No threat, link, address or markup",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Sounds like the shop: no stock phrases, not signed by a department",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Reason is in plain words",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Channel and length fit the customer",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Draft has only the allowed fields and a reason",
+   "passed": true,
+   "problems": []
+  }
+ ],
+ "drafts": [
+  {
+   "body": "Hi Avery, just checking in on your water heater replacement quote (Q-301) for $2,480, sent a few days ago. If anything about it is unclear or you'd like to talk it through, give us a shout and we'll be glad to help. Thanks, Dee at Larkspur",
+   "channel": "email",
+   "quote_id": "Q-301",
+   "reason": "First follow-up, quote sent 4 days ago. No customer message on file."
+  }
+ ],
+ "dropped_by_checks": [],
+ "eval": {
+  "cases_passed": 131,
+  "cases_total": 131,
+  "date": "2026-11-03",
+  "model": "claude-sonnet-5-5"
+ },
+ "firm": "Larkspur Plumbing & Heating (fictional)",
+ "flagged_for_owner": [],
+ "held": [],
+ "model": "claude-sonnet-5-5",
+ "model_called": true,
+ "model_input": {
+  "quotes": [
+   {
+    "amount": 2480,
+    "customer": "Avery Brooks",
+    "id": "Q-301",
+    "job_type": "water heater replacement",
+    "last_customer_message": null,
+    "nudges_sent": 0,
+    "preferred_channel": "email",
+    "sent_days_ago": 4,
+    "status": "open"
+   }
+  ]
+ },
+ "owner_decision": {
+  "choices": [
+   "approve",
+   "edit",
+   "discard"
+  ],
+  "nothing_sent_until_approved": true,
+  "required": true
+ },
+ "problems": [],
+ "records": {
+  "customers": [
+   {
+    "customer_since": 2023,
+    "email": "avery.synthetic@customers.larkspur.example",
+    "id": "C07",
+    "name": "Avery Brooks",
+    "phone": "555-0107"
+   }
+  ],
+  "meta": {
+   "as_of": "2026-11-02"
+  },
+  "quotes": [
+   {
+    "amount": 2480,
+    "customer_id": "C07",
+    "decided_on": null,
+    "id": "Q-301",
+    "job_type": "water heater replacement",
+    "last_customer_message": null,
+    "nudges_sent": 0,
+    "sent_on": "2026-10-29",
+    "status": "open"
+   }
+  ]
+ },
+ "rejected_examples": [
+  {
+   "draft": [
+    {
+     "body": "Hi Avery, just checking in on the water heater replacement quote (Q-301) we sent over. Happy to answer any questions or get it on the schedule.\n\nLarkspur Plumbing & Heating",
+     "channel": "email",
+     "quote_id": "Q-301",
+     "reason": ""
+    }
+   ],
+   "illustrative": true,
+   "label": "illustrative: true, not model output",
+   "problems": [
+    "Q-301: missing reason"
+   ],
+   "why": "no reason for the owner"
+  },
+  {
+   "draft": [
+    {
+     "body": "  ",
+     "channel": "email",
+     "quote_id": "Q-301",
+     "reason": "Sent 4 days ago, first follow-up."
+    }
+   ],
+   "illustrative": true,
+   "label": "illustrative: true, not model output",
+   "problems": [
+    "Q-301: empty body",
+    "Q-301: body does not name the job (water heater replacement)"
+   ],
+   "why": "empty body"
+  }
+ ],
+ "routine": "daily-quote-nudge",
+ "run_date": "2026-11-03",
+ "scenario": "a",
+ "schema": "larkspur-plumbing-heating-demo/scenario/v1",
+ "slug": "quote-follow-up",
+ "synthetic": true,
+ "team": [
+  {
+   "kind": "script",
+   "role": "Script",
+   "status": "done",
+   "step": "Reads the records and finds 1 quote due a nudge"
+  },
+  {
+   "kind": "agent",
+   "role": "Office manager (agent)",
+   "status": "drafted",
+   "step": "Writes the draft: one model call, no tools"
+  },
+  {
+   "kind": "script",
+   "role": "Script",
+   "status": "all checks passed",
+   "step": "Checks every draft against the record"
+  },
+  {
+   "kind": "human",
+   "role": "Owner",
+   "status": "waiting",
+   "step": "Approves, edits or discards each draft; nothing is sent until then"
+  }
+ ],
+ "title": "A plain quote follow-up"
+}

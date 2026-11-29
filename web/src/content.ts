@@ -196,7 +196,7 @@ export const examples: Example[] = [
     id: "larkspur-plumbing",
     name: "Larkspur Plumbing & Heating",
     tag: "Plumbing · made up",
-    summary: "Quotes, invoices and Monday numbers for a made-up plumber. 131 of 131 tests passed.",
+    summary: "After-hours emergencies, quote follow-ups and collections for a made-up plumber.",
     tagline: "A made-up plumbing shop, and the drafts it would have sent.",
     sections: [
       {
@@ -205,7 +205,7 @@ export const examples: Example[] = [
       },
       {
         label: "What ran",
-        lead: "Quote follow-ups, invoice reminders and the Monday numbers, on the messy cases: a customer who paid part, a disputed bill, an 11-year customer, a request for a better price, and a refund week.",
+        lead: "An after-hours emergency, a quote gone quiet, a customer who paid part, and a disputed bill. The emergency is an illustration for now; the rest come from the test run.",
       },
       {
         label: "How it was tested",
