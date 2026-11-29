@@ -1,0 +1,5 @@
+---
+const { dir = "right", size = 14 } = Astro.props
+const rot = dir === "left" ? 180 : dir === "up" ? -90 : dir === "down" ? 90 : 0
+---
+<svg width={size} height={size} viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style={`transform:rotate(${rot}deg)`} aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>

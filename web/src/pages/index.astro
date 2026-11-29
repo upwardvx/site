@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro"
+import ServicesTabs from "../components/ServicesTabs.astro"
+import Process from "../components/Process.astro"
+import Head from "../components/Head.astro"
+import Faq from "../components/Faq.astro"
+import ExampleCard from "../components/ExampleCard.astro"
+import Lines from "../components/Lines.astro"
+import Field from "../components/Field.tsx"
+import DotMark from "../components/DotMark.astro"
+import Arrow from "../components/Arrow.astro"
+import { hero, emailJob, bookCall, examples, pricing } from "../content"
+---
+<Base title="UVX · Office jobs off your desk" description="Quote follow-ups, overdue invoices, missing documents and the Monday numbers, set up in your tools. Nothing reaches a customer until your team approves it.">
+  <section class="lx-hero">
+    <h1 class="lx-h1 lx-serif lx-in"><Lines text={hero.title} /></h1>
+    <p class="lx-lede lx-in" style="animation-delay:80ms">{hero.lede}</p>
+    <div class="lx-actions lx-in" style="animation-delay:140ms">
+      <a href={emailJob.href} class="lx-btn">{emailJob.label}</a>
+      <a href={bookCall.href} class="lx-btn lx-btn-soft" target="_blank" rel="noopener">{bookCall.label}</a>
+    </div>
+    <Field client:visible mode={1} salt="prism" field="noir" live track className="lx-hero-vis lx-in">
+      <span class="lx-hero-word lx-serif" aria-hidden="true">UVX</span>
+      <span class="lx-glass lx-hero-badge"><DotMark size={16} /><span><b>You approve every message</b><small>Nothing reaches a customer without a yes.</small></span></span>
+      <span class="lx-glass lx-hero-trust"><span><b>Live in two weeks</b><small>$1,500 setup · $500 a month</small></span><DotMark size={16} /></span>
+    </Field>
+  </section>
+
+  <ServicesTabs kicker="Services" title={"What I build.\nYou approve what goes out."} />
+  <Process kicker="How it works" title={"From first call\nto running in two weeks."} />
+
+  <section class="lx-section" id="examples">
+    <Head kicker="Examples" title={"Made-up companies.\nReal test runs."} sub="Click through the drafts each job wrote." />
+    <div class="lx-cases uvx-cases-home">
+      {examples.map((ex) => <ExampleCard ex={ex} />)}
+    </div>
+  </section>
+
+  <section class="lx-section" id="faq">
+    <Head kicker="Questions" title="Before you email." />
+    <Faq items={pricing.faq.slice(0, 3)} />
+    <div class="lx-more"><a href="/pricing/#faq" class="lx-btn lx-btn-soft">Pricing and more questions <Arrow size={12} /></a></div>
+  </section>
+</Base>

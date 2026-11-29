@@ -1,0 +1,5 @@
+---
+const { text = "" } = Astro.props
+const parts = String(text).split("\n")
+---
+{parts.map((p, i) => (<Fragment>{p}{i < parts.length - 1 && <br />}</Fragment>))}

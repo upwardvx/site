@@ -1,0 +1,65 @@
+---
+import Base from "../../layouts/Base.astro"
+import Field from "../../components/Field.tsx"
+import Demo from "../../components/Demo.tsx"
+import { larkspurTabs } from "../../data/larkspur"
+import { hollisTabs } from "../../data/hollis"
+import { northgateTabs } from "../../data/northgate"
+import Arrow from "../../components/Arrow.astro"
+import { examples, services } from "../../content"
+export function getStaticPaths() {
+  return examples.map((e) => ({ params: { id: e.id } }))
+}
+const { id } = Astro.params
+const i = examples.findIndex((e) => e.id === id)
+const ex = examples[i]
+const next = examples[(i + 1) % examples.length]
+const svcs = services.filter((s) => ex.services.includes(s.slug))
+---
+<Base title={`${ex.name} · Example · UVX`} description={ex.summary.replace(/ /g, " ")}>
+  <article class="lx-detail">
+    <Field client:visible field={ex.field} salt={ex.id} live track className="lx-banner lx-in">
+      <a href="/examples/" class="lx-chip-btn lx-banner-back" aria-label="All examples"><Arrow dir="left" /></a>
+      <span class="lx-case-tag lx-banner-tag">{ex.tag}</span>
+      <div class="lx-banner-copy">
+        <h1 class="lx-serif">{ex.name}</h1>
+        <p>{ex.tagline}</p>
+      </div>
+      <a href={`/examples/${next.id}/`} class="lx-chip-btn lx-chip-dark lx-banner-next" aria-label={"Next example: " + next.name}><Arrow /></a>
+    </Field>
+      <section class="uvx-demo-wrap">
+      <span class="lx-pill">Try it</span>
+      <h2 class="lx-h2 lx-serif uvx-demo-h">Click through what it would do.</h2>
+      {ex.id === "larkspur-plumbing" ? (
+        <Demo client:visible tabs={larkspurTabs} />
+      ) : ex.id === "hollis-wren-tax" ? (
+        <Demo client:visible tabs={hollisTabs} />
+      ) : (
+        <Demo client:visible tabs={northgateTabs} />
+      )}
+    </section>
+    <div class="lx-prose">
+      {ex.sections.map((sec) => (
+        <section class="lx-prose-sec lx-rv">
+          <span class="lx-pill">{sec.label}</span>
+          <p class="lx-prose-lead lx-serif">{sec.lead}</p>
+          {sec.body && <p class="lx-prose-body">{sec.body}</p>}
+        </section>
+      ))}
+      <section class="lx-prose-sec lx-rv">
+        <span class="lx-pill">Results</span>
+        <div class="lx-stats lx-stats-3">
+          {ex.results.map((r) => (<div class="lx-stat"><span class="uvx-statstr">{r.value}</span><p>{r.label}</p></div>))}
+        </div>
+      </section>
+      <section class="lx-prose-sec lx-rv">
+        <span class="lx-pill">Services in this example</span>
+        <div class="uvx-meta">{svcs.map((s) => <a href={`/services/${s.slug}/`}>{s.name} <Arrow size={12} /></a>)}</div>
+      </section>
+    </div>
+    <a href={`/examples/${next.id}/`} class="lx-next lx-rv">
+      <span class="lx-next-copy"><small>Next example</small><b class="lx-serif">{next.name}</b><span>{next.summary}</span></span>
+      <Field client:visible field={next.field} salt={next.id} className="lx-next-img"><span class="uvx-case-name">{next.name}</span></Field>
+    </a>
+  </article>
+</Base>
