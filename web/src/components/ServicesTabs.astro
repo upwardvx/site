@@ -21,7 +21,7 @@ const { kicker, title } = Astro.props
     <div>
       {services.map((s, i) => (
         <div class="lx-svc-panel" role="tabpanel" id={`svc-panel-${i}`} aria-labelledby={`svc-tab-${i}`} data-on={i === 0 ? "" : undefined}>
-          <Field client:visible field={["dusk", "copper", "ember", "moss", "glacier"][i % 5]} salt={"svc" + s.slug} live track className="lx-svc-img">
+          <Field client:visible field={["dusk", "copper", "ember", "glacier", "noir"][i % 5]} salt={"svc" + s.slug} live track className="lx-svc-img">
             <div class="lx-flow">
               {s.flow.map((n, j) => (
                 <Fragment>

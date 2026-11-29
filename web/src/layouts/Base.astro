@@ -21,6 +21,11 @@ const current = (href: string) => path.startsWith(href)
     <script is:inline>
       document.documentElement.classList.add("js")
       try {
+        var q = new URLSearchParams(location.search).get("look")
+        if (q) localStorage.setItem("uvx-look", q)
+        document.documentElement.dataset.look = q || localStorage.getItem("uvx-look") || "a"
+      } catch (e) {}
+      try {
         var t = localStorage.getItem("uvx-theme")
         if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
         document.documentElement.dataset.theme = t
@@ -76,7 +81,17 @@ const current = (href: string) => path.startsWith(href)
         </footer>
       </div>
     </div>
+    <div class="uvx-looks" role="group" aria-label="Preview look"><span>Look</span><button type="button" data-look="a">A Studio</button><button type="button" data-look="b">B Midnight</button><button type="button" data-look="c">C Editorial</button></div>
     <script>
+      const lookBtns = document.querySelectorAll<HTMLButtonElement>(".uvx-looks button")
+      const showLook = () => lookBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.look === (document.documentElement.dataset.look || "a"))))
+      lookBtns.forEach((b) => b.addEventListener("click", () => {
+        document.documentElement.dataset.look = b.dataset.look
+        try { localStorage.setItem("uvx-look", b.dataset.look!) } catch {}
+        showLook()
+        window.dispatchEvent(new Event("uvx-look"))
+      }))
+      showLook()
       const root = document.querySelector<HTMLElement>(".lx-root")!
       const html = document.documentElement
       const setTheme = (t: string) => {

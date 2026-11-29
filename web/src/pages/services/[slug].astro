@@ -14,7 +14,7 @@ const exs = examples.filter((e) => s.examples.includes(e.id))
 ---
 <Base title={`${s.name} · UVX`} description={s.promise.replace(/ /g, " ")}>
   <article class="lx-detail">
-    <Field client:visible field={["dusk", "copper", "ember", "moss", "glacier"][i % 5]} salt={"svc" + s.slug} live track className="lx-banner lx-in">
+    <Field client:visible field={["dusk", "copper", "ember", "glacier", "noir"][i % 5]} salt={"svc" + s.slug} live track className="lx-banner lx-in">
       <a href="/services/" class="lx-chip-btn lx-banner-back" aria-label="All services"><Arrow dir="left" /></a>
       <span class="lx-case-tag lx-banner-tag">{String(i + 1).padStart(2, "0")} · {s.price}</span>
       <div class="lx-banner-copy">
@@ -47,7 +47,7 @@ const exs = examples.filter((e) => s.examples.includes(e.id))
     </div>
     <a href={`/services/${next.slug}/`} class="lx-next lx-rv">
       <span class="lx-next-copy"><small>Next service</small><b class="lx-serif">{next.name}</b><span>{next.promise}</span></span>
-      <Field client:visible field={["dusk", "copper", "ember", "moss", "glacier"][services.indexOf(next) % 5]} salt={"svc" + next.slug} className="lx-next-img"><span class="lx-serif" style="font-size:28px">{String(services.indexOf(next) + 1).padStart(2, "0")}</span></Field>
+      <Field client:visible field={["dusk", "copper", "ember", "glacier", "noir"][services.indexOf(next) % 5]} salt={"svc" + next.slug} className="lx-next-img"><span class="lx-serif" style="font-size:28px">{String(services.indexOf(next) + 1).padStart(2, "0")}</span></Field>
     </a>
   </article>
 </Base>

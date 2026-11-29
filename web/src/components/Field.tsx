@@ -262,6 +262,22 @@ function useReducedMotion() {
 const fieldBackground = (colors: string[]) =>
   "radial-gradient(80% 90% at 40% 45%, " + colors[3] + "66, transparent 60%), linear-gradient(170deg, " + colors[0] + ", " + colors[2] + " 55%, " + colors[4] + ")"
 
+// Preview only: three looks swap the picture palettes. "a" keeps the template's.
+const LOOKS: Record<string, Partial<Record<FieldPreset, FieldPreset>>> = {
+  b: { ember: "dusk", copper: "glacier", moss: "dusk", sand: "glacier", redline: "dusk" },
+  c: { dusk: "copper", glacier: "sand", moss: "ember", noir: "noir" },
+}
+function useLook() {
+  const [look, setLook] = React.useState("a")
+  React.useEffect(() => {
+    const read = () => setLook(document.documentElement.dataset.look || "a")
+    read()
+    window.addEventListener("uvx-look", read)
+    return () => window.removeEventListener("uvx-look", read)
+  }, [])
+  return look
+}
+
 export default function FieldCanvas({
   field,
   salt,
@@ -283,7 +299,9 @@ export default function FieldCanvas({
   const ref = React.useRef(null as HTMLCanvasElement | null)
   const reduced = useReducedMotion()
   const [failed, setFailed] = React.useState(false)
-  const f = resolveField(field, salt)
+  const look = useLook()
+  const mapped = typeof field === "string" ? LOOKS[look]?.[field] ?? field : field
+  const f = resolveField(mapped, salt)
   const key = f.colors.join(",") + "|" + f.seed + "|" + f.angle
   const st = React.useRef({ ptr: [0, 0] as [number, number], tgt: [0, 0] as [number, number], time: (f.seed * 3.7) % 10, boost: 0 })
 

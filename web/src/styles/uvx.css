@@ -1,6 +1,8 @@
 /* UVX additions to the template. Grey preview: no theme yet. */
 @import "@fontsource/source-serif-4/400.css";
 @import "@fontsource-variable/inter";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource-variable/inter-tight";
 
 html,body{margin:0;background:#f8fafa}
 html[data-theme=dark],html[data-theme=dark] body{background:#0f1213}
@@ -105,3 +107,20 @@ html:not(.js) .lx-nav .lx-drawer{max-height:none;opacity:1}
 .uvx-queue{gap:10px;padding:12px}
 .lx-banner.uvx-dark .lx-banner-copy{right:20px}
 }
+
+/* ---------- preview only: three looks to choose from ---------- */
+html[data-look=b],html[data-look=b] body{background:#0b0d12}
+html[data-look=b] .lx-root{--lx-card:#0b0d12;--lx-soft:#141821;--lx-soft2:#1c2230;--lx-ink:#eef0f5;--lx-ink2:#c9cfdb;--lx-muted:#8d96a8;--lx-faint:#5f6879;--lx-line:rgba(255,255,255,.09);--lx-btn:#eef0f5;--lx-btn-ink:#0b0d12;--lx-serif:"Inter Tight Variable","Inter Tight",-apple-system,system-ui,sans-serif;--lx-sans:"Inter Variable","Inter",-apple-system,system-ui,sans-serif}
+html[data-look=b] .lx-serif,html[data-look=b] .uvx-row-name,html[data-look=b] .uvx-case-name{font-weight:550;letter-spacing:-.045em}
+html[data-look=b] .lx-pill{background:rgba(120,140,255,.14);color:#aab6ff}
+html[data-look=c],html[data-look=c] body{background:#ffffff}
+html[data-look=c] .lx-root{--lx-card:#ffffff;--lx-soft:#f4f3f1;--lx-soft2:#eae8e4;--lx-ink:#151413;--lx-ink2:#3a3835;--lx-muted:#6f6b66;--lx-faint:#a29e98;--lx-line:rgba(21,20,19,.09);--lx-btn:#151413;--lx-btn-ink:#fff;--lx-serif:"Instrument Serif",Georgia,serif;--lx-sans:"Inter Variable","Inter",-apple-system,system-ui,sans-serif}
+html[data-look=c] .lx-h1{font-size:clamp(44px,6.6cqw,92px);letter-spacing:-.03em;line-height:.98}
+html[data-look=c] .lx-h2{font-size:clamp(40px,5.4cqw,72px);letter-spacing:-.025em;line-height:1}
+html[data-look=c] .lx-pill{background:#151413;color:#fff;border-radius:999px}
+html[data-look=c] .lx-btn{border-radius:999px}
+.uvx-looks{position:fixed;left:14px;bottom:14px;z-index:200;display:flex;align-items:center;gap:4px;padding:5px;border-radius:12px;background:rgba(17,22,24,.88);color:#fff;font:12px/1 -apple-system,system-ui,sans-serif;box-shadow:0 8px 30px -10px rgba(0,0,0,.5)}
+.uvx-looks span{padding:0 8px;opacity:.6}
+.uvx-looks button{font:inherit;color:#fff;background:transparent;border:0;padding:7px 10px;border-radius:8px;cursor:pointer}
+.uvx-looks button[aria-pressed=true]{background:#fff;color:#111}
+html[data-look=b] .lx-hero-vis,html[data-look=b] .lx-cta,html[data-look=b] .lx-banner{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
