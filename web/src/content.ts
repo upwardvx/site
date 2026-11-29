@@ -111,8 +111,8 @@ export const services: Service[] = [
   },
   {
     slug: "reporting",
-    name: "Reporting",
-    promise: "Your numbers in one place, and an email when something moves.",
+    name: "Weekly reporting",
+    promise: "One short email every Monday: your numbers, and why they moved.",
     price: "from $1,500",
     flow: ["Your tools", "Numbers pulled", "Monday email", "Alerts"],
     points: ["A Monday email at 7 am", "Says why a number moved", "Every figure from your records"],
@@ -131,7 +131,7 @@ export const services: Service[] = [
   {
     slug: "automation-audit",
     name: "Automation audit",
-    promise: "Not sure where to start? Start here.",
+    promise: "Two calls and a written plan: the 3 to 5 jobs worth handing off.",
     price: "$1,500",
     flow: ["Call one", "Tool review", "Call two", "Written plan"],
     points: ["3 to 5 jobs, ranked", "Hours saved and running cost", "Fee counts toward a build"],

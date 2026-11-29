@@ -3,12 +3,13 @@ import Base from "../layouts/Base.astro"
 import ServicesTabs from "../components/ServicesTabs.astro"
 import Process from "../components/Process.astro"
 import Head from "../components/Head.astro"
+import Faq from "../components/Faq.astro"
 import ExampleCard from "../components/ExampleCard.astro"
 import Lines from "../components/Lines.astro"
 import Field from "../components/Field.tsx"
 import DotMark from "../components/DotMark.astro"
 import Arrow from "../components/Arrow.astro"
-import { hero, emailJob, bookCall, examples } from "../content"
+import { hero, emailJob, bookCall, examples, pricing } from "../content"
 ---
 <Base title="UVX · Office jobs off your desk" description="Quote follow-ups, overdue invoices, missing documents and the Monday numbers, set up in your tools. Nothing reaches a customer until your team approves it.">
   <section class="lx-hero">
@@ -33,6 +34,11 @@ import { hero, emailJob, bookCall, examples } from "../content"
     <div class="lx-cases uvx-cases-home">
       {examples.map((ex) => <ExampleCard ex={ex} />)}
     </div>
-    <div class="lx-more"><a href="/examples/" class="lx-btn lx-btn-soft">All examples <Arrow size={12} /></a></div>
+  </section>
+
+  <section class="lx-section" id="faq">
+    <Head kicker="Questions" title="Before you email." />
+    <Faq items={pricing.faq.slice(0, 3)} />
+    <div class="lx-more"><a href="/pricing/#faq" class="lx-btn lx-btn-soft">Pricing and more questions <Arrow size={12} /></a></div>
   </section>
 </Base>
