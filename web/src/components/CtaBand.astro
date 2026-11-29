@@ -1,9 +1,10 @@
 ---
+import Field from "./Field.tsx"
 import Lines from "./Lines.astro"
 import { cta, emailJob, bookCall, EMAIL } from "../content"
 ---
 <section class="lx-cta-wrap" id="contact">
-  <div class="lx-field uvx-dark lx-cta lx-rv">
+  <Field client:visible field="noir" salt="cta" live track className="lx-cta lx-rv">
     <div class="lx-cta-in">
       <h2 class="lx-serif"><Lines text={cta.title} /></h2>
       <p>{cta.subtitle}</p>
@@ -13,5 +14,5 @@ import { cta, emailJob, bookCall, EMAIL } from "../content"
       </div>
       <small>{cta.note} <a href={"mailto:" + EMAIL}>{EMAIL}</a></small>
     </div>
-  </div>
+  </Field>
 </section>

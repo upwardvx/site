@@ -1,15 +1,14 @@
 /* UVX additions to the template. Grey preview: no theme yet. */
-@import "@fontsource-variable/newsreader";
-@import "@fontsource-variable/figtree";
+@import "@fontsource/source-serif-4/400.css";
+@import "@fontsource-variable/inter";
 
 html,body{margin:0;background:#f8fafa}
 html[data-theme=dark],html[data-theme=dark] body{background:#0f1213}
-.lx-root{--lx-serif:"Newsreader Variable","Newsreader",Georgia,serif;--lx-sans:"Figtree Variable","Figtree",ui-sans-serif,system-ui,sans-serif;--lx-max:1120px;min-height:100svh}
+.lx-root{--lx-serif:"Iowan Old Style","Source Serif 4",Charter,Georgia,serif;--lx-sans:-apple-system,BlinkMacSystemFont,"Inter Variable","Inter","Segoe UI",system-ui,sans-serif;--lx-max:1120px;min-height:100svh}
 .lx-h1,.lx-h2,.lx-lede,.lx-prose-lead,.lx-proc-lead{text-wrap:balance}
 .lx-lede,.lx-prose-body,.uvx-row-promise{text-wrap:pretty}
 
 /* flat pictures in place of the WebGL fields */
-.lx-field{background:var(--lx-soft2)}
 .uvx-dark{background:#2b3134;color:#fff}
 .lx-root[data-theme=dark] .uvx-dark{background:#1d2225}
 .uvx-label{position:absolute;left:16px;top:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
@@ -47,8 +46,9 @@ html:not(.js) .lx-nav .lx-drawer{max-height:none;opacity:1}
 .uvx-after a{color:var(--lx-ink);border-bottom:1px solid var(--lx-line)}
 
 /* example cards: name in place of a client logo */
-.uvx-case-name{font-family:var(--lx-serif);font-size:clamp(24px,2.6cqw,32px);letter-spacing:-.02em;color:var(--lx-ink);text-align:center;padding:0 20px}
-.lx-cases-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.uvx-case-name{font-family:var(--lx-serif);font-size:clamp(24px,2.6cqw,32px);letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.3);text-align:center;padding:0 20px}
+.lx-cases-3,.uvx-cases-home{grid-template-columns:repeat(3,minmax(0,1fr))}
+.uvx-cases-home .lx-case-img{aspect-ratio:1.6/1}
 
 /* detail pages */
 .lx-banner.uvx-dark .lx-banner-copy{right:20%}
@@ -100,7 +100,7 @@ html:not(.js) .lx-nav .lx-drawer{max-height:none;opacity:1}
 .uvx-tiles{grid-template-columns:1fr}
 .uvx-about{grid-template-columns:1fr}
 .uvx-about img{max-width:280px}
-.lx-cases-3{grid-template-columns:minmax(0,1fr)}
+.lx-cases-3,.uvx-cases-home{grid-template-columns:minmax(0,1fr)}
 .uvx-hero-vis{height:auto;min-height:0;padding:44px 12px 40px}
 .uvx-queue{gap:10px;padding:12px}
 .lx-banner.uvx-dark .lx-banner-copy{right:20px}

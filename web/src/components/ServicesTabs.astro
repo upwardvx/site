@@ -1,6 +1,7 @@
 ---
 import Arrow from "./Arrow.astro"
 import DotMark from "./DotMark.astro"
+import Field from "./Field.tsx"
 import Head from "./Head.astro"
 import { services } from "../content"
 const { kicker, title } = Astro.props
@@ -20,7 +21,7 @@ const { kicker, title } = Astro.props
     <div>
       {services.map((s, i) => (
         <div class="lx-svc-panel" role="tabpanel" id={`svc-panel-${i}`} aria-labelledby={`svc-tab-${i}`} data-on={i === 0 ? "" : undefined}>
-          <div class="lx-field uvx-dark lx-svc-img">
+          <Field client:visible field={["dusk", "copper", "ember", "moss", "glacier"][i % 5]} salt={"svc" + s.slug} live track className="lx-svc-img">
             <div class="lx-flow">
               {s.flow.map((n, j) => (
                 <Fragment>
@@ -29,7 +30,7 @@ const { kicker, title } = Astro.props
                 </Fragment>
               ))}
             </div>
-          </div>
+          </Field>
           <ul class="lx-svc-points">
             {s.points.map((p) => (<li><DotMark size={12} />{p}</li>))}
           </ul>

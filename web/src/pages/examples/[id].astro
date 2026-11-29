@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro"
+import Field from "../../components/Field.tsx"
 import Arrow from "../../components/Arrow.astro"
 import { examples, services } from "../../content"
 export function getStaticPaths() {
@@ -13,7 +14,7 @@ const svcs = services.filter((s) => ex.services.includes(s.slug))
 ---
 <Base title={`${ex.name} · Example · UVX`} description={ex.summary.replace(/ /g, " ")}>
   <article class="lx-detail">
-    <div class="lx-field uvx-dark lx-banner lx-in">
+    <Field client:visible field={ex.field} salt={ex.id} live track className="lx-banner lx-in">
       <a href="/examples/" class="lx-chip-btn lx-banner-back" aria-label="All examples"><Arrow dir="left" /></a>
       <span class="lx-case-tag lx-banner-tag">{ex.tag}</span>
       <div class="lx-banner-copy">
@@ -21,7 +22,7 @@ const svcs = services.filter((s) => ex.services.includes(s.slug))
         <p>{ex.tagline}</p>
       </div>
       <a href={`/examples/${next.id}/`} class="lx-chip-btn lx-chip-dark lx-banner-next" aria-label={"Next example: " + next.name}><Arrow /></a>
-    </div>
+    </Field>
     <div class="lx-prose">
       {ex.sections.map((sec) => (
         <section class="lx-prose-sec lx-rv">
@@ -39,7 +40,7 @@ const svcs = services.filter((s) => ex.services.includes(s.slug))
       <section class="lx-prose-sec lx-rv">
         <span class="lx-pill">Try it</span>
         <div class="uvx-demo">
-          <span>The click-through demo moves here next, rebuilt with approval cards and email drafts.</span>
+          <span>Click through every draft, and the check each one passed.</span>
           <a class="lx-btn lx-btn-soft" href={ex.demo.href}>{ex.demo.label} <Arrow size={12} /></a>
         </div>
       </section>
@@ -50,7 +51,7 @@ const svcs = services.filter((s) => ex.services.includes(s.slug))
     </div>
     <a href={`/examples/${next.id}/`} class="lx-next lx-rv">
       <span class="lx-next-copy"><small>Next example</small><b class="lx-serif">{next.name}</b><span>{next.summary}</span></span>
-      <span class="lx-field lx-next-img"><span class="uvx-case-name">{next.name}</span></span>
+      <Field client:visible field={next.field} salt={next.id} className="lx-next-img"><span class="uvx-case-name">{next.name}</span></Field>
     </a>
   </article>
 </Base>

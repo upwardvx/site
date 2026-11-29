@@ -1,9 +1,10 @@
 ---
+import Field from "../components/Field.tsx"
 import Base from "../layouts/Base.astro"
 ---
 <Base title="Not found · UVX" description="This page doesn't exist." cta={false}>
   <section class="lx-404">
-    <div class="lx-field uvx-dark lx-404-img lx-in"><span class="lx-serif">404</span></div>
+    <Field client:visible field="glacier" salt="404" live track className="lx-404-img lx-in"><span class="lx-serif">404</span></Field>
     <h1 class="lx-h2 lx-serif lx-in">This page isn't&nbsp;here.</h1>
     <p class="lx-lede lx-in">Everything else is.</p>
     <div class="lx-actions lx-in"><a href="/" class="lx-btn">Back home</a><a href="/services/" class="lx-btn lx-btn-soft">See services</a></div>

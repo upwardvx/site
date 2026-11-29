@@ -188,6 +188,7 @@ export type Example = {
   results: { value: string; label: string }[]
   services: string[]
   demo: { label: string; href: string }
+  field: "ember" | "moss" | "copper" | "redline" | "glacier" | "dusk" | "noir" | "sand"
 }
 
 export const examples: Example[] = [
@@ -218,6 +219,7 @@ export const examples: Example[] = [
     ],
     services: ["ai-agents", "billing-and-collections", "reporting"],
     demo: { label: "Open the current plumbing demo", href: "/plumbing/" },
+    field: "copper",
   },
   {
     id: "hollis-wren-tax",
@@ -246,6 +248,7 @@ export const examples: Example[] = [
     ],
     services: ["ai-agents", "billing-and-collections"],
     demo: { label: "Open the current tax demo", href: "/accounting/" },
+    field: "glacier",
   },
   {
     id: "northgate-media-plan",
@@ -271,6 +274,7 @@ export const examples: Example[] = [
     ],
     services: ["automation-audit", "billing-and-collections", "reporting", "workflow-automation"],
     demo: { label: "Open the current sample plan", href: "/agencies/" },
+    field: "dusk",
   },
 ]
 
