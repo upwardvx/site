@@ -4,12 +4,13 @@ import ServicesTabs from "../components/ServicesTabs.astro"
 import Process from "../components/Process.astro"
 import Head from "../components/Head.astro"
 import ExampleCard from "../components/ExampleCard.astro"
+import Lines from "../components/Lines.astro"
 import Arrow from "../components/Arrow.astro"
 import { hero, emailJob, bookCall, examples } from "../content"
 ---
 <Base title="UVX · Office jobs off your desk" description="Quote follow-ups, overdue invoices, missing documents and the Monday numbers, set up in your tools. Nothing reaches a customer until your team approves it.">
   <section class="lx-hero">
-    <h1 class="lx-h1 lx-serif lx-in">{hero.title}</h1>
+    <h1 class="lx-h1 lx-serif lx-in"><Lines text={hero.title} /></h1>
     <p class="lx-lede lx-in" style="animation-delay:80ms">{hero.lede}</p>
     <div class="lx-actions lx-in" style="animation-delay:140ms">
       <a href={emailJob.href} class="lx-btn">{emailJob.label}</a>
@@ -25,11 +26,11 @@ import { hero, emailJob, bookCall, examples } from "../content"
     </div>
   </section>
 
-  <ServicesTabs kicker="What I set up" title="One office job at a time." />
-  <Process kicker="How it works" title="Live in about two weeks." />
+  <ServicesTabs kicker="Services" title={"What I build.\nYou approve what goes out."} />
+  <Process kicker="How it works" title={"From first call\nto running in two weeks."} />
 
   <section class="lx-section" id="examples">
-    <Head kicker="Examples" title="See it run before you pay." sub="Made-up companies, real test runs. Open one and read the drafts it wrote." />
+    <Head kicker="Examples" title={"Made-up companies.\nReal test runs."} sub="Click through the drafts each job wrote." />
     <div class="lx-cases">
       {examples.slice(0, 2).map((ex) => <ExampleCard ex={ex} />)}
     </div>

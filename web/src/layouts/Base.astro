@@ -2,6 +2,7 @@
 import "../styles/lx.css"
 import "../styles/uvx.css"
 import CtaBand from "../components/CtaBand.astro"
+import Lines from "../components/Lines.astro"
 import DotMark from "../components/DotMark.astro"
 import { nav, emailJob, bookCall, services, footer, EMAIL } from "../content"
 const { title, description, cta = true } = Astro.props
@@ -51,7 +52,7 @@ const current = (href: string) => path.startsWith(href)
           <div class="lx-foot-top">
             <div class="lx-foot-brand">
               <a href="/" class="lx-brand" aria-label="UVX home"><DotMark size={15} /><span class="lx-serif">UVX</span></a>
-              <p>{footer.tagline}</p>
+              <p><Lines text={footer.tagline} /></p>
             </div>
             <nav class="lx-foot-col" aria-label="Site">
               <p class="lx-serif">Site</p>

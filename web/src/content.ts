@@ -4,10 +4,10 @@ export const EMAIL = "siddharth@upwardvx.com"
 export const BOOKING = "https://calendar.app.google/aUBpNXrjnjj6jeUE9"
 
 export const emailJob = {
-  label: "Email me the job",
+  label: "Email me",
   href: "mailto:" + EMAIL + "?subject=A%20job%20I%27d%20hand%20off",
 }
-export const bookCall = { label: "Book a 30-minute call", href: BOOKING }
+export const bookCall = { label: "Book a call", href: BOOKING }
 
 export const nav = [
   { label: "Services", href: "/services/" },
@@ -24,10 +24,10 @@ export const prices = {
 }
 
 export const hero = {
-  title: "Stop being the person your business waits on.",
+  title: "Stop being the person\nyour business waits on.",
   lede:
-    "Quote follow-ups, overdue invoices, missing client documents, the Monday numbers. I set one up to run in your tools, and nothing reaches a customer until your team approves it.",
-  note: "$1,500 to set up a job, then $500 a month. Live in about two weeks.",
+    "I build AI agents and automations for owner-run businesses. They handle the follow-ups, billing and reporting. Your team approves every message.",
+  note: "$1,500 setup · $500 a month · live in two weeks",
 }
 
 export type Service = {
@@ -43,122 +43,108 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "quote-follow-ups",
-    name: "Quote follow-ups",
-    promise: "A short note on every quote that's gone quiet. It never changes the price or offers a discount.",
+    slug: "ai-agents",
+    name: "AI agents",
+    promise: "They read the inbox, draft the reply, and ask your team before anything goes out.",
     price: "from $1,500",
-    flow: ["Quote goes quiet", "Note drafted", "Your team approves", "Sent"],
-    points: ["Drafted from the quote itself", "Never changes the price", "Your team approves every note"],
+    flow: ["Email in", "Agent drafts", "Your team approves", "Sent"],
+    points: ["Quote and lead follow-ups", "Client document requests", "Replies drafted in your voice"],
     sections: [
       {
         label: "What it does",
-        lead: "When a quote has had no answer for a few days, it drafts a short, friendly note to the customer. Someone on your team reads it, changes it if they want, and sends it.",
+        lead: "An agent watches one part of your inbox or CRM, writes the next message, and puts it in front of your team to approve, edit or skip.",
+      },
+      {
+        label: "Where it fits",
+        lead: "Quotes that went quiet. Leads nobody called back. Clients who still owe you a document.",
+        body: "The plumbing example runs quote follow-ups. The tax example runs document requests.",
       },
       {
         label: "What it never does",
-        lead: "It never changes the price or offers a discount, and it never adds a fee, a threat or a link.",
-        body: "Each of those was a test case in the plumbing example, and each one passed.",
-      },
-      {
-        label: "What it works from",
-        lead: "The quotes you already keep, in a CRM like HubSpot or in a Google Sheet.",
-        body: "Not listed? If your tool has an export or an API, I can usually work with it. Send me the name and I'll check before you pay.",
-      },
-    ],
-    examples: ["larkspur-plumbing"],
-  },
-  {
-    slug: "invoice-reminders",
-    name: "Invoice reminders",
-    promise: "Asks for the balance still owed, warmer for long-time customers. Never a threat or a fee, and never on a disputed bill.",
-    price: "from $1,500",
-    flow: ["Invoice overdue", "Reminder drafted", "Your team approves", "Sent"],
-    points: ["Asks only for what's still owed", "Skips disputed bills", "No threats, no late fees"],
-    sections: [
-      {
-        label: "What it does",
-        lead: "When an invoice passes its due date, it drafts a reminder for the balance still owed. A customer who paid part is asked for the rest, and a long-time customer gets a warmer note.",
-      },
-      {
-        label: "What it never does",
-        lead: "It never threatens, never adds a late fee, and never sends a reminder on a bill the customer has disputed.",
-        body: "Disputed bills come to you instead, because they need a person.",
-      },
-      {
-        label: "For tax firms",
-        lead: "The same job covers last year's unpaid fees, with a plain reminder your firm approves.",
+        lead: "It never sends to a customer on its own, never changes a price, and never answers a tax question.",
       },
     ],
     examples: ["larkspur-plumbing", "hollis-wren-tax"],
   },
   {
-    slug: "document-reminders",
-    name: "Document reminders",
-    promise: "Asks each client only for what's still missing. Never for something they've already sent, and never with tax advice.",
+    slug: "billing-and-collections",
+    name: "Billing and collections",
+    promise: "Invoices out, reminders drafted, money in. For any business that sends a bill.",
     price: "from $1,500",
-    flow: ["Return waiting", "Missing items checked", "Request drafted", "Firm approves", "Sent"],
-    points: ["Asks only for what's missing", "Leaves clients on extension alone", "Never gives tax advice"],
+    flow: ["Invoice due", "Reminder drafted", "Your team approves", "Paid"],
+    points: ["Polite, firm reminders", "Disputed bills go to you", "Who owes what, every week"],
     sections: [
       {
         label: "What it does",
-        lead: "It drafts a request that names only the documents a return is still waiting on. If the W‑2 is in and the 1099‑B isn't, it asks for the 1099‑B only.",
+        lead: "It tracks every open invoice, drafts the right reminder at the right time, and tells you who owes what. A long-time customer gets a warmer note.",
       },
       {
         label: "What it never does",
-        lead: "It never asks for a document already received, never reminds a client on extension, and never answers a tax question.",
-        body: "Someone at the firm approves every request before a client sees it.",
+        lead: "No threats, no surprise fees, and no reminders on a bill the customer has disputed. Those come to you.",
       },
       {
-        label: "About the example",
-        lead: "The tax example uses a made-up firm and made-up clients. No real taxpayer data is used.",
+        label: "Every example runs it",
+        lead: "A plumber's overdue jobs, a tax firm's unpaid fees from last year, an agency's month-end invoices.",
       },
     ],
-    examples: ["hollis-wren-tax"],
+    examples: ["larkspur-plumbing", "hollis-wren-tax", "northgate-media-plan"],
   },
   {
-    slug: "monday-numbers",
-    name: "Monday numbers",
-    promise: "One email at 7 on Monday: what sold, what's stuck, who owes, what needs you. Every figure comes from your own records.",
+    slug: "workflow-automation",
+    name: "Workflow automation",
+    promise: "Your tools talk to each other, so nobody copies data between them.",
     price: "from $1,500",
-    flow: ["Your records", "Numbers pulled", "Email at 7 am Monday"],
-    points: ["Sales, open quotes and money owed", "Says why a number moved", "Goes only to you"],
+    flow: ["Form", "CRM", "Sheet", "Slack"],
+    points: ["Built on tools you already pay for", "Onboarding, intake, hand-offs", "A person pinged only when needed"],
     sections: [
       {
         label: "What it does",
-        lead: "Every Monday at 7 am you get one short email: what sold, what's stuck, who owes you and what needs you this week.",
+        lead: "A new job, client or order moves through your tools on its own: the CRM updates, the sheet fills in, the right person gets a ping.",
+      },
+      {
+        label: "What it works with",
+        lead: "Google Workspace, HubSpot, Zapier, Slack, SQL databases, and anything with an export or an API.",
+        body: "Not listed? Send me the name and I'll check before you pay.",
+      },
+    ],
+    examples: ["northgate-media-plan"],
+  },
+  {
+    slug: "reporting",
+    name: "Reporting",
+    promise: "Your numbers in one place, and an email when something moves.",
+    price: "from $1,500",
+    flow: ["Your tools", "Numbers pulled", "Monday email", "Alerts"],
+    points: ["A Monday email at 7 am", "Says why a number moved", "Every figure from your records"],
+    sections: [
+      {
+        label: "What it does",
+        lead: "It pulls sales, open quotes, money owed and work in progress from your own tools, and sends one short email every Monday morning.",
       },
       {
         label: "When a number moves",
         lead: "It says why. In the plumbing example, a week with two refunds is reported as a refund week, not a sales drop.",
       },
-      {
-        label: "What you approve",
-        lead: "Nothing. It goes only to you, and every figure in it comes from your own records.",
-      },
     ],
-    examples: ["larkspur-plumbing"],
+    examples: ["larkspur-plumbing", "northgate-media-plan"],
   },
   {
-    slug: "hand-off-plan",
-    name: "Hand-off plan",
-    promise: "Not sure which job to start with? Start here. The 3 to 5 jobs worth handing off, ranked, with what each saves.",
+    slug: "automation-audit",
+    name: "Automation audit",
+    promise: "Not sure where to start? Start here.",
     price: "$1,500",
     flow: ["Call one", "Tool review", "Call two", "Written plan"],
-    points: ["3 to 5 jobs, ranked", "Hours saved and running cost for each", "Fee counts toward a build"],
+    points: ["3 to 5 jobs, ranked", "Hours saved and running cost", "Fee counts toward a build"],
     sections: [
       {
         label: "What you get",
-        lead: "Two 45-minute calls and a look at your tools in between. Then a written plan naming the 3 to 5 jobs worth handing off, ranked, each with the hours it saves and what it costs to run.",
-        body: "It takes 10 business days from the first call to the written plan.",
+        lead: "Two 45-minute calls and a look at your tools. Then a written plan ranking the 3 to 5 jobs worth handing off, with the hours each saves and what it costs to run.",
+        body: "It takes 10 business days.",
       },
       {
-        label: "What it doesn't include",
-        lead: "Building. If you have me build one of the plan's jobs within 60 days, the $1,500 you paid covers its setup.",
-        body: "The plan is yours either way.",
-      },
-      {
-        label: "If nothing's worth it",
-        lead: "If the first call shows it isn't worth doing, either of us can stop there and I refund the $750 you paid up front.",
+        label: "If you build",
+        lead: "Have me build one of the plan's jobs within 60 days, and the $1,500 covers its setup.",
+        body: "The plan is yours either way. If the first call shows it isn't worth doing, either of us can stop and I refund the $750 paid up front.",
       },
     ],
     examples: ["northgate-media-plan"],
@@ -169,26 +155,26 @@ export const process = [
   {
     title: "Watch it once",
     days: "Day 1",
-    description: "You show me the job on a screen share, the way it's done today.",
-    deliverables: ["A screen share", "A straight answer on whether it's worth it"],
+    description: "You show me the job on a screen share.",
+    deliverables: ["30 minutes", "A straight yes or no"],
   },
   {
     title: "Build it in your tools",
     days: "Days 2–10",
-    description: "A scheduled report, a rule between two apps, or an AI draft your team checks where the job needs wording.",
-    deliverables: ["Runs in your own accounts", "Sees only the records the job needs"],
+    description: "I build it in the tools you already use.",
+    deliverables: ["Your accounts", "Only the records it needs"],
   },
   {
     title: "You approve",
     days: "Days 11–14",
-    description: "You see it work before it goes live, about two weeks in.",
-    deliverables: ["A run you watch", "Your go-ahead before anything sends"],
+    description: "You watch it run before it goes live.",
+    deliverables: ["A test run", "Your go-ahead"],
   },
   {
     title: "I look after it",
     days: "From day 15",
-    description: "I check it every week and change it as your business changes. If something breaks, it holds rather than sends.",
-    deliverables: ["Weekly checks", "A reply within one business day", "Switch off its access any day"],
+    description: "Weekly checks. If something breaks, it holds instead of sending.",
+    deliverables: ["Weekly checks", "Replies within a day", "Off switch, any day"],
   },
 ]
 
@@ -209,7 +195,7 @@ export const examples: Example[] = [
     id: "larkspur-plumbing",
     name: "Larkspur Plumbing & Heating",
     tag: "Plumbing · made up",
-    summary: "Quote follow-ups, invoice reminders and the Monday numbers for a made-up plumbing shop. All 131 test cases passed on Nov 3, 2026.",
+    summary: "Quotes, invoices and Monday numbers for a made-up plumber. 131 of 131 tests passed.",
     tagline: "A made-up plumbing shop, and the drafts it would have sent.",
     sections: [
       {
@@ -230,14 +216,14 @@ export const examples: Example[] = [
       { value: "3", label: "jobs in the run" },
       { value: "Nov 3", label: "2026 test run" },
     ],
-    services: ["quote-follow-ups", "invoice-reminders", "monday-numbers"],
+    services: ["ai-agents", "billing-and-collections", "reporting"],
     demo: { label: "Open the current plumbing demo", href: "/plumbing/" },
   },
   {
     id: "hollis-wren-tax",
     name: "Hollis & Wren Tax",
     tag: "Tax firm · made up",
-    summary: "Missing-document reminders, last year's unpaid fees and a Monday status note for a made-up tax firm. No real taxpayer data is used.",
+    summary: "Document and fee reminders for a made-up tax firm. 111 of 112 tests passed.",
     tagline: "A made-up tax firm in the weeks before the filing deadline.",
     sections: [
       {
@@ -258,15 +244,15 @@ export const examples: Example[] = [
       { value: "3", label: "jobs in the run" },
       { value: "Nov 4", label: "2026 test run" },
     ],
-    services: ["document-reminders", "invoice-reminders", "monday-numbers"],
+    services: ["ai-agents", "billing-and-collections"],
     demo: { label: "Open the current tax demo", href: "/accounting/" },
   },
   {
     id: "northgate-media-plan",
     name: "Northgate Media",
-    tag: "Agency · sample plan",
-    summary: "A sample hand-off plan for a made-up 22-person agency: four jobs found, ranked by hours a month.",
-    tagline: "A sample page from a hand-off plan. The agency and numbers are made up.",
+    tag: "Agency · sample audit",
+    summary: "A sample hand-off plan for a made-up 22-person agency.",
+    tagline: "A sample page from an automation audit. The agency and numbers are made up.",
     sections: [
       {
         label: "The agency",
@@ -283,7 +269,7 @@ export const examples: Example[] = [
       { value: "48", label: "hours a month, ranked" },
       { value: "10", label: "business days" },
     ],
-    services: ["hand-off-plan"],
+    services: ["automation-audit", "billing-and-collections", "reporting", "workflow-automation"],
     demo: { label: "Open the current sample plan", href: "/agencies/" },
   },
 ]
@@ -345,8 +331,8 @@ export const pricing = {
 }
 
 export const about = {
-  title: "You work with me directly.",
-  lede: "I'm Siddharth Shah. I set up each job myself and look after it myself, from Los Angeles.",
+  title: "You work with me.\nNobody else.",
+  lede: "I'm Siddharth Shah. I set up every job and look after it myself, from Los Angeles.",
   sections: [
     {
       label: "Background",
@@ -360,11 +346,12 @@ export const about = {
 }
 
 export const cta = {
-  title: "Email me the job you'd hand off first.",
-  subtitle: "One line is enough: the job, and roughly how long it takes you each week. I'll reply with whether it's worth handing off and what it would cost.",
+  title: "Hand off one job.\nSee it run in two weeks.",
+  note: "Free 30-minute call. No commitment.",
+  subtitle: "Email me the job and how long it takes you each week. I'll tell you if it's worth it.",
 }
 
 export const footer = {
-  tagline: "Small AI routines for owner-run businesses. Nothing reaches a customer until your team approves it.",
+  tagline: "AI for the office jobs\nthat wait on you.",
   copyright: "© 2026 Upward Ventures LLC · Los Angeles",
 }

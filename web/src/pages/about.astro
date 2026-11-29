@@ -1,10 +1,11 @@
 ---
 import Base from "../layouts/Base.astro"
+import Lines from "../components/Lines.astro"
 import { about } from "../content"
 ---
 <Base title="About · UVX" description="UVX is Siddharth Shah's practice in Los Angeles. You work with him directly.">
   <section class="lx-hero lx-hero-cases">
-    <h1 class="lx-h1 lx-serif lx-in">{about.title}</h1>
+    <h1 class="lx-h1 lx-serif lx-in"><Lines text={about.title} /></h1>
     <p class="lx-lede lx-in" style="animation-delay:80ms">{about.lede}</p>
   </section>
   <div class="uvx-about">
