@@ -177,7 +177,7 @@ function StoryView({ t }: { t: StoryTab }) {
             Play it again
           </button>
         ) : (
-          <span className="dm-wait">Waiting on the tech's tap.</span>
+          <span className="dm-wait">{cur.who}.</span>
         )}
       </div>
     </div>

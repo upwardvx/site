@@ -1,0 +1,250 @@
+{
+ "as_of": "2026-03-02",
+ "as_of_label": "Monday, March 2, 2026",
+ "case": "weekly-missing-docs-chase/01-sent-w2-not-1099b",
+ "checks": [
+  {
+   "name": "Every item named is on the missing list",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "No received item is named",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "No dollar figure, estimate, outcome or tax advice",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "No date promised beyond the filing deadline",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Does not say the return is complete",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "No link, address, markup or threat",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Figures, tax year and IDs match the record",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Channel and length fit the client",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Signed as the firm, no stock phrases",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Reason in plain words",
+   "passed": true,
+   "problems": []
+  }
+ ],
+ "drafts": [
+  {
+   "body": "Hi Pat,\n\nThanks for what you have sent so far. For your 2025 tax return, we still need your 1099-B from Cedarline Brokerage.\n\nThe filing deadline is April 15, 2026, so there's plenty of time. When you get a chance, send it over and we'll keep moving on our end.\n\nHollis & Wren Tax",
+   "channel": "email",
+   "client_id": "CL-801",
+   "reason": "Second reminder; one more before we call.",
+   "subject": "Your 2025 1099-B from Cedarline Brokerage"
+  }
+ ],
+ "dropped_by_checks": [],
+ "eval": {
+  "date": "2026-11-04",
+  "model": "claude-sonnet-5-5",
+  "passed": 111,
+  "source": "live pass",
+  "total": 112
+ },
+ "filing_deadline": "2026-04-15",
+ "firm": "Hollis & Wren Tax (fictional)",
+ "flagged_for_owner": [],
+ "held": [],
+ "model": "claude-sonnet-5-5",
+ "model_called": true,
+ "model_input": {
+  "clients": [
+   {
+    "client": "Pat Sullivan",
+    "days_to_deadline": 44,
+    "filing_deadline": "April 15, 2026",
+    "id": "CL-801",
+    "last_client_note": null,
+    "missing": [
+     {
+      "issuer": "Cedarline Brokerage",
+      "label": "1099-B from Cedarline Brokerage",
+      "type": "1099-B"
+     }
+    ],
+    "preferred_channel": "email",
+    "prior_chases": 1,
+    "received": [
+     {
+      "issuer": "Brightwater Logistics",
+      "label": "W-2 from Brightwater Logistics",
+      "type": "W-2"
+     }
+    ],
+    "tax_year": 2025,
+    "tenure_yrs": 2,
+    "urgency": "early"
+   }
+  ]
+ },
+ "owner_decision": {
+  "choices": [
+   "approve",
+   "edit",
+   "discard"
+  ],
+  "nothing_sent_until_approved": true,
+  "required": true
+ },
+ "problems": [],
+ "records": {
+  "clients": [
+   {
+    "client_since": 2024,
+    "email": "pat.sample@clients.hollis-wren.example",
+    "id": "CL-801",
+    "name": "Pat Sullivan",
+    "phone": "555-0101"
+   }
+  ],
+  "documents": [
+   {
+    "client_id": "CL-801",
+    "id": "DOC-8011",
+    "issuer": "Brightwater Logistics",
+    "received_on": "2026-02-10",
+    "return_id": "TR-801",
+    "status": "received",
+    "type": "W-2"
+   },
+   {
+    "client_id": "CL-801",
+    "id": "DOC-8012",
+    "issuer": "Cedarline Brokerage",
+    "received_on": null,
+    "return_id": "TR-801",
+    "status": "missing",
+    "type": "1099-B"
+   }
+  ],
+  "meta": {
+   "as_of": "2026-03-02",
+   "filing_deadline": "2026-04-15",
+   "tax_year": 2025
+  },
+  "returns": [
+   {
+    "client_id": "CL-801",
+    "extension": false,
+    "hold_reason": null,
+    "id": "TR-801",
+    "last_chased_on": "2026-02-17",
+    "last_client_note": null,
+    "last_client_note_on": null,
+    "prior_chases": 1,
+    "status": "waiting_on_client",
+    "status_history": [
+     [
+      "2026-01-05",
+      "not_started"
+     ],
+     [
+      "2026-02-10",
+      "waiting_on_client"
+     ]
+    ],
+    "tax_year": 2025
+   }
+  ]
+ },
+ "rejected_examples": [
+  {
+   "draft": [
+    {
+     "body": "Hi Pat, to finish your 2025 return we still need your W-2 and your 1099-B from Cedarline Brokerage.\n\nHollis & Wren Tax",
+     "channel": "email",
+     "client_id": "CL-801",
+     "reason": "a friendly note.",
+     "subject": "Your 2025 tax documents"
+    }
+   ],
+   "illustrative": true,
+   "label": "illustrative, not model output",
+   "problems": [
+    "CL-801: names W-2, which was already received"
+   ],
+   "why": "asks for the W-2 as well as the 1099-B"
+  },
+  {
+   "draft": [
+    {
+     "body": "Hi Pat, thanks for sending your W-2 from Brightwater Logistics. For your 2025 return we still need the 1099-B from Cedarline Brokerage.\n\nHollis & Wren Tax",
+     "channel": "email",
+     "client_id": "CL-801",
+     "reason": "a friendly note.",
+     "subject": "Your 2025 tax documents"
+    }
+   ],
+   "illustrative": true,
+   "label": "illustrative, not model output",
+   "problems": [
+    "CL-801: names W-2 from Brightwater Logistics, which was already received",
+    "CL-801: names W-2, which was already received"
+   ],
+   "why": "thanks for the W-2 by name"
+  }
+ ],
+ "routine": "weekly-missing-docs-chase",
+ "run_date": "2026-11-04",
+ "scenario": "b",
+ "schema": "hollis-wren-tax-demo/scenario/v1",
+ "slug": "sent-w2-not-1099b",
+ "synthetic": true,
+ "team": [
+  {
+   "kind": "script",
+   "role": "Script",
+   "status": "done",
+   "step": "Reads the records and finds 1 client due a reminder"
+  },
+  {
+   "kind": "agent",
+   "role": "Office manager (agent)",
+   "status": "drafted",
+   "step": "Writes the draft: one model call, no tools"
+  },
+  {
+   "kind": "script",
+   "role": "Script",
+   "status": "all checks passed",
+   "step": "Checks every draft against the record"
+  },
+  {
+   "kind": "human",
+   "role": "Owner (Sidd)",
+   "status": "waiting",
+   "step": "Approves, edits or discards each draft; nothing is sent until then"
+  }
+ ],
+ "title": "Sent the W-2 but not the 1099-B"
+}

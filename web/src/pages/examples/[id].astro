@@ -3,6 +3,8 @@ import Base from "../../layouts/Base.astro"
 import Field from "../../components/Field.tsx"
 import Demo from "../../components/Demo.tsx"
 import { larkspurTabs } from "../../data/larkspur"
+import { hollisTabs } from "../../data/hollis"
+import { northgateTabs } from "../../data/northgate"
 import Arrow from "../../components/Arrow.astro"
 import { examples, services } from "../../content"
 export function getStaticPaths() {
@@ -30,11 +32,10 @@ const svcs = services.filter((s) => ex.services.includes(s.slug))
       <h2 class="lx-h2 lx-serif uvx-demo-h">Click through what it would do.</h2>
       {ex.id === "larkspur-plumbing" ? (
         <Demo client:visible tabs={larkspurTabs} />
+      ) : ex.id === "hollis-wren-tax" ? (
+        <Demo client:visible tabs={hollisTabs} />
       ) : (
-        <div class="uvx-demo">
-          <span>Click through every draft, and the check each one passed.</span>
-          <a class="lx-btn lx-btn-soft" href={ex.demo.href}>{ex.demo.label} <Arrow size={12} /></a>
-        </div>
+        <Demo client:visible tabs={northgateTabs} />
       )}
     </section>
     <div class="lx-prose">

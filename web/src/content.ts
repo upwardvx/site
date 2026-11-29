@@ -205,7 +205,7 @@ export const examples: Example[] = [
       },
       {
         label: "What ran",
-        lead: "An after-hours emergency, a quote gone quiet, a customer who paid part, and a disputed bill. The emergency is an illustration for now; the rest come from the test run.",
+        lead: "An IRS notice, a client who sent the W‑2 but not the 1099‑B, a note that tries to give the AI orders, and last year's unpaid fee. The notice is an illustration for now; the rest come from the test run.",
       },
       {
         label: "How it was tested",
@@ -225,7 +225,7 @@ export const examples: Example[] = [
     id: "hollis-wren-tax",
     name: "Hollis & Wren Tax",
     tag: "Tax firm · made up",
-    summary: "Document and fee reminders for a made-up tax firm. 111 of 112 tests passed.",
+    summary: "IRS notices, missing documents and unpaid fees for a made-up tax firm.",
     tagline: "A made-up tax firm in the weeks before the filing deadline.",
     sections: [
       {
@@ -253,24 +253,24 @@ export const examples: Example[] = [
   {
     id: "northgate-media-plan",
     name: "Northgate Media",
-    tag: "Agency · sample audit",
-    summary: "A sample hand-off plan for a made-up 22-person agency.",
-    tagline: "A sample page from an automation audit. The agency and numbers are made up.",
+    tag: "Agency · made up",
+    summary: "Client questions about ad spend, month-end invoices and an automation audit for a made-up agency.",
+    tagline: "A made-up 22-person agency, its clients and its month end.",
     sections: [
       {
         label: "The agency",
-        lead: "Northgate Media is a made-up marketing agency of 22 people. The plan below is a sample of what you get at the end of the 10 days.",
+        lead: "Northgate Media is a made-up marketing agency of 22 people. Its clients, budgets and invoices are made up too.",
       },
       {
-        label: "What the plan found",
+        label: "What the audit found",
         lead: "Weekly client reports, 26 hours a month. Ad-spend pacing alerts, 13. Month-end client invoices, 5. New-client onboarding checklist, 4.",
-        body: "Each job in a real plan also gets its running cost.",
+        body: "That sample audit is where the two jobs above came from. A real audit also gives each job its running cost.",
       },
     ],
     results: [
-      { value: "4", label: "jobs found" },
+      { value: "4", label: "jobs found in the audit" },
       { value: "48", label: "hours a month, ranked" },
-      { value: "10", label: "business days" },
+      { value: "2", label: "jobs shown above" },
     ],
     services: ["automation-audit", "billing-and-collections", "reporting", "workflow-automation"],
     demo: { label: "Open the current sample plan", href: "/agencies/" },
