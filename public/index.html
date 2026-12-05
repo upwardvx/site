@@ -28,7 +28,7 @@
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Upward Ventures","url":"https://upwardvx.com/","logo":"https://upwardvx.com/brand/icons/apple-touch-icon.png","image":"https://upwardvx.com/brand/og.png","description":"Takes one recurring job only the owner seems able to do and sets it up to run in the tools the business already uses.","email":"siddharth@upwardvx.com","areaServed":{"@type":"Country","name":"United States"},"address":{"@type":"PostalAddress","addressLocality":"Los Angeles","addressRegion":"CA","addressCountry":"US"},"founder":{"@type":"Person","name":"Siddharth Shah","url":"https://siddharthshah.me/","sameAs":["https://www.linkedin.com/in/iamsiddharthshah"]}}
 </script>
 <style>
-/* Home: look G. Tokens and rules from DESIGN.md and look-f-spec.md */
+/* Home: look G. Tokens and rules from DESIGN.md */
 :root{
  --paper:#EADFCC;--deep:#DED0B5;--slip:#FBF6EC;--ink:#1E3A2F;--muted:#4A4636;--hair:#C4B293;--hair-deep:#A8946F;
  --red:#A8431F;--red-light:#E3936A;--cream:#F7F0E3;--cream-muted:#CBD6CC;
@@ -178,7 +178,7 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
 .pnl-h .n{font:600 12.5px/1 var(--mono);color:var(--muted)}
 .pnl-h .t{font:700 30px/1.1 var(--display);letter-spacing:-.02em}
 .pnl-h .s{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.pnl-b{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:var(--s5);padding:var(--s2) 0 var(--s5)}
+.pnl-b{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:var(--s5);padding:var(--s2) 0 var(--s5)}
 .pnl-b .promise{font-size:18px;margin-bottom:var(--s3);max-width:44ch}
 .pnl-b .amt{font:600 15px/1.4 var(--mono);margin-bottom:var(--s3)}
 .pnl-b .links{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
@@ -195,7 +195,7 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
  .js .pnl:not(.open) .pnl-h .s{display:none}
  .js .pnl:not(.open) .pnl-b{display:none}
  .js .pnl.open .pnl-h{height:auto;padding-bottom:0}
- .js .pnl.open .pnl-b{padding:var(--s3) var(--s4) var(--s4);flex:1;grid-template-columns:minmax(0,1fr) 250px}
+ .js .pnl.open .pnl-b{padding:var(--s3) var(--s4) var(--s4);flex:1;grid-template-columns:minmax(0,1fr) 260px}
  .js .pnl:not(.open):hover .pnl-h .t{text-decoration:underline;text-decoration-color:var(--red-light)}
  .js .pnl-h:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
 }
@@ -228,7 +228,6 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
 @media(max-width:700px){.hero-c{padding-top:var(--s6)}.hero-c h1{font-size:44px}.hero-c .sub{font-size:20px}.hero-c .kick{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;animation:none}.draw::after{transform:scaleX(1);animation:none}}
 /* services, lighter (look G v2) */
-.pnl-b{grid-template-columns:1fr!important}
 .pnl-b .promise{font-size:19px;line-height:1.45;max-width:36ch}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s4);padding:0;list-style:none}
 .chips li{font:500 12px/1 var(--mono);border:1px solid var(--hair-deep);padding:7px 9px;background:var(--paper)}
@@ -287,7 +286,6 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
 @media(max-width:700px){.terms{grid-template-columns:1fr;gap:4px}.full dl>div{grid-template-columns:1fr}}
 
 /* services v3: copy left, linked sample right; no prices here */
-.pnl-b{grid-template-columns:minmax(0,1fr) 260px!important;gap:var(--s5)}
 .pnl-r{display:flex;flex-direction:column;gap:var(--s3)}
 .smp{display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--ink);border-top:4px solid var(--ink);padding:var(--s3) var(--s4);text-decoration:none;color:var(--ink)}
 .smp:hover{background:var(--slip);border-color:var(--red)}
@@ -330,9 +328,9 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
  <h2>What I take off your&nbsp;desk.</h2>
  <p class="intro measure">Four kinds of work. Open one to see what it covers and the sample that shows&nbsp;it.</p>
  <ol class="svc"><li class="pnl open"><button class="pnl-h" type="button" aria-expanded="true" aria-controls="pb1"><span class="n">01</span><span class="t">AI Agents</span><span class="s">Follow-ups &amp; reminders</span></button>
-<div class="pnl-b" id="pb1"><div><p class="promise">Drafts the follow-ups nobody has time to write, from your own records. Nothing goes out until you approve&nbsp;it.</p><ul class="chips"><li>Quote follow-ups</li><li>Overdue invoices</li><li>Missing documents</li></ul></div><div class="pnl-r"><a class="smp" href="/plumbing#brief"><span class="smp-b">Sample · made up</span><span class="smp-t">Plumbing &amp; HVAC</span><strong>Larkspur Plumbing</strong><span class="smp-l">A part-paid invoice, a disputed job, a loyal customer.</span><span class="smp-go">Open the sample ↗</span></a><a class="smp" href="/accounting#brief"><span class="smp-b">Sample · made up</span><span class="smp-t">Tax firm</span><strong>Hollis &amp; Wren Tax</strong><span class="smp-l">Asks only for the documents still missing.</span><span class="smp-go">Open the sample ↗</span></a></div></div></li><li class="pnl"><button class="pnl-h" type="button" aria-expanded="false" aria-controls="pb2"><span class="n">02</span><span class="t">Workflow Automation</span><span class="s">Reports &amp; dashboards</span></button>
-<div class="pnl-b" id="pb2"><div><p class="promise">Reports and dashboards that build themselves on a schedule, from the tools you already&nbsp;use.</p><ul class="chips"><li>Monday numbers</li><li>Client reports</li><li>Dashboards</li></ul></div><div class="pnl-r"><a class="smp" href="/plumbing#brief"><span class="smp-b">Sample · made up</span><span class="smp-t">Plumbing &amp; HVAC</span><strong>Larkspur’s Monday brief</strong><span class="smp-l">A revenue dip, explained by two refunds.</span><span class="smp-go">Open the sample ↗</span></a></div></div></li><li class="pnl"><button class="pnl-h" type="button" aria-expanded="false" aria-controls="pb3"><span class="n">03</span><span class="t">Ongoing Support</span><span class="s">Every job includes it</span></button>
-<div class="pnl-b" id="pb3"><div><p class="promise">I check every job each week, fix it when your software changes and reply within one business&nbsp;day.</p><ul class="chips"><li>Weekly checks</li><li>Fixes</li><li>Hand-over if you stop</li></ul></div><div class="pnl-r"><a class="smp" href="#pricing"><span class="smp-b">Included</span><span class="smp-t">With every job</span><strong>Looked after weekly</strong><span class="smp-l">If you stop, I hand it over so you can run it yourself.</span><span class="smp-go">Price and terms ↓</span></a></div></div></li><li class="pnl"><button class="pnl-h" type="button" aria-expanded="false" aria-controls="pb4"><span class="n">04</span><span class="t">Strategy &amp; Roadmap</span><span class="s">Not sure where to start?</span></button>
+<div class="pnl-b" id="pb1"><div><p class="promise">Drafts the follow-ups nobody has time to write, from your own records. Nothing goes out until you approve&nbsp;it.</p><ul class="chips"><li>Quote follow-ups</li><li>Overdue invoices</li><li>Missing documents</li></ul></div><div class="pnl-r"><a class="smp" href="/plumbing#brief"><span class="smp-b">Sample · made up</span><span class="smp-t">Plumbing &amp; HVAC</span><strong>Larkspur Plumbing</strong><span class="smp-l">A part-paid invoice, a disputed job, a loyal customer.</span><span class="smp-go">Open the sample ↗</span></a><a class="smp" href="/accounting#brief"><span class="smp-b">Sample · made up</span><span class="smp-t">Tax firm</span><strong>Hollis &amp; Wren Tax</strong><span class="smp-l">Asks only for the documents still missing.</span><span class="smp-go">Open the sample ↗</span></a></div></div></li><li class="pnl"><button class="pnl-h" type="button" aria-expanded="true" aria-controls="pb2"><span class="n">02</span><span class="t">Workflow Automation</span><span class="s">Reports &amp; dashboards</span></button>
+<div class="pnl-b" id="pb2"><div><p class="promise">Reports and dashboards that build themselves on a schedule, from the tools you already&nbsp;use.</p><ul class="chips"><li>Monday numbers</li><li>Client reports</li><li>Dashboards</li></ul></div><div class="pnl-r"><a class="smp" href="/plumbing#brief"><span class="smp-b">Sample · made up</span><span class="smp-t">Plumbing &amp; HVAC</span><strong>Larkspur’s Monday brief</strong><span class="smp-l">A revenue dip, explained by two refunds.</span><span class="smp-go">Open the sample ↗</span></a></div></div></li><li class="pnl"><button class="pnl-h" type="button" aria-expanded="true" aria-controls="pb3"><span class="n">03</span><span class="t">Ongoing Support</span><span class="s">Every job includes it</span></button>
+<div class="pnl-b" id="pb3"><div><p class="promise">I check every job each week, fix it when your software changes and reply within one business&nbsp;day.</p><ul class="chips"><li>Weekly checks</li><li>Fixes</li><li>Hand-over if you stop</li></ul></div><div class="pnl-r"><a class="smp" href="#pricing"><span class="smp-b">Included</span><span class="smp-t">With every job</span><strong>Looked after weekly</strong><span class="smp-l">If you stop, I hand it over so you can run it yourself.</span><span class="smp-go">Price and terms ↓</span></a></div></div></li><li class="pnl"><button class="pnl-h" type="button" aria-expanded="true" aria-controls="pb4"><span class="n">04</span><span class="t">Strategy &amp; Roadmap</span><span class="s">Not sure where to start?</span></button>
 <div class="pnl-b" id="pb4"><div><p class="promise">A written plan ranking the 3 to 5 jobs worth handing off first, with what each saves and&nbsp;costs.</p><ul class="chips"><li>Two calls</li><li>Tool review</li><li>Ranked plan</li></ul></div><div class="pnl-r"><a class="smp" href="/agencies"><span class="smp-b">Sample · made up</span><span class="smp-t">Marketing agency</span><strong>Northgate Media</strong><span class="smp-l">A sample roadmap: 48 hours a month found.</span><span class="smp-go">See the sample plan ↗</span></a></div></div></li></ol>
  <p class="toolsline"><b>Works in:</b> Gmail · Outlook · Google Sheets · Google Drive · QuickBooks · ServiceTitan · Housecall Pro · Jobber · HubSpot · Slack. Not listed? If it has an export or an API, it can probably&nbsp;work.</p>
 </div></div></section>
@@ -394,7 +392,7 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
 <script>{
 /* menu: dialog with focus trap and Escape via showModal; JS off falls back to #site-nav */
 const btn=document.getElementById('menu-btn'),dlg=document.getElementById('menu'),cl=document.getElementById('menu-close');
-if(btn&&dlg&&dlg.showModal){btn.setAttribute('role','button');btn.addEventListener('click',e=>{e.preventDefault();dlg.showModal();btn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'});
+if(btn&&dlg&&dlg.showModal){btn.setAttribute('role','button');btn.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();btn.click()}});btn.addEventListener('click',e=>{e.preventDefault();dlg.showModal();btn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'});
  const shut=()=>{if(dlg.open)dlg.close()};cl.addEventListener('click',shut);dlg.querySelectorAll('ul a').forEach(a=>a.addEventListener('click',shut));
  dlg.addEventListener('close',()=>{btn.setAttribute('aria-expanded','false');document.body.style.overflow='';btn.focus()})}
 /* service panels */
