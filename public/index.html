@@ -197,7 +197,8 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
  .js .pnl.open .pnl-h{height:auto;padding-bottom:0}
  .js .pnl.open .pnl-b{padding:var(--s3) var(--s4) var(--s4);flex:1;grid-template-columns:minmax(0,1fr) 260px}
  .js .pnl:not(.open):hover .pnl-h .t{text-decoration:underline;text-decoration-color:var(--red-light)}
- .js .pnl-h:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
+ .js .pnl-h:focus-visible{outline:2px solid var(--red-light);outline-offset:-4px}
+ .js .pnl.open .pnl-h:focus-visible{outline-color:var(--ink)}
 }
 @media(max-width:860px){.pnl-b{grid-template-columns:1fr}.pnl-h .t{font-size:24px}}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
@@ -215,9 +216,8 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
 .hero-c{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:96px;padding-bottom:var(--s9)}
 .hero-c .kick{margin-bottom:var(--s5)}
 .hero-c h1{font-size:88px;line-height:1.0;letter-spacing:-.04em;margin-bottom:var(--s6);text-wrap:balance}
-.draw{position:relative;display:inline-block;padding-bottom:.06em}
-.draw::after{content:"";position:absolute;left:0;right:0;bottom:-.02em;height:.085em;background:var(--red);transform:scaleX(0);transform-origin:left;animation:drawline .75s cubic-bezier(.6,0,.2,1) .55s forwards}
-@keyframes drawline{to{transform:scaleX(1)}}
+.draw{background:linear-gradient(var(--red),var(--red)) 0 100%/0 .085em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:.06em;animation:drawline .75s cubic-bezier(.6,0,.2,1) .55s forwards}
+@keyframes drawline{to{background-size:100% .085em}}
 .hero-c .sub{font:500 24px/1.3 var(--display);max-width:44ch;margin:0 auto var(--s4)}
 .hero-c .price{max-width:52ch;margin:0 auto var(--s5);font-weight:600;color:var(--ink)}
 .hero-c .cta{justify-content:center}
@@ -226,7 +226,7 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
 .js .rv{opacity:0;transform:translateY(10px);animation:rv .6s ease forwards;animation-delay:var(--d)}
 @keyframes rv{to{opacity:1;transform:none}}
 @media(max-width:700px){.hero-c{padding-top:var(--s6)}.hero-c h1{font-size:44px}.hero-c .sub{font-size:20px}.hero-c .kick{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;animation:none}.draw::after{transform:scaleX(1);animation:none}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;animation:none}.draw{background-size:100% .085em;animation:none}}
 /* services, lighter (look G v2) */
 .pnl-b .promise{font-size:19px;line-height:1.45;max-width:36ch}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s4);padding:0;list-style:none}
@@ -319,7 +319,7 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
  <div class="deck rv" style="--d:1300ms" aria-label="Example jobs, illustration">
   <div class="hd"><p class="lab">This week, handed off</p><p class="lab">Illustration</p></div>
   <ul class="deck-static"><li><span>Quote Q-301 · water heater</span><span class="lab" style="color:var(--ink)">Off your desk</span></li><li><span>Missing documents · Pat S.</span><span class="lab" style="color:var(--ink)">Off your desk</span></li><li><span>Invoice INV-7001 · part paid</span><span class="lab" style="color:var(--ink)">Off your desk</span></li><li><span>Monday numbers</span><span class="lab" style="color:var(--ink)">Off your desk</span></li><li><span>Client report · Northgate Media</span><span class="lab" style="color:var(--ink)">Off your desk</span></li></ul>
-  <div class="deck-live" aria-live="polite"><div id="card"></div><p class="queue" id="queue"></p></div>
+  <div class="deck-live"><div id="card"></div><p class="queue" id="queue"></p></div>
   <p class="cap" style="margin-top:12px">Names are made up.</p>
  </div>
 </div></section>
@@ -357,8 +357,8 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
 
 <section class="band" id="pricing"><div class="row" style="padding-top:0"><div class="rail"><p class="lab">Price and terms</p></div><div class="main">
  <div class="found"><h2>The first three clients get&nbsp;more.</h2><div class="ptable">
-<div class="terms"><strong>Setup, one&nbsp;job</strong><div class="amt">$1,500<small>plus any tax</small></div><div class="desc">Half when we sign, the rest once it runs cleanly&nbsp;twice.</div></div>
-<div class="terms"><strong>Looking after&nbsp;it</strong><div class="amt">$500<small>a month, plus any tax</small></div><div class="desc">Month to month. Covers up to three&nbsp;jobs.</div></div>
+<div class="terms"><strong>Setup, one&nbsp;job</strong><div class="amt">$1,500<small>plus any tax</small></div><div class="desc">Half when we&nbsp;sign.</div></div>
+<div class="terms"><strong>Looking after&nbsp;it</strong><div class="amt">$500<small>a month, plus any tax</small></div><div class="desc">Month to month. Stop any&nbsp;month.</div></div>
 <div class="terms"><strong>Software</strong><div class="amt">$0<small>markup</small></div><div class="desc">Your own accounts are billed to you at&nbsp;cost.</div></div>
 </div><p>First three clients, first job: your monthly fee won’t go up for 12 months, and you get everything back, setup included, if it hasn’t run cleanly twice within 30 days of you giving me access. In return I write up how it went, with your OK before anything is&nbsp;shared.</p><details class="full"><summary><span>Full terms</span></summary><dl>
 <div><dt>Setup, one&nbsp;job</dt><dd>Half when we sign, and I start once it’s paid. The other half is due once it has run cleanly twice after going live. If it hasn’t done that in its first 30 days live, you don’t owe it, I refund your first month, and you can stop&nbsp;right&nbsp;away.</dd></div>
@@ -410,7 +410,7 @@ function render(){const t=T[i],n=t.steps.length,wait=s>n&&t.need&&!t.ok,done=t.o
  c.innerHTML='<div class="hd"><span class="what">'+t.what+'</span><span class="state'+(wait?' need':'')+'">'+st+'</span></div><p class="meta">'+t.meta+'</p><ul class="steps">'+t.steps.map((x,k)=>'<li class="'+(done||s>k?'tick':'')+'"><i></i>'+x+'</li>').join('')+'</ul>'+
  (t.draft&&s>n?'<p class="draft">'+t.draft+'</p>':'')+(wait?'<div class="okrow"><button type="button" id="ok">Approve</button><span>Nothing goes out until you press&nbsp;it.</span></div>':'')+(done?'<span class="stamp">'+SV+'Off your desk</span>':'');
  q.textContent=i+1<T.length?'Next: '+T.slice(i+1).map(x=>x.short).join(' · '):'';
- const b=document.getElementById('ok');if(b)b.onclick=()=>{t.ok=true;render();tm=setTimeout(next,1800)}}
+ const b=document.getElementById('ok');if(b)b.onclick=()=>{t.ok=true;render();c.tabIndex=-1;c.focus({preventScroll:true});tm=setTimeout(next,1800)}}
 function play(){const t=T[i];if(s<=t.steps.length){s++;render();if(s<=t.steps.length||!t.need)tm=setTimeout(play,RM?0:900);else if(!t.need)tm=setTimeout(next,2200)}else if(!t.need){tm=setTimeout(next,2200)}}
 function next(){if(i+1>=T.length)return;i++;s=0;render();tm=setTimeout(play,700)}
 if(c){if(RM){s=T[0].steps.length+1;render()}else{render();tm=setTimeout(play,700)}}
@@ -418,8 +418,6 @@ if(c){if(RM){s=T[0].steps.length+1;render()}else{render();tm=setTimeout(play,700
 <script>
 (()=>{const ink=(t,on)=>{if(!t)return;if(!('IntersectionObserver' in window)){on.classList.add('inked');return}
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.intersectionRatio>=.6||(e.isIntersecting&&e.intersectionRect.height>=innerHeight*.5))){on.classList.add('inked');io.disconnect()}},{threshold:[0,.25,.6]});io.observe(t)};
-ink(document.querySelector('.ledger-box'),document.querySelector('.ledger-box'));
-ink(document.querySelector('.statement .last'),document.querySelector('.statement'));
 const a=document.querySelector('.away');let gone=0;
 const show=m=>{a.querySelector('.m').textContent=m+' min';a.hidden=false;document.getElementById('away-sr').textContent='While you were away ('+m+' min), nothing here needed you.'};
 a.querySelector('a').addEventListener('click',()=>{a.hidden=true});
