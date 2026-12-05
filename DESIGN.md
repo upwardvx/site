@@ -12,6 +12,9 @@ The page reads like a ledger statement: ruled lines, square corners, figures in 
 | accent | #A8431F | underline, buttons, overdue figures and stamps (darkened terracotta for AA on sand) |
 | statement | #FBF6EC | sample statement card |
 | night | #1E3A2F | closing band; text #F7F0E3, muted #CBD6CC |
+| paper-deep | #DED0B5 | second tone for alternating bands on the home page (ink 8.1:1, muted 6.2:1). Red text never sits on it directly. |
+| hair-deep | #A8946F | hairlines and borders on paper-deep |
+| accent-light | #E3936A | the one red mark on forest (5.1:1); never on light tones |
 
 ## Type
 - Display: Bricolage Grotesque 500/700/800
