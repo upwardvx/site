@@ -20,11 +20,16 @@ The page reads like a ledger statement: ruled lines, square corners, figures in 
 - Display: Bricolage Grotesque 500/700/800
 - Body: IBM Plex Sans 400/500/600
 - Figures and labels: IBM Plex Mono, never below 12px
-- The home hero headline is centred, with one fixed break between its two sentences and `text-wrap: balance` inside each; the fallback is local Arial scaled to Bricolage's width, so nothing shifts when the font loads.
+- The home hero is two columns on desktop (copy left, the illustration right) and stacked below 1000px. The headline is left-aligned with `text-wrap: balance` and `&nbsp;` before its last word; the fallback is local Arial scaled to Bricolage's width, so nothing shifts when the font loads.
 
 ## Shape and motion
 - Square corners everywhere. Hairline, thick and double rules carry the structure.
-- Two inks: red means it needs you, forest means it's off your desk. On the home page the red underline under "Keep the good work." draws in once on load, and the hero's task card (an illustration with made-up names) plays one job's steps, stops at a red NEEDS YOUR OK with an Approve button, and only moves on when the visitor presses it; approved jobs get the forest OFF YOUR DESK stamp. On /plumbing and /accounting the hero chores start as loose slips, the stamp presses onto each one (once, no loop) and each files flat into the ledger with the old status still visible, plain. (It was struck through, but a strike reads as done and the overdue or missing item isn't.) On phones it fires when the ledger scrolls into view.
+- Two inks: red means it needs you, forest means it's off your desk. On the home page red is used for nothing else: buttons and link underlines there are forest (the sample pages still use red buttons).
+- Home page, top to bottom: hero; "What it works in" (five tool categories, no third-party logos); "See it run" (one tab set: Plumbing & HVAC, Tax firm, Agency, each with the sample's pain line, what it does, one draft card and a link to the full sample); "How it works" (a sticky approval card beside three steps: the draft, the checks, your tap); About (`#me`); Price and terms (`#pricing`, full terms at `#terms`); Questions; the closing ask.
+- Home hero illustration ("Illustration · names made up"): the week's six items (Q-301, INV-7001, Pat's 1099-B, the Monday numbers, the Northgate report, a client's question) start as a scattered pile of slips with their red ages, then glide into a ruled list with each one's status. One draft card (Q-301) fades in at a red NEEDS YOUR OK with an Approve button; pressing it stamps the card forest SENT and the line under it reads "Nothing needs you." The facts match the samples.
+- Motion on the home page runs only at 1000px+ with a fine pointer and no reduced-motion preference (the `mo` class set in the head): the pile settling (transforms only, so no layout shift), the tool columns rising in once, and the how-it-works card outlining the part being read. Everyone else, and the page without JS, gets the finished layout. Without JS the three samples stack in full and the hero card says nothing is sent until you approve it.
+- The tabs are a `role="tablist"` with arrow keys, Home and End, added by script; the panels are plain sections until then.
+- On /plumbing and /accounting the hero chores start as loose slips, the stamp presses onto each one (once, no loop) and each files flat into the ledger with the old status still visible, plain. (It was struck through, but a strike reads as done and the overdue or missing item isn't.) On phones it fires when the ledger scrolls into view.
 - On the sample pages, the sample brief swings down from its top edge as it feeds out on scroll (scroll-driven CSS where supported, fully shown elsewhere) and its last line gets the same stamp.
 - "While you were away": after a visitor leaves the tab for 60s+ and returns, one dismissible slip says nothing here needed them. Once per session.
 - The circled ↗ is the link cursor on desktop on the three sample pages (not the home page); while pressed it becomes the forest stamp. Nothing else follows the mouse.
@@ -33,7 +38,7 @@ The page reads like a ledger statement: ruled lines, square corners, figures in 
 - Under `prefers-reduced-motion` everything renders already stamped and printed.
 
 ## The ask and the long parts
-- Email is the one main ask. "Email me" sits in the masthead, and the primary buttons are mailto links to siddharth@upwardvx.com with a pre-filled subject. The calendar appears once per page, as a secondary text link under the hero button.
+- Email is the one main ask. "Email me" sits in the masthead, and the primary buttons are mailto links to siddharth@upwardvx.com with a pre-filled subject (on the home page and /plumbing, also a body: The job / Hours a week / Software). The calendar appears once per page, as a secondary text link under the hero button.
 - Price rows show the label, the amount and one fragment quoted verbatim from the terms. The full terms, unchanged, sit in a native `<details>` labelled "Full terms", so they work without JS.
 - /plumbing's scenarios are tabs on desktop and a ruled list with one 44px+ row per case below 700px. On phones each case's checks collapse into a `<details>` summary.
 - Logos: `brand/logos/wordmark-black.svg` on sand, `wordmark-white.svg` on the closing band (tightly cropped copies of the originals).
