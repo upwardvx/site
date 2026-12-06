@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script>document.documentElement.classList.add("js")</script>
-<title>Hand off the busywork. Keep the good work. · Upward Ventures</title>
-<meta name="description" content="AI agents and workflow automation for plumbing and HVAC shops, small tax firms and marketing agencies. Built inside your own tools, approved by your team. $1,500 to set up.">
-<meta property="og:title" content="Hand off the busywork. Keep the good work.">
-<meta property="og:description" content="AI agents and automations built inside the tools you already use. Nothing reaches a customer until you approve it.">
+<script>document.documentElement.classList.add("js");if(matchMedia("(min-width:1000px) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches)document.documentElement.classList.add("mo")</script>
+<title>The follow-ups nobody gets to, drafted for you · Upward Ventures</title>
+<meta name="description" content="AI follow-ups and reports for owner-run businesses: quote follow-ups, unpaid-invoice reminders and missing-document requests, drafted inside the tools you already use. Nothing is sent until you approve it. $1,500 to set up.">
+<meta property="og:title" content="The follow-ups nobody gets to, drafted for you.">
+<meta property="og:description" content="Quote follow-ups, unpaid-invoice reminders and missing-document requests, written each week inside the tools you already use. Nothing is sent until you approve it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://upwardvx.com/">
 <meta name="theme-color" content="#EADFCC">
@@ -28,13 +28,14 @@
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Upward Ventures","url":"https://upwardvx.com/","logo":"https://upwardvx.com/brand/icons/apple-touch-icon.png","image":"https://upwardvx.com/brand/og.png","description":"Takes one recurring job only the owner seems able to do and sets it up to run in the tools the business already uses.","email":"siddharth@upwardvx.com","areaServed":{"@type":"Country","name":"United States"},"address":{"@type":"PostalAddress","addressLocality":"Los Angeles","addressRegion":"CA","addressCountry":"US"},"founder":{"@type":"Person","name":"Siddharth Shah","url":"https://siddharthshah.me/","sameAs":["https://www.linkedin.com/in/iamsiddharthshah"]}}
 </script>
 <style>
-/* Home: look G. Tokens and rules from DESIGN.md */
+/* Home v2. Tokens and rules from DESIGN.md */
 :root{
  --paper:#EADFCC;--deep:#DED0B5;--slip:#FBF6EC;--ink:#1E3A2F;--muted:#4A4636;--hair:#C4B293;--hair-deep:#A8946F;
  --red:#A8431F;--red-light:#E3936A;--cream:#F7F0E3;--cream-muted:#CBD6CC;
  --display:"Bricolage Grotesque","Bricolage Fallback",Arial,sans-serif;--body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;--s9:112px;
- --max:1180px;--rail:170px;
+ --max:1180px;
+ --lift:cubic-bezier(.2,.8,.2,1);--strike:cubic-bezier(.7,0,.9,.5);--settle:cubic-bezier(.2,.9,.2,1);--feed:cubic-bezier(.6,0,.2,1)
 }
 @font-face{font-family:"Bricolage Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:700 800;size-adjust:91%}
 @font-face{font-family:"Bricolage Fallback";src:local("Arial"),local("ArialMT");font-weight:400 600;size-adjust:91%}
@@ -44,24 +45,23 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--b
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .nw{white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* bands and grid */
 .band{background:var(--paper)}.band.deep{background:var(--deep)}.band.forest{background:var(--ink);color:var(--cream)}
 .row{max-width:var(--max);margin:0 auto;padding:var(--s9) var(--s5)}
-.row>.rail{margin-bottom:var(--s4)}
-.row>.rail .lab{display:inline-block;border-top:2px solid var(--ink);padding-top:var(--s2)}
-.forest .row>.rail .lab{border-top-color:var(--cream-muted)}
+.rail{margin-bottom:var(--s4)}
+.rail .lab{display:inline-block;border-top:2px solid var(--ink);padding-top:var(--s2)}
+.forest .rail .lab{border-top-color:var(--cream-muted)}
 .lab{font:600 12.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0}
 .forest .lab{color:var(--cream-muted)}
 h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;color:inherit}
-h1{font-weight:800;font-size:84px;line-height:.98;letter-spacing:-.035em}
 h2{font-weight:700;font-size:44px;line-height:1.05;letter-spacing:-.025em;margin-bottom:var(--s5)}
 h3{font-weight:700;font-size:20px;line-height:1.2}
 p{margin:0;text-wrap:pretty}
 .measure{max-width:62ch}
+.intro{margin-bottom:var(--s6)}
 .muted{color:var(--muted)}
 .cap{font-style:italic;font-size:14px;color:var(--muted)}
-br.m{display:none}
-.u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:.08em;text-underline-offset:.12em}
 /* masthead + menu */
 .mast{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--hair)}
 .mast .in{max-width:var(--max);margin:0 auto;padding:var(--s3) var(--s5);display:flex;align-items:center;gap:var(--s5)}
@@ -69,7 +69,7 @@ br.m{display:none}
 .nav{display:flex;gap:var(--s5);margin-left:auto}
 .nav a,.mast .mail{font:600 12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;padding:14px 0;min-height:44px;display:inline-flex;align-items:center}
 .nav a:hover{text-decoration:underline}
-.mast .mail{border-bottom:2px solid var(--red)}
+.mast .mail{border-bottom:2px solid var(--ink)}
 .menu-btn{display:none;margin-left:auto;font:600 12.5px/1 var(--mono);letter-spacing:.06em;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);min-width:72px;height:44px;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
 dialog.menu{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--paper);color:var(--ink)}
 dialog.menu::backdrop{background:rgba(30,58,47,.4)}
@@ -79,59 +79,157 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
 .menu .mfoot{position:absolute;left:0;right:0;bottom:0;padding:var(--s5);border-top:1px solid var(--hair);background:var(--paper)}
 .menu .mfoot .btn{width:100%;justify-content:center}
 .menu .mfoot p{margin-top:var(--s3);text-align:center}
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:var(--slip);font:600 16px/1 var(--body);padding:16px 22px;min-height:48px;text-decoration:none;border:0;cursor:pointer}
-.btn.forest{background:var(--ink);color:var(--cream)}
+/* buttons and links: forest, because red means it needs you */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);font:600 17px/1 var(--body);padding:16px 24px;min-height:52px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{text-decoration:underline;text-underline-offset:4px}
 .forest .btn{background:var(--cream);color:var(--ink)}
-.txt{font:500 14px/1 var(--mono);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
-/* hero */
-.hero .row{padding-top:var(--s8);padding-bottom:var(--s8)}
-.hero h1{margin-bottom:var(--s6)}
-.sub{font:500 24px/1.25 var(--display);letter-spacing:-.015em;margin-bottom:var(--s4)}
-.sub span{display:block}
-.price{font-weight:600;margin:var(--s4) 0 var(--s5)}
-.cta{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center}
-.after{font:500 13px/1.6 var(--mono);color:var(--muted);margin-top:var(--s4)}
-/* task deck */
-.deck{background:var(--slip);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:var(--s5);min-height:350px;position:relative}
-.deck .hd{display:flex;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s3)}
-.deck .what{font:700 20px/1.2 var(--display)}
-.deck .meta{font:500 13px/1.5 var(--mono);color:var(--muted);margin:4px 0 var(--s3)}
+.forest .btn:focus-visible{outline-color:var(--cream)}
+.txt{font:500 14px/1 var(--mono);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;padding:12px 0}
+.go{font:600 13px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--ink);padding:12px 0 6px;display:inline-block}
+.go:hover{border-bottom-width:3px}
+.cta{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center;position:relative}
 .state{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--hair-deep);padding:6px 8px;white-space:nowrap;align-self:start;flex:none}
 .state.need{color:var(--red);border-color:var(--red)}
-.steps{list-style:none;padding:0;margin:0}
-.steps li{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--hair);font-size:15px;color:var(--muted)}
-.steps li i{width:14px;height:14px;border:1.5px solid var(--hair-deep);flex:none;position:relative}
-.steps li.tick{color:var(--ink)}.steps li.tick i{background:var(--ink);border-color:var(--ink)}
-.steps li.tick i::after{content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid var(--slip);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.draft{margin-top:var(--s3);border-left:3px solid var(--hair-deep);padding:6px 10px;font-size:14.5px;background:var(--paper)}
-.okrow{display:flex;gap:var(--s3);align-items:center;margin-top:var(--s3);flex-wrap:wrap}
-.okrow button{font:600 15px/1 var(--body);background:var(--ink);color:var(--cream);border:0;padding:13px 16px;min-height:44px;cursor:pointer}
-.okrow span{font-size:13px;color:var(--muted)}
-.stamp{display:inline-flex;gap:6px;align-items:center;color:var(--ink);border:2px solid var(--ink);padding:5px 10px;font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;transform:rotate(-3deg);margin-top:var(--s3)}
-.stamp svg{width:14px;height:14px}
-.queue{font:500 12px/1.6 var(--mono);color:var(--muted);margin-top:var(--s3)}
-.deck-static{list-style:none;padding:0;margin:0}.deck-static li{display:flex;justify-content:space-between;gap:var(--s3);padding:10px 0;border-top:1px solid var(--hair);font-size:15px}
-.js .deck-static{display:none}.deck-live{display:none}.js .deck-live{display:block}
-/* jobs */
-.intro{margin-bottom:var(--s6)}
+.state.done{color:var(--ink);border-color:var(--ink)}
+.stamp{display:inline-flex;gap:6px;align-items:center;color:var(--ink);border:2px solid var(--ink);padding:5px 10px;font:600 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;transform:rotate(-4deg);background:var(--slip)}
+.stamp svg{width:15px;height:15px}
 
-/* samples */
-.proof{font-style:italic;font-size:14px;color:var(--muted);margin-bottom:var(--s3)}
-/* steps */
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6)}
-.how>div{border-top:2px solid var(--ink);padding-top:var(--s4)}
-.how h3{font-size:22px;margin:var(--s2) 0}
-.how p{color:var(--muted);font-size:16px}
-/* me */
+/* 1 hero: the week settles into one note */
+.hero .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:var(--s7) 56px;align-items:center;padding-top:var(--s8);padding-bottom:var(--s9)}
+.hero .kick{margin-bottom:var(--s5)}
+.hero h1{font-weight:800;font-size:clamp(52px,5.3vw,66px);line-height:1;letter-spacing:-.035em;margin-bottom:var(--s5)}
+.hero .sub{font-size:20px;line-height:1.5;max-width:40ch;margin-bottom:var(--s6)}
+.facts{font:500 13.5px/1.6 var(--mono);color:var(--muted);margin-top:var(--s4)}
+.desk{position:relative;margin:0}
+.desk-hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px var(--s3);margin-bottom:var(--s3)}
+.wk{list-style:none;margin:0;padding:0;position:relative;z-index:2}
+.wk li{display:flex;align-items:baseline;gap:12px;background:var(--slip);border:1px solid var(--ink);margin-top:-1px;padding:9px 12px;font-size:15px;line-height:1.35}
+.wk .k{font:600 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);width:92px;flex:none}
+.wk .t{flex:1;font-weight:600}
+.wk .s{display:grid;flex:none;text-align:right;font:600 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.wk .s>span{grid-area:1/1}
+.wk .was{color:var(--red);opacity:0}
+.wk .now{color:var(--ink)}
+.wk .now.need{color:var(--red)}
+.okc{position:relative;z-index:1;background:var(--slip);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;padding:var(--s4) var(--s5) var(--s5);margin-top:var(--s5);box-shadow:0 14px 32px rgba(30,58,47,.12)}
+.okc-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s3)}
+.okc .draft{font-size:16px;line-height:1.5;border-left:3px solid var(--hair-deep);padding-left:12px;margin-bottom:var(--s3)}
+.okc .chk{list-style:none;margin:0 0 var(--s4);padding:0;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 16px}
+.okc .chk li::before,.ac .chk li::before{content:"✓ ";color:var(--ink);font-weight:600}
+.okrow{display:none;gap:var(--s3);align-items:center;flex-wrap:wrap}
+.js .okrow{display:flex}
+.js .nojs{display:none}
+.okrow button{font:600 15px/1 var(--body);background:var(--ink);color:var(--cream);border:0;padding:13px 18px;min-height:44px;cursor:pointer}
+.okrow button[disabled]{background:var(--hair);color:var(--muted);cursor:default}
+.okrow span,.nojs{font-size:14px;color:var(--muted)}
+.okc .stamp{position:absolute;right:20px;bottom:22px;visibility:hidden}
+.okc.sent .stamp{visibility:visible}
+.tally{margin-top:var(--s5);text-align:center;color:var(--ink)}
+/* desktop motion only: the mess, before it settles */
+@media(min-width:1000px){
+ .mo .wk li{transition:transform .9s var(--settle),box-shadow .9s ease;transition-delay:calc(var(--i)*70ms)}
+ .mo .wk .s>span{transition:opacity .4s ease calc(var(--i)*70ms + .5s)}
+ .mo .okc{transition:opacity .5s ease 1.05s,transform .8s var(--settle) 1.05s}
+ .mo .tally{transition:opacity .5s ease 1.6s}
+ .mo .desk.mess .wk li{transform:translate(var(--mx),var(--my)) rotate(var(--mr));box-shadow:0 10px 22px rgba(30,58,47,.14)}
+ .mo .desk.mess .wk .was{opacity:1}
+ .mo .desk.mess .wk .now{opacity:0}
+ .mo .desk.mess .okc{opacity:0;transform:translateY(18px) scale(.97);visibility:hidden}
+ .mo .desk.mess .tally{opacity:0}
+ .mo .okc.sent .stamp{animation:press .32s var(--strike) both}
+ @keyframes press{from{transform:rotate(-12deg) scale(1.9);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+}
+
+/* 2 what it works in */
+.tools{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tools li{background:var(--slip);border:1px solid var(--ink);margin-left:-1px;padding:var(--s5) var(--s4);display:flex;flex-direction:column;gap:var(--s3);min-height:236px}
+.tools li:first-child{margin-left:0}
+.tools .n{font:600 12.5px/1 var(--mono);color:var(--muted)}
+.tools p{font-size:16px;line-height:1.5;color:var(--muted)}
+.tools h3{margin-top:auto;font-size:22px;padding-top:var(--s3);border-top:2px solid var(--ink)}
+.promise{margin-top:var(--s6);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);align-items:baseline}
+.promise strong{font:700 24px/1.25 var(--display);letter-spacing:-.01em}
+.promise p{font-size:16px;color:var(--muted);max-width:52ch}
+@media(min-width:1000px){
+ .mo .tools li{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .7s var(--settle);transition-delay:calc(var(--i)*90ms)}
+ .mo .tools.in li{opacity:1;transform:none}
+}
+
+/* 3 see it run: tabs */
+.tabs-nav{display:none}
+.js .tabs-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:2px solid var(--ink);margin-bottom:var(--s6)}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:var(--s4) var(--s4) var(--s3);min-height:64px;border:1px solid transparent;border-bottom:0;margin-bottom:-2px}
+.tab .lab{font-size:12px}
+.tab b{font:700 22px/1.15 var(--display);letter-spacing:-.01em}
+.tab:hover b{text-decoration:underline;text-underline-offset:4px}
+.tab[aria-selected="true"]{background:var(--slip);border-color:var(--ink);border-bottom:2px solid var(--slip)}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
+.tp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);align-items:start}
+.tp+.tp{margin-top:var(--s8);padding-top:var(--s7);border-top:2px solid var(--ink)}
+.js .tp+.tp{margin-top:0;padding-top:0;border-top:0}
+.tp[hidden]{display:none}
+.tp:focus-visible{outline-offset:8px}
+.tp .who{margin-bottom:var(--s3)}
+.js .tp .who{display:none}
+.tp .pain{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin-bottom:var(--s5)}
+.does{list-style:none;margin:0 0 var(--s5);padding:0;border-top:1px solid var(--hair-deep)}
+.does li{padding:10px 0 10px 26px;border-bottom:1px solid var(--hair-deep);position:relative;font-size:17px}
+.does li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:2px;background:var(--ink)}
+.proof{font-style:italic;font-size:14px;color:var(--muted);margin-bottom:var(--s3);max-width:52ch}
+.dc{margin:0;background:var(--slip);border:1px solid var(--ink);border-top:6px double var(--ink);padding:var(--s5)}
+.dc-h{display:flex;justify-content:space-between;gap:var(--s3);align-items:center;margin-bottom:var(--s3)}
+.dc .subj{font:500 13px/1.5 var(--mono);color:var(--muted);margin-bottom:var(--s3)}
+.dc .draft{font-size:16px;line-height:1.55;border-left:3px solid var(--hair-deep);padding-left:12px}
+.dc .draft+.draft{margin-top:var(--s2)}
+.dc figcaption{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--hair);font:500 12.5px/1.5 var(--mono);color:var(--muted)}
+
+/* 4 how it works: sticky approval card */
+.how-in{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:var(--s8);align-items:start}
+.ac{position:sticky;top:96px;margin:0;background:var(--slip);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:var(--s4)}
+.ac-h{display:flex;justify-content:space-between;gap:var(--s3);align-items:center;padding:0 4px var(--s3)}
+.ac .blk{padding:var(--s3);outline:2px solid transparent;outline-offset:-2px;transition:outline-color .3s ease,background-color .3s ease}
+.ac .blk+.blk{border-top:1px solid var(--hair)}
+.ac .subj{font:500 13px/1.5 var(--mono);color:var(--muted);margin:4px 0 var(--s2)}
+.ac .draft{font-size:15px;line-height:1.5;border-left:3px solid var(--hair-deep);padding-left:12px}
+.ac .chk{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
+.ac .chk li{display:flex;gap:6px var(--s3);padding:3px 0}
+.ac .chk li span{flex:1}
+.ac .chk b{font:600 12.5px/1.6 var(--mono);color:var(--muted);flex:none}
+.ac .acts{display:flex;gap:var(--s2);margin-top:6px}
+.ac .acts span{flex:1;display:grid;place-items:center;min-height:42px;border:1px solid var(--ink);font:600 15px/1 var(--body)}
+.ac .acts span:first-child{background:var(--ink);color:var(--cream)}
+.ac figcaption{padding:var(--s3) 4px 0;font:500 12.5px/1.5 var(--mono);color:var(--muted)}
+.mo .ac .blk[data-on]{outline-color:var(--ink);background:var(--paper)}
+.hsteps{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.hsteps li{padding:var(--s6) 0;border-bottom:1px solid var(--hair-deep)}
+.hsteps h3{font-size:28px;margin:var(--s2) 0 var(--s3)}
+.hsteps p{color:var(--muted);max-width:46ch}
+.mo .hsteps li{min-height:52vh;display:flex;flex-direction:column;justify-content:center}
+.mo .hsteps li[data-on] .lab{color:var(--ink)}
+.before{margin-bottom:var(--s7);max-width:62ch}
+
+/* 5 about, pricing, questions, close */
 .me{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--s6);align-items:start}
 .me img{width:200px;height:200px;object-fit:cover;outline:1px solid var(--ink);outline-offset:4px;display:block}
 .me p{margin-top:var(--s4)}
-/* founding slip */
 .found{background:var(--slip);border:1px solid var(--ink);border-top:6px double var(--ink);padding:var(--s6)}
 .found h2{font-size:36px;margin-bottom:var(--s4)}
 .found p{max-width:60ch}
-/* faq */
+.ptable{margin:var(--s4) 0 var(--s3);border-top:2px solid var(--ink)}
+.terms{display:grid;grid-template-columns:200px 200px 1fr;gap:6px 24px;padding:14px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.terms>strong{font:700 18px/1.2 var(--display)}
+.terms .amt{font:600 24px/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.terms .amt small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.terms .desc{color:var(--muted);font-size:16px}
+.full summary{display:flex;align-items:center;gap:10px;min-height:52px;font:500 15px/1 var(--mono);cursor:pointer;list-style:none}
+.full summary::-webkit-details-marker{display:none}
+.full summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border:2px solid var(--ink);font-weight:600}
+.full[open] summary::before{content:"−"}
+.full summary span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.full dl{margin:0;padding:0 0 var(--s3)}
+.full dl>div{display:grid;grid-template-columns:200px minmax(0,64ch);gap:4px 24px;padding:12px 0;border-top:1px dashed var(--hair)}
+.full dt{font:700 17px/1.3 var(--display)}
+.full dd{margin:0;color:var(--muted);font-size:16px}
 .faq details{border-top:1px solid var(--hair-deep)}
 .faq details:last-child{border-bottom:1px solid var(--hair-deep)}
 .faq summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;gap:var(--s3);font:700 20px/1.25 var(--display)}
@@ -139,110 +237,68 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
 .faq summary::before{content:"+";font:600 18px/1 var(--mono);color:var(--ink);width:16px}
 .faq details[open] summary::before{content:"−"}
 .faq details p{padding:0 0 var(--s4) 28px;color:var(--muted);max-width:62ch}
-/* close */
 .close h2{font-size:64px;line-height:1;letter-spacing:-.03em}
 .close p{color:var(--cream-muted);max-width:52ch;margin-bottom:var(--s5)}
 .close .addr{font:500 14px/1 var(--mono);color:var(--cream)}
 .foot{border-top:1px solid rgba(247,240,227,.25);margin-top:var(--s8);padding-top:var(--s5);display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);justify-content:space-between;align-items:center;font:500 13px/1.6 var(--mono);color:var(--cream-muted)}
-.foot .logo{color:var(--cream);height:24px}
+.foot .logo{height:24px}
 .foot nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
 .foot a{color:var(--cream)}
-/* phone */
+.foot a:focus-visible{outline-color:var(--cream)}
+
+/* narrower screens: finished layout, nothing moves */
 @media(max-width:999px){
  .row{padding:64px 20px}
  .nav,.mast .mail{display:none}
  .menu-btn{display:inline-flex}
+ .hero .row{grid-template-columns:1fr;padding-top:var(--s6);padding-bottom:var(--s8)}
+ .tools{grid-template-columns:1fr;border-top:2px solid var(--ink)}
+ .tools li{margin-left:0;margin-top:-1px;min-height:0;display:grid;grid-template-columns:40px 180px minmax(0,1fr);gap:var(--s2) var(--s4);align-items:baseline;background:transparent;border-width:0 0 1px;border-color:var(--hair-deep);padding:var(--s4) 0}
+ .tools h3{grid-column:2;grid-row:1;margin:0;padding:0;border:0;font-size:20px}
+ .tools p{grid-column:3}
+ .tp{grid-template-columns:1fr;gap:var(--s5)}
+ .how-in{grid-template-columns:1fr;gap:var(--s6)}
+ .ac{position:static}
 }
-@media(max-width:860px){
- .how,.me{grid-template-columns:1fr}
-}
+@media(max-width:860px){.me{grid-template-columns:1fr}}
 @media(max-width:700px){
- h1{font-size:44px;line-height:1;letter-spacing:-.03em}
- br.d{display:none}br.m{display:inline}
+ .hero h1{font-size:44px;letter-spacing:-.03em}
+ .hero .sub{font-size:18px}
  h2{font-size:30px;line-height:1.1}
  body{font-size:17px;line-height:1.55}
- .sub{font-size:20px;line-height:1.3}
- .hero .rail{display:none}
- .hero .row{padding-top:var(--s6)}
+ .wk li{flex-wrap:wrap;gap:2px 10px}
+ .wk .k{width:auto}
+ .wk .t{flex-basis:100%;order:3}
+ .wk .s{margin-left:auto;text-align:right}
+ .okc{padding:var(--s4)}
+ .okc .stamp{position:static;margin-top:var(--s3);display:none}
+ .okc.sent .stamp{display:inline-flex}
+ .tools li{grid-template-columns:32px minmax(0,1fr);padding:var(--s3) 0}
+ .tools h3{grid-column:2}
+ .tools p{grid-column:2}
+ .promise strong{font-size:21px}
+ .tab{padding:var(--s3) 10px;gap:4px}
+ .tab b{font-size:17px}
+ .tp .pain{font-size:26px}
+ .dc{padding:var(--s4)}
+ .hsteps h3{font-size:22px}
  .close h2{font-size:40px}
  .found{padding:var(--s5)}.found h2{font-size:28px}
  .me img{width:160px;height:160px}
+ .terms{grid-template-columns:1fr;gap:4px}.full dl>div{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.stamp{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* look G additions */
-.svc{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.pnl{border-bottom:1px solid var(--hair);background:var(--paper)}
-.pnl-h{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:14px;width:100%;padding:var(--s4) 0 var(--s2);cursor:default}
-.pnl-h:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.pnl-h .n{font:600 12.5px/1 var(--mono);color:var(--muted);flex:none}
-.pnl-h .t{font:700 30px/1.1 var(--display);letter-spacing:-.02em}
-.pnl-h .s{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.pnl-b{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:var(--s5);padding:var(--s2) 0 var(--s5)}
-.pnl-b .promise{font-size:18px;margin-bottom:var(--s3);max-width:44ch}
-.pnl-b .amt{font:600 15px/1.4 var(--mono);margin-bottom:var(--s3)}
-.pnl-b .links{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
-.toolsline{font:500 13.5px/1.8 var(--mono);color:var(--muted);margin-top:var(--s5)}
-.toolsline b{color:var(--ink);font-weight:600}
-@media(min-width:1000px){
- .js .svc{display:flex;gap:0;height:480px;border-top:0}
- .js .pnl{flex:1 1 0;border:1px solid var(--ink);margin-right:-1px;overflow:hidden;display:flex;flex-direction:column;transition:flex-grow .35s ease}
- .js .pnl.open{flex-grow:3.4;background:var(--slip)}
- .js .pnl:not(.open){background:var(--ink);color:var(--cream)}
- .js .pnl-h{cursor:pointer;flex-direction:column;align-items:flex-start;height:100%;padding:var(--s4);gap:var(--s3)}
- .js .pnl:not(.open) .pnl-h .n{color:var(--cream-muted)}
- .js .pnl:not(.open) .pnl-h .t{writing-mode:vertical-rl;transform:rotate(180deg);font-size:26px;margin-top:auto;white-space:nowrap}
- .js .pnl:not(.open) .pnl-h .s{display:none}
- .js .pnl:not(.open) .pnl-b{display:none}
- .js .pnl.open .pnl-h{height:auto;padding-bottom:0}
- .js .pnl.open .pnl-b{padding:var(--s3) var(--s4) var(--s4);flex:1;grid-template-columns:minmax(0,1fr) 260px}
- .js .pnl:not(.open):hover .pnl-h .t{text-decoration:underline;text-decoration-color:var(--red-light)}
- .js .pnl-h:focus-visible{outline:2px solid var(--red-light);outline-offset:-4px}
- .js .pnl.open .pnl-h:focus-visible{outline-color:var(--ink)}
-}
-@media(max-width:860px){.pnl-b{grid-template-columns:1fr}.pnl-h .t{font-size:24px}}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
-.card{background:var(--slip);border:1px solid var(--ink);border-top:6px double var(--ink);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3)}
-.card .badge{font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);padding:5px 7px;align-self:start}
-.card h3{font-size:22px}
-.card .for{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.card p{font-size:16px}
-.card .proof{font:italic 400 14px/1.4 var(--body);color:var(--muted)}
-.card .shows{font:500 12.5px/1.4 var(--mono);color:var(--muted);border-top:1px solid var(--hair);padding-top:var(--s2);margin-top:auto}
-@media(max-width:860px){.cards{grid-template-columns:1fr}}
-.found .pr{font-weight:600;margin-bottom:var(--s3)}
-
-/* hero, centred (look G v2) */
-.hero-c{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:96px;padding-bottom:var(--s9)}
-.hero-c .kick{margin-bottom:var(--s5)}
-.hero-c h1{font-size:88px;line-height:1.0;letter-spacing:-.04em;margin-bottom:var(--s6);text-wrap:balance}
-.draw{background:linear-gradient(var(--red),var(--red)) 0 100%/0 .085em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:.06em;animation:drawline .75s cubic-bezier(.6,0,.2,1) .55s forwards}
-@keyframes drawline{to{background-size:100% .085em}}
-.hero-c .sub{font:500 24px/1.3 var(--display);max-width:44ch;margin:0 auto var(--s4)}
-.hero-c .price{max-width:52ch;margin:0 auto var(--s5);font-weight:600;color:var(--ink)}
-.hero-c .cta{justify-content:center}
-.hero-c .after{margin-top:var(--s3)}
-.hero-c .deck{text-align:left;width:100%;max-width:600px;margin-top:var(--s7)}
-.js .rv{opacity:0;transform:translateY(10px);animation:rv .6s ease forwards;animation-delay:var(--d)}
-@keyframes rv{to{opacity:1;transform:none}}
-@media(max-width:700px){.hero-c{padding-top:var(--s6)}.hero-c h1{font-size:44px}.hero-c .sub{font-size:20px}.hero-c .kick{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;animation:none}.draw{background-size:100% .085em;animation:none}}
-/* services, lighter (look G v2) */
-.pnl-b .promise{font-size:19px;line-height:1.45;max-width:36ch}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s4);padding:0;list-style:none}
-.chips li{font:500 12px/1 var(--mono);border:1px solid var(--hair-deep);padding:7px 9px;background:var(--paper)}
-.js .pnl.open .chips li{background:var(--paper)}
-
-:root{--lift:cubic-bezier(.2,.8,.2,1);--strike:cubic-bezier(.7,0,.9,.5);--settle:cubic-bezier(.2,.9,.2,1);--feed:cubic-bezier(.6,0,.2,1)}
+/* away slip and booking slip (shared with the sample pages) */
 .away{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:12px;background:#FBF6EC;color:var(--ink);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;padding:10px 8px 10px 18px;font-size:16px;line-height:1.45;box-shadow:0 8px 24px rgba(30,58,47,.12)}
 .away[hidden]{display:none}
 .away p{margin:0}
 .away .lab{white-space:nowrap;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
-.away a{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
+.away a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
 .away .x{flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--ink);font-size:24px;line-height:1}
 .away .x:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 @media (prefers-reduced-motion:no-preference){.away:not([hidden]){animation:slip .3s ease-out}@keyframes slip{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}}
-.cta,.mfoot p{position:relative}
+.mfoot p{position:relative}
 .bkslip{position:absolute;z-index:30;display:flex;align-items:center;gap:10px;background:#FBF6EC;color:var(--ink);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:2px;padding:7px 12px 7px 10px;font-family:var(--mono);font-size:12px;font-weight:600;line-height:1.4;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 16px rgba(30,58,47,.12);transform:rotate(-1.5deg);transform-origin:0 0;pointer-events:none}
 .bkslip.r{transform-origin:100% 0}
 .bkslip::before{content:"";position:absolute;left:-1px;right:-1px;top:-7px;height:6px;background:radial-gradient(circle at 5px 0,#FBF6EC 2.6px,transparent 3px) 0 0/10px 6px repeat-x}
@@ -266,108 +322,156 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
   @keyframes dstamp{0%,54%{opacity:0;transform:scale(1.5) rotate(-8deg);animation-timing-function:var(--strike)}61%{opacity:1;transform:scale(.92);animation-timing-function:var(--settle)}66%,86%{opacity:1;transform:none}93%,100%{opacity:0;transform:none}}
 }
 @media (prefers-reduced-motion:reduce){.bkdots i{display:none}.bkdots svg{opacity:1}}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-/* price rows and full terms */
-.ptable{margin:var(--s4) 0 var(--s3);border-top:2px solid var(--ink)}
-.terms{display:grid;grid-template-columns:200px 200px 1fr;gap:6px 24px;padding:14px 0;border-bottom:1px solid var(--hair);align-items:baseline}
-.terms>strong{font:700 18px/1.2 var(--display)}
-.terms .amt{font:600 24px/1.1 var(--mono);font-variant-numeric:tabular-nums}
-.terms .amt small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
-.terms .desc{color:var(--muted);font-size:16px}
-.full summary{display:flex;align-items:center;gap:10px;min-height:52px;font:500 15px/1 var(--mono);cursor:pointer;list-style:none}
-.full summary::-webkit-details-marker{display:none}
-.full summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border:2px solid var(--ink);font-weight:600}
-.full[open] summary::before{content:"−"}
-.full summary span{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
-.full dl{margin:0;padding:0 0 var(--s3)}
-.full dl>div{display:grid;grid-template-columns:200px minmax(0,64ch);gap:4px 24px;padding:12px 0;border-top:1px dashed var(--hair)}
-.full dt{font:700 17px/1.3 var(--display)}
-.full dd{margin:0;color:var(--muted);font-size:16px}
-@media(max-width:700px){.terms{grid-template-columns:1fr;gap:4px}.full dl>div{grid-template-columns:1fr}}
-
-/* services v3: copy left, linked sample right; no prices here */
-.pnl-r{display:flex;flex-direction:column;gap:var(--s3)}
-.smp{display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--ink);border-top:4px solid var(--ink);padding:var(--s3) var(--s4);text-decoration:none;color:var(--ink)}
-.smp:hover{background:var(--slip);border-color:var(--red)}
-.smp:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.smp-b{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--red)}
-.smp-t{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.smp strong{font:700 17px/1.2 var(--display)}
-.smp-l{font-size:14px;line-height:1.4;color:var(--muted)}
-.smp-go{font:600 12.5px/1 var(--mono);margin-top:6px;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
 </style></head>
 <body>
 <header class="mast"><div class="in">
  <a href="#top" aria-label="Upward Ventures home" style="color:var(--ink)"><img class="logo" src="/brand/logos/wordmark-black.svg" alt="Upward Ventures" width="92" height="28"></a>
- 
- <nav class="nav" aria-label="Sections"><a href="#services">Services</a><a href="#samples">Samples</a><a href="#pricing">Pricing</a></nav>
- <a class="mail" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first">Email me ↗</a>
+ <nav class="nav" aria-label="Sections"><a href="#tools">Tools</a><a href="#samples">Samples</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></nav>
+ <a class="mail" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email me ↗</a>
  <a class="menu-btn" href="#site-nav" aria-haspopup="dialog" aria-expanded="false" id="menu-btn">MENU</a>
 </div></header>
 <dialog class="menu" id="menu" aria-label="Menu">
  <div class="top"><img class="logo" src="/brand/logos/wordmark-black.svg" alt="Upward Ventures" width="92" height="28"><button class="menu-btn" style="display:inline-flex" id="menu-close" type="button">CLOSE</button></div>
- <ul><li><a href="#services">Services</a></li><li><a href="#samples">Samples</a></li><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">Questions</a></li></ul>
- <div class="mfoot"><a class="btn" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first">Email me one&nbsp;job ↗</a><p><a class="txt" href="https://calendar.app.google/aUBpNXrjnjj6jeUE9">or book a 30&#8209;minute call</a></p></div>
+ <ul><li><a href="#tools">What it works in</a></li><li><a href="#samples">See it run</a></li><li><a href="#how">How it works</a></li><li><a href="#me">About</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">Questions</a></li></ul>
+ <div class="mfoot"><a class="btn" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email me one&nbsp;job ↗</a><p><a class="txt" href="https://calendar.app.google/aUBpNXrjnjj6jeUE9">or book a 30&#8209;minute call</a></p></div>
 </dialog>
 <main id="top">
-<section class="band hero"><div class="row hero-c">
- <p class="lab kick rv" style="--d:0ms">AI agents and automations for service businesses</p>
- <h1 class="rv" style="--d:80ms">Hand off the busywork.<br> <span class="draw">Keep the good&nbsp;work.</span></h1>
- <p class="sub rv" style="--d:900ms">Built inside the tools you already use. Nothing reaches a customer until you approve&nbsp;it.</p>
- <div class="cta rv" style="--d:1100ms"><a class="btn" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first">Email me one&nbsp;job ↗</a><a class="txt" href="https://calendar.app.google/aUBpNXrjnjj6jeUE9">or book a 30&#8209;minute call</a></div>
- <p class="after rv" style="--d:1150ms">Free first reply&nbsp;· Live in about two weeks&nbsp;· Month to&nbsp;month</p>
- <div class="deck rv" style="--d:1300ms" aria-label="Example jobs, illustration">
-  <div class="hd"><p class="lab">This week, handed off</p><p class="lab">Illustration</p></div>
-  <ul class="deck-static"><li><span>Quote Q-301 · water heater</span><span class="lab" style="color:var(--ink)">Off your desk</span></li><li><span>Missing documents · Pat S.</span><span class="lab" style="color:var(--ink)">Off your desk</span></li><li><span>Invoice INV-7001 · part paid</span><span class="lab" style="color:var(--ink)">Off your desk</span></li><li><span>Monday numbers</span><span class="lab" style="color:var(--ink)">Off your desk</span></li><li><span>Client report · Northgate Media</span><span class="lab" style="color:var(--ink)">Off your desk</span></li></ul>
-  <div class="deck-live"><div id="card"></div><p class="queue" id="queue"></p></div>
-  <p class="cap" style="margin-top:12px">Names are made up.</p>
+<section class="band hero" aria-labelledby="h1"><div class="row">
+ <div>
+  <p class="lab kick">AI follow-ups and reports for owner-run businesses</p>
+  <h1 id="h1">The follow-ups nobody gets to, drafted for&nbsp;you.</h1>
+  <p class="sub">Quote follow-ups, unpaid-invoice reminders and missing-document requests, written each week inside the tools you already use. Nothing is sent until you approve&nbsp;it.</p>
+  <div class="cta"><a class="btn" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email me one&nbsp;job ↗</a><a class="txt" href="https://calendar.app.google/aUBpNXrjnjj6jeUE9">or book a 30&#8209;minute call</a></div>
+  <p class="facts"><span class="nw">$1,500 to set up</span>&nbsp;· <span class="nw">$500 a month</span>&nbsp;· <span class="nw">Live in about two weeks</span></p>
+ </div>
+ <figure class="desk" id="desk" aria-labelledby="desk-cap">
+  <div class="desk-hd"><p class="lab">Your week, in one note</p><p class="lab" id="desk-cap">Illustration · names made up</p></div>
+  <ul class="wk">
+   <li style="--i:0;--mx:-14px;--my:250px;--mr:-5deg"><span class="k">Quote</span><span class="t">Q-301 · water heater, $2,480</span><span class="s"><span class="was">4 days, no reply</span><span class="now need" id="wk-q">Needs your OK</span></span></li>
+   <li style="--i:1;--mx:18px;--my:-14px;--mr:4deg"><span class="k">Invoice</span><span class="t">INV-7001 · $1,250 still owed</span><span class="s"><span class="was">38 days overdue</span><span class="now">Approved Tue</span></span></li>
+   <li style="--i:2;--mx:-20px;--my:300px;--mr:3deg"><span class="k">Documents</span><span class="t">Pat S. · 1099-B missing</span><span class="s"><span class="was">Return on hold</span><span class="now">Approved Wed</span></span></li>
+   <li style="--i:3;--mx:12px;--my:-6px;--mr:-6deg"><span class="k">Numbers</span><span class="t">Monday: sales, who owes</span><span class="s"><span class="was">Due Mon 7:00</span><span class="now">Sent to you Mon</span></span></li>
+   <li style="--i:4;--mx:-6px;--my:150px;--mr:6deg"><span class="k">Report</span><span class="t">Northgate Media · ad spend</span><span class="s"><span class="was">Due Friday</span><span class="now">Approved Thu</span></span></li>
+   <li style="--i:5;--mx:16px;--my:230px;--mr:-3deg"><span class="k">Question</span><span class="t">“Can you just estimate it?”</span><span class="s"><span class="was">No answer yet</span><span class="now">You replied Wed</span></span></li>
+  </ul>
+  <div class="okc" id="okc" tabindex="-1">
+   <div class="okc-h"><span class="lab">Quote Q-301 · follow-up</span><span class="state need" id="okst">Needs your OK</span></div>
+   <p class="draft">“Hi Avery, just checking in on your water heater replacement quote (Q-301) for $2,480, sent a few days&nbsp;ago.”</p>
+   <ul class="chk"><li>Price matches the quote</li><li>Names Q-301 and no other</li><li>No date promised</li></ul>
+   <div class="okrow"><button type="button" id="approve">Approve</button><span>Nothing is sent until you press&nbsp;it.</span></div>
+   <p class="nojs">Nothing is sent until you approve&nbsp;it.</p>
+   <span class="stamp" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 10.6 10.4 5.6M6.9 5.6h3.5v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>Sent</span>
+  </div>
+  <p class="lab tally" id="tally" role="status">One draft waits for&nbsp;you.</p>
+ </figure>
+</div></section>
+
+<section class="band deep" id="tools" aria-labelledby="tools-h"><span id="services"></span><div class="row"><div class="rail"><p class="lab">What it works in</p></div>
+ <h2 id="tools-h">The tools you already&nbsp;use.</h2>
+ <p class="intro measure">Nothing new to learn and no new app to check. It works where the job already&nbsp;lives.</p>
+ <ol class="tools" id="tools-l">
+  <li style="--i:0"><span class="n">01</span><p>Reads replies, so it never chases someone who already answered. Drafts wait here for&nbsp;you.</p><h3>Email inbox</h3></li>
+  <li style="--i:1"><span class="n">02</span><p>Finds quotes that went quiet after a few days and drafts one short&nbsp;nudge.</p><h3>Quotes and estimates</h3></li>
+  <li style="--i:2"><span class="n">03</span><p>Matches payments, so a reminder asks only for what is still&nbsp;owed.</p><h3>Invoices and accounting</h3></li>
+  <li style="--i:3"><span class="n">04</span><p>Knows the deadlines, so a reminder goes out with time to spare, not the night&nbsp;before.</p><h3>Calendar</h3></li>
+  <li style="--i:4"><span class="n">05</span><p>Pulls the numbers for your Monday note and your client reports.</p><h3>Spreadsheets and reports</h3></li>
+ </ol>
+ <div class="promise"><strong>It reads them. It never sends without&nbsp;you.</strong><p>Field-service, practice or agency software too: if it has an export or an API, it can probably&nbsp;work.</p></div>
+</div></section>
+
+<section class="band" id="samples" aria-labelledby="samples-h"><span id="brief"></span><div class="row"><div class="rail"><p class="lab">See it run</p></div>
+ <h2 id="samples-h">Try it on a made-up&nbsp;business.</h2>
+ <p class="intro measure">Three made-up businesses, worked through, with the messy cases tested first. No client stories yet, so these show exactly how it&nbsp;behaves.</p>
+ <div class="tabs-nav" id="tabs-nav">
+  <button class="tab" type="button" id="tab-plumb" aria-controls="tp-plumb"><span class="lab">Sample</span><b>Plumbing &amp;&nbsp;HVAC</b></button>
+  <button class="tab" type="button" id="tab-tax" aria-controls="tp-tax"><span class="lab">Sample</span><b>Tax firm</b></button>
+  <button class="tab" type="button" id="tab-ag" aria-controls="tp-ag"><span class="lab">Sample</span><b>Agency</b></button>
+ </div>
+ <section class="tp" id="tp-plumb" aria-labelledby="tab-plumb">
+  <div>
+   <p class="lab who">Plumbing &amp; HVAC · Larkspur Plumbing &amp; Heating</p>
+   <h3 class="pain">A $2,480 water heater quote goes cold because nobody called&nbsp;back.</h3>
+   <ul class="does"><li>Follows up quotes that went&nbsp;quiet.</li><li>Reminds on overdue invoices, asking only for what is still&nbsp;owed.</li><li>Sends you the Monday numbers: jobs, callbacks, who hasn’t&nbsp;paid.</li></ul>
+   <p class="proof">Larkspur and its customers are made up. 7 sample cases. All 131 test cases&nbsp;passed.</p>
+   <a class="go" href="/plumbing/">Try the full sample&nbsp;→</a>
+  </div>
+  <figure class="dc">
+   <div class="dc-h"><span class="lab">Email to Dana Reyes</span><span class="state need">Needs your OK</span></div>
+   <p class="subj">Subject: Invoice INV-7001: $1,250 still open</p>
+   <p class="draft">Hi Dana, Thanks for the $600 payment on invoice INV-7001. We still show $1,250 owed on it, and it's now 38 days past due. Please get the remaining $1,250 to us this&nbsp;week.</p>
+   <figcaption>Sample. Unedited AI output from the Nov 3, 2026 test&nbsp;run.</figcaption>
+  </figure>
+ </section>
+ <section class="tp" id="tp-tax" aria-labelledby="tab-tax">
+  <div>
+   <p class="lab who">Tax firm · Hollis &amp; Wren Tax</p>
+   <h3 class="pain">A return sits half done because the 1099&#8209;B never came&nbsp;in.</h3>
+   <ul class="does"><li>Asks each client only for the documents still&nbsp;missing.</li><li>Writes a Monday note on where the season&nbsp;stands.</li><li>Nudges on last year’s unpaid&nbsp;fees.</li></ul>
+   <p class="proof">Hollis &amp; Wren and its clients are made up, and no real taxpayer data is used. 6 sample cases. 111 of 112 test cases&nbsp;passed.</p>
+   <a class="go" href="/accounting/">Try the full sample&nbsp;→</a>
+  </div>
+  <figure class="dc">
+   <div class="dc-h"><span class="lab">Email to Pat Sullivan</span><span class="state need">Needs your OK</span></div>
+   <p class="subj">Subject: Your 2025 1099-B from Cedarline Brokerage</p>
+   <p class="draft">Hi Pat, Thanks for what you have sent so far. For your 2025 tax return, we still need your 1099-B from Cedarline Brokerage. The filing deadline is April 15, 2026, so there's plenty of&nbsp;time.</p>
+   <figcaption>Sample. Unedited AI output from the Nov 4, 2026 test&nbsp;run.</figcaption>
+  </figure>
+ </section>
+ <section class="tp" id="tp-ag" aria-labelledby="tab-ag">
+  <div>
+   <p class="lab who">Agency · Northgate Media</p>
+   <h3 class="pain">Friday goes to building the same client reports by&nbsp;hand.</h3>
+   <ul class="does"><li>Drafts the weekly client report from your ad&nbsp;platforms.</li><li>Flags ad spend that is running ahead of or behind&nbsp;budget.</li><li>Starts with a $1,500 audit that ranks the jobs worth automating&nbsp;first.</li></ul>
+   <p class="proof">Northgate and its numbers are made up. Sample plan: 48 hours a month&nbsp;found.</p>
+   <a class="go" href="/agencies/">Try the full sample&nbsp;→</a>
+  </div>
+  <figure class="dc">
+   <div class="dc-h"><span class="lab">Client report · weekly</span><span class="state need">Needs your OK</span></div>
+   <p class="subj">Ad spend from 3 platforms</p>
+   <p class="draft">Spend is 92% of plan with 6 days left. Search is ahead, social is&nbsp;behind…</p>
+   <figcaption>Illustration. Names and numbers are made&nbsp;up.</figcaption>
+  </figure>
+ </section>
+</div></section>
+
+<section class="band deep" id="how" aria-labelledby="how-h"><div class="row"><div class="rail"><p class="lab">How it works</p></div>
+ <h2 id="how-h">From your email to a job that&nbsp;runs.</h2>
+ <p class="before">You email me one job and get a free reply. I set it up in your tools in about two weeks and test it on your real records before it goes live. After that, each message looks like&nbsp;this.</p>
+ <div class="how-in">
+  <figure class="ac" id="ac">
+   <div class="ac-h"><span class="lab">Final reminder · $1,260</span><span class="state need">Needs your OK</span></div>
+   <div class="blk" data-part="draft"><p class="lab">The draft</p><p class="subj">To Morgan Hale · INV-7041: can we talk this week?</p><p class="draft">Hi Morgan, I'm writing about invoice INV-7041. We still show a balance of $1,260, and it's now 70 days past due. … You've been with us for 11 years, and I want to work this out&nbsp;together.</p></div>
+   <div class="blk" data-part="checks"><p class="lab">The checks · 10 passed</p><ul class="chk"><li><span>States the balance, never the invoice total</span><b>$1,260</b></li><li><span>Names the invoice and no other</span><b>INV-7041</b></li><li><span>No discount, fee, threat or&nbsp;link</span><b>Passed</b></li></ul></div>
+   <div class="blk" data-part="tap"><p class="lab">Your tap</p><div class="acts" aria-hidden="true"><span>Approve</span><span>Edit</span><span>Skip</span></div></div>
+   <figcaption>From the made-up Larkspur sample, Nov 3, 2026 test run. The buttons are a&nbsp;picture.</figcaption>
+  </figure>
+  <ol class="hsteps">
+   <li data-part="draft"><p class="lab">01 · The draft</p><h3>It writes one message from the&nbsp;record.</h3><p>It reads the invoice, the payments and the history, then drafts one short message in your voice. Morgan has been a customer for 11 years, so the final reminder stays&nbsp;warm.</p></li>
+   <li data-part="checks"><p class="lab">02 · The checks</p><h3>It checks the draft before you see&nbsp;it.</h3><p>The right balance, the right invoice, no discount or threat. A case it shouldn’t handle, like a disputed bill or a price question, gets no draft and waits for you with the&nbsp;reason.</p></li>
+   <li data-part="tap"><p class="lab">03 · Your tap</p><h3>You approve, edit or&nbsp;skip.</h3><p>There is no approve-all, so every customer message waits for you. On a quiet week you hear one line: nothing needs&nbsp;you.</p></li>
+  </ol>
  </div>
 </div></section>
 
-<section class="band" id="services"><div class="row"><div class="rail"><p class="lab">Services</p></div><div class="main">
- <h2>What I take off your&nbsp;desk.</h2>
- <p class="intro measure">Four kinds of work. Open one to see what it covers and the sample that shows&nbsp;it.</p>
- <ol class="svc"><li class="pnl open"><button class="pnl-h" type="button" aria-expanded="true" aria-controls="pb1"><span class="n">01</span><span class="t">AI Agents</span><span class="s">Follow-ups &amp; reminders</span></button>
-<div class="pnl-b" id="pb1"><div><p class="promise">Drafts the follow-ups nobody has time to write, from your own records. Nothing goes out until you approve&nbsp;it.</p><ul class="chips"><li>Quote follow-ups</li><li>Overdue invoices</li><li>Missing documents</li></ul></div><div class="pnl-r"><a class="smp" href="/plumbing#brief"><span class="smp-b">Sample · made up</span><span class="smp-t">Plumbing &amp; HVAC</span><strong>Larkspur Plumbing</strong><span class="smp-l">A part-paid invoice, a disputed job, a loyal customer.</span><span class="smp-go">Open the sample ↗</span></a><a class="smp" href="/accounting#brief"><span class="smp-b">Sample · made up</span><span class="smp-t">Tax firm</span><strong>Hollis &amp; Wren Tax</strong><span class="smp-l">Asks only for the documents still missing.</span><span class="smp-go">Open the sample ↗</span></a></div></div></li><li class="pnl"><button class="pnl-h" type="button" aria-expanded="true" aria-controls="pb2"><span class="n">02</span><span class="t">Workflow Automation</span><span class="s">Reports &amp; dashboards</span></button>
-<div class="pnl-b" id="pb2"><div><p class="promise">Reports and dashboards that build themselves on a schedule, from the tools you already&nbsp;use.</p><ul class="chips"><li>Monday numbers</li><li>Client reports</li><li>Dashboards</li></ul></div><div class="pnl-r"><a class="smp" href="/plumbing#brief"><span class="smp-b">Sample · made up</span><span class="smp-t">Plumbing &amp; HVAC</span><strong>Larkspur’s Monday brief</strong><span class="smp-l">A revenue dip, explained by two refunds.</span><span class="smp-go">Open the sample ↗</span></a></div></div></li><li class="pnl"><button class="pnl-h" type="button" aria-expanded="true" aria-controls="pb3"><span class="n">03</span><span class="t">Ongoing Support</span><span class="s">Every job includes it</span></button>
-<div class="pnl-b" id="pb3"><div><p class="promise">I check every job each week, fix it when your software changes and reply within one business&nbsp;day.</p><ul class="chips"><li>Weekly checks</li><li>Fixes</li><li>Hand-over if you stop</li></ul></div><div class="pnl-r"><a class="smp" href="#pricing"><span class="smp-b">Included</span><span class="smp-t">With every job</span><strong>Looked after weekly</strong><span class="smp-l">If you stop, I hand it over so you can run it yourself.</span><span class="smp-go">Price and terms ↓</span></a></div></div></li><li class="pnl"><button class="pnl-h" type="button" aria-expanded="true" aria-controls="pb4"><span class="n">04</span><span class="t">Strategy &amp; Roadmap</span><span class="s">Not sure where to start?</span></button>
-<div class="pnl-b" id="pb4"><div><p class="promise">A written plan ranking the 3 to 5 jobs worth handing off first, with what each saves and&nbsp;costs.</p><ul class="chips"><li>Two calls</li><li>Tool review</li><li>Ranked plan</li></ul></div><div class="pnl-r"><a class="smp" href="/agencies"><span class="smp-b">Sample · made up</span><span class="smp-t">Marketing agency</span><strong>Northgate Media</strong><span class="smp-l">A sample roadmap: 48 hours a month found.</span><span class="smp-go">See the sample plan ↗</span></a></div></div></li></ol>
- <p class="toolsline"><b>Works in:</b> Gmail · Outlook · Google Sheets · Google Drive · QuickBooks · ServiceTitan · Housecall Pro · Jobber · HubSpot · Slack. Not listed? If it has an export or an API, it can probably&nbsp;work.</p>
-</div></div></section>
-<section class="band deep" id="samples"><span id="brief"></span><div class="row"><div class="rail"><p class="lab">Samples</p></div><div class="main">
- <h2>See it in your&nbsp;trade.</h2>
- <p class="intro measure">Three made-up businesses, worked through, with the messy cases tested first. No client stories yet, so these show exactly how it&nbsp;behaves.</p>
- <div class="cards">
- <article class="card" id="s-plumb"><span class="badge">Sample · about 2 min</span><p class="for">Plumbing, heating &amp; HVAC</p><h3>Larkspur Plumbing &amp; Heating</h3><p>A part-paid invoice, a disputed job and an eleven-year customer, each handled&nbsp;differently.</p><p class="proof">7 sample cases. All 131 test cases passed.</p><a class="txt" href="/plumbing#brief">Try the sample ↗</a><p class="shows">Shows: AI Agents · Workflow Automation</p></article>
- <article class="card" id="s-tax"><span class="badge">Sample · about 2 min</span><p class="for">Small CPA &amp; tax firms</p><h3>Hollis &amp; Wren Tax</h3><p>Asks each client only for what’s still missing, and holds the questions a preparer should&nbsp;answer.</p><p class="proof">6 sample cases. 111 of 112 test cases passed.</p><a class="txt" href="/accounting#brief">Try the sample ↗</a><p class="shows">Shows: AI Agents · Workflow Automation</p></article>
- <article class="card" id="s-ag"><span class="badge">Sample · about 1 min</span><p class="for">Marketing agencies</p><h3>Northgate Media</h3><p>A sample roadmap: the four jobs worth automating first, with hours saved and running&nbsp;cost.</p><p class="proof">Sample plan: 48 hours a month found.</p><a class="txt" href="/agencies">See the sample plan ↗</a><p class="shows">Shows: Strategy &amp; Roadmap</p></article>
- </div>
-</div></div></section>
-<section class="band" id="how"><div class="row"><div class="rail"><p class="lab">How it works</p></div><div class="main">
- <h2>From your email to a job that&nbsp;runs.</h2>
- <div class="how">
-  <div><p class="lab">01</p><h3>Pick the&nbsp;job.</h3><p>Email me one job for a free reply, or start with a&nbsp;roadmap.</p></div>
-  <div><p class="lab">02</p><h3>Build&nbsp;it.</h3><p>You show me how it’s done today, and I set it up in your tools in about two&nbsp;weeks.</p></div>
-  <div><p class="lab">03</p><h3>You stay in&nbsp;charge.</h3><p>Every customer message waits for your OK, with no approve-all. It goes live after a test run on your real&nbsp;records.</p></div>
- </div>
-</div></div></section>
-<section class="band" id="me"><div class="row" style="padding-top:0"><div class="rail"><p class="lab">Who you work with</p></div><div class="main">
+<section class="band" id="me"><div class="row"><div class="rail"><p class="lab">Who you work with</p></div>
  <div class="me"><picture><source srcset="/brand/siddharth.webp" type="image/webp"><img src="/brand/siddharth.jpg" alt="Siddharth Shah" width="200" height="200"></picture><div><h2 style="margin-bottom:0">You work with me&nbsp;directly.</h2><p class="measure">I’ve spent 18 years across customer success, partnerships and product, most recently in digital advertising, making software do what the customer paid for. Based in Los&nbsp;Angeles.</p><p class="measure">At InMarket I built live dashboards that cut problems 25% and got them fixed in half the time. Your Monday numbers are the same kind of job, for one&nbsp;business.</p></div></div>
-</div></div></section>
+</div></section>
 
-<section class="band" id="pricing"><div class="row" style="padding-top:0"><div class="rail"><p class="lab">Price and terms</p></div><div class="main">
+<section class="band" id="pricing"><div class="row" style="padding-top:0"><div class="rail"><p class="lab">Price and terms</p></div>
  <div class="found"><h2>The first three clients get&nbsp;more.</h2><div class="ptable">
 <div class="terms"><strong>Setup, one&nbsp;job</strong><div class="amt">$1,500<small>plus any tax</small></div><div class="desc">Half when we&nbsp;sign.</div></div>
-<div class="terms"><strong>Looking after&nbsp;it</strong><div class="amt">$500<small>a month, plus any tax</small></div><div class="desc">Month to month. Stop any&nbsp;month.</div></div>
+<div class="terms"><strong>Looking after&nbsp;it</strong><div class="amt">$500<small>a month, plus any tax</small></div><div class="desc">Covers up to three jobs. Month to month. Stop any&nbsp;month.</div></div>
 <div class="terms"><strong>Software</strong><div class="amt">$0<small>markup</small></div><div class="desc">Your own accounts are billed to you at&nbsp;cost.</div></div>
+<div class="terms"><strong>Audit and&nbsp;roadmap</strong><div class="amt">$1,500<small>plus any tax</small></div><div class="desc">Not sure where to start? A ranked plan of the jobs worth handing off. Credited toward a build within 60&nbsp;days.</div></div>
 </div><p>First three clients, first job: your monthly fee won’t go up for 12 months, and you get everything back, setup included, if it hasn’t run cleanly twice within 30 days of you giving me access. In return I write up how it went, with your OK before anything is&nbsp;shared.</p><details class="full"><summary><span>Full terms</span></summary><dl id="terms">
 <div><dt>Setup, one&nbsp;job</dt><dd>Half when we sign, and I start once it’s paid. The other half is due once it has run cleanly twice after going live. If it hasn’t done that in its first 30 days live, you don’t owe it, I refund your first month, and you can stop&nbsp;right&nbsp;away.</dd></div>
-<div><dt>Looking after&nbsp;it</dt><dd>Starts when it goes live, month to month. Weekly checks, small changes as your business changes, and whatever it needs to keep working. Stop any month. The AI account is in your name, and you get the written setup at go-live. If you stop, I hand it over so you can run it&nbsp;yourself.</dd></div>
+<div><dt>Looking after&nbsp;it</dt><dd>Starts when it goes live, month to month. One monthly fee covers up to three jobs. Weekly checks, small changes as your business changes, and whatever it needs to keep working. Stop any month. The AI account is in your name, and you get the written setup at go-live. If you stop, I hand it over so you can run it&nbsp;yourself.</dd></div>
 <div><dt>First three&nbsp;clients</dt><dd>If it hasn’t run cleanly twice within 30 days of you giving me access, I refund everything you’ve paid, setup included, instead of the refund above. Your monthly fee won’t go up for 12 months, and you can still stop any month. In return I write up how it went, and you approve what’s shared before it’s public. This covers your first job&nbsp;only.</dd></div>
 <div><dt>Software</dt><dd>Your own accounts are billed to you at cost, and you’ll know the price before we start. Anything I host is included in the monthly fee. The AI account must allow scheduled use, which usually means an API account, not a chat&nbsp;subscription.</dd></div>
+<div><dt>Audit and&nbsp;roadmap</dt><dd>Two calls and a review of your tools, then a written plan ranking the 3 to 5 jobs worth handing off first, with what each saves and costs to run. Half when we start, half when you get the plan, about 10 business days later. If you have me build one of the plan’s jobs within 60 days of getting it, the $1,500 you paid covers its setup. The monthly fee still applies. The plan is yours either&nbsp;way.</dd></div>
 </dl></details></div>
-</div></div></section>
-<section class="band deep" id="faq"><div class="row"><div class="rail"><p class="lab">Questions</p></div><div class="main">
+</div></section>
+<section class="band deep" id="faq"><div class="row"><div class="rail"><p class="lab">Questions</p></div>
  <h2>Questions</h2>
  <div class="faq">
   <details><summary>Do I need clean data first?</summary><p>No. It works from the records you already keep. If something’s missing or unclear, it holds that case for a person instead of&nbsp;guessing.</p></details>
@@ -376,45 +480,50 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
   <details><summary>What if nothing is worth automating?</summary><p>I’ll say so before you pay. If a $1,500 roadmap’s first call shows it isn’t worth doing, either of us can stop there, and I refund the $750 you paid up&nbsp;front.</p></details>
   <details><summary>What happens if I stop?</summary><p>The monthly fee is month to month. You get the written setup at go-live, and if you stop, I hand it over so you can run it&nbsp;yourself.</p></details>
  </div>
-</div></div></section>
+</div></section>
 </main>
 
-<footer class="band forest close"><div class="row"><div class="rail"><p class="lab">Start</p></div><div class="main">
+<footer class="band forest close"><div class="row"><div class="rail"><p class="lab">Start</p></div>
  <h2>Get your Friday<br> afternoons&nbsp;back.</h2>
  <p>One line is enough: the job, and roughly how long it takes you each week. I’ll reply with whether it’s worth handing off and what it would&nbsp;cost.</p>
- <div class="cta"><a class="btn" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first">Email me one&nbsp;job ↗</a><span class="addr">siddharth@upwardvx.com</span></div>
- <div class="foot"><img class="logo" src="/brand/logos/wordmark-white.svg" alt="Upward Ventures" width="92" height="28" loading="lazy"><nav id="site-nav" aria-label="Site"><a href="#services">Services</a><a href="#samples">Samples</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="#terms">Terms</a></nav><span>© 2026 Upward Ventures · Los Angeles</span></div>
-</div></div></footer>
+ <div class="cta"><a class="btn" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email me one&nbsp;job ↗</a><span class="addr">siddharth@upwardvx.com</span></div>
+ <div class="foot"><img class="logo" src="/brand/logos/wordmark-white.svg" alt="Upward Ventures" width="92" height="28" loading="lazy"><nav id="site-nav" aria-label="Site"><a href="#tools">What it works in</a><a href="#samples">Samples</a><a href="#how">How it works</a><a href="#me">About</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="#terms">Terms</a></nav><span>© 2026 Upward Ventures · Los Angeles</span></div>
+</div></footer>
 <div class="sr-only" role="status" id="away-sr"></div>
 <div class="sr-only" role="status" id="book-sr"></div>
 <div class="away" hidden><p><span class="lab">While you were away (<span class="m"></span>),</span> nothing here needed&nbsp;you. <a href="#brief">Try a&nbsp;sample&nbsp;<span aria-hidden="true">↗</span></a></p><button type="button" class="x" aria-label="Close">×</button></div>
 
 <script>{
+const H=document.documentElement,MO=H.classList.contains('mo');
 /* menu: dialog with focus trap and Escape via showModal; JS off falls back to #site-nav */
 const btn=document.getElementById('menu-btn'),dlg=document.getElementById('menu'),cl=document.getElementById('menu-close');
 if(btn&&dlg&&dlg.showModal){btn.setAttribute('role','button');btn.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();btn.click()}});btn.addEventListener('click',e=>{e.preventDefault();dlg.showModal();btn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'});
  const shut=()=>{if(dlg.open)dlg.close()};cl.addEventListener('click',shut);dlg.querySelectorAll('ul a').forEach(a=>a.addEventListener('click',shut));
  dlg.addEventListener('close',()=>{btn.setAttribute('aria-expanded','false');document.body.style.overflow='';btn.focus()})}
-/* service panels */
-const PN=[...document.querySelectorAll('.pnl')];const wide=matchMedia('(min-width:1000px)');
-function op(i){PN.forEach((p,k)=>{p.classList.toggle('open',k===i);p.querySelector('.pnl-h').setAttribute('aria-expanded',k===i||!wide.matches)})}
-PN.forEach((p,i)=>p.querySelector('.pnl-h').addEventListener('click',()=>{if(wide.matches)op(i)}));
-function sync(){if(wide.matches)op(Math.max(0,PN.findIndex(p=>p.classList.contains('open'))));else PN.forEach(p=>p.querySelector('.pnl-h').setAttribute('aria-expanded','true'))}
-wide.addEventListener('change',sync);sync();
-/* task deck: plays a job's steps once, then waits at Needs your OK for the visitor's click */
-const T=[{"what": "Quote Q-301 · water heater", "short": "Quote Q-301", "meta": "Plumbing &amp; HVAC · $2,480 · sent 4 days ago", "steps": ["Read the quote and the customer record", "Check no reply came in", "Draft one short follow-up"], "draft": "“Hi Avery, just checking in on your water heater quote (Q-301) for $2,480…”", "need": true}, {"what": "Missing documents · Pat S.", "short": "Missing W-2", "meta": "Tax firm · W-2 in · 1099-B missing", "steps": ["Check what has come in", "Name only what is still missing", "Draft the reminder"], "draft": "“Hi Pat, thanks for the W-2. We still need your 1099-B from Cedarline Brokerage…”", "need": true}, {"what": "Invoice INV-7001 · part paid", "short": "Invoice INV-7001", "meta": "Plumbing &amp; HVAC · $1,850 · $600 paid", "steps": ["Match payments to the invoice", "Skip it if the work is disputed", "Draft a reminder for the $1,250 left"], "draft": "“Hi Dana, thanks for the $600 payment. We still show $1,250 owed…”", "need": true}, {"what": "Monday numbers", "short": "Monday numbers", "meta": "Every business · Mon 7:00", "steps": ["Pull last week’s sales", "Pull open quotes and overdue invoices", "Write five lines and one thing worth a look"], "draft": "", "need": false}, {"what": "Client report · Northgate Media", "short": "Client report", "meta": "Agency · ad spend from 3 platforms", "steps": ["Pull spend and results", "Check pacing against budget", "Draft the weekly client summary"], "draft": "“Spend is 92% of plan with 6 days left. Search is ahead, social is behind…”", "need": true}];const c=document.getElementById('card'),q=document.getElementById('queue');const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SV='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 10.6 10.4 5.6M6.9 5.6h3.5v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>';
-let i=0,s=0,tm=0;
-function render(){const t=T[i],n=t.steps.length,wait=s>n&&t.need&&!t.ok,done=t.ok||(!t.need&&s>n);
- const st=done?(t.need?'Approved':'Sent to you'):wait?'Needs your OK':s===0?'Queued':'Working';
- c.innerHTML='<div class="hd"><span class="what">'+t.what+'</span><span class="state'+(wait?' need':'')+'">'+st+'</span></div><p class="meta">'+t.meta+'</p><ul class="steps">'+t.steps.map((x,k)=>'<li class="'+(done||s>k?'tick':'')+'"><i></i>'+x+'</li>').join('')+'</ul>'+
- (t.draft&&s>n?'<p class="draft">'+t.draft+'</p>':'')+(wait?'<div class="okrow"><button type="button" id="ok">Approve</button><span>Nothing goes out until you press&nbsp;it.</span></div>':'')+(done?'<span class="stamp">'+SV+'Off your desk</span>':'');
- q.textContent=i+1<T.length?'Next: '+T.slice(i+1).map(x=>x.short).join(' · '):'';
- const b=document.getElementById('ok');if(b)b.onclick=()=>{t.ok=true;render();c.tabIndex=-1;c.focus({preventScroll:true});tm=setTimeout(next,1800)}}
-function play(){const t=T[i];if(s<=t.steps.length){s++;render();if(s<=t.steps.length||!t.need)tm=setTimeout(play,RM?0:900);else if(!t.need)tm=setTimeout(next,2200)}else if(!t.need){tm=setTimeout(next,2200)}}
-function next(){if(i+1>=T.length)return;i++;s=0;render();tm=setTimeout(play,700)}
-if(c){if(RM){s=T[0].steps.length+1;render()}else{render();tm=setTimeout(play,700)}}
+/* hero: the week settles into one note (desktop motion only), then Approve stamps it Sent */
+const desk=document.getElementById('desk'),okc=document.getElementById('okc'),ap=document.getElementById('approve');
+if(desk&&MO){desk.classList.add('mess');requestAnimationFrame(()=>setTimeout(()=>desk.classList.remove('mess'),900))}
+if(ap)ap.addEventListener('click',()=>{okc.classList.add('sent');const st=document.getElementById('okst'),q=document.getElementById('wk-q');
+ st.textContent='Sent';st.className='state done';q.textContent='Sent';q.classList.remove('need');
+ ap.textContent='Approved';ap.disabled=true;okc.focus({preventScroll:true});document.getElementById('tally').textContent='Nothing needs you.'});
+/* see it run: tabs with arrow keys; without JS all three panels stay stacked */
+const tabs=[...document.querySelectorAll('.tab')],nav=document.getElementById('tabs-nav');
+if(nav){nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Samples');
+ const pick=(n,f)=>tabs.forEach((t,k)=>{const on=k===n,p=document.getElementById(t.getAttribute('aria-controls'));
+  t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;p.hidden=!on;if(on&&f)t.focus()});
+ tabs.forEach((t,k)=>{t.setAttribute('role','tab');const p=document.getElementById(t.getAttribute('aria-controls'));p.setAttribute('role','tabpanel');p.tabIndex=0;
+  t.addEventListener('click',()=>pick(k));
+  t.addEventListener('keydown',e=>{const L=tabs.length,m={ArrowRight:(k+1)%L,ArrowLeft:(k+L-1)%L,Home:0,End:L-1}[e.key];if(m!=null){e.preventDefault();pick(m,1)}})});
+ pick(0)}
+/* tools rise in, and the how-it-works card lights the part being read (desktop motion only) */
+if(MO&&'IntersectionObserver' in window){
+ const tl=document.getElementById('tools-l'),io=new IntersectionObserver(es=>{if(es[0].isIntersecting){tl.classList.add('in');io.disconnect()}},{threshold:.25});io.observe(tl);
+ const steps=[...document.querySelectorAll('.hsteps li')],blks=[...document.querySelectorAll('#ac .blk')];
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const part=e.target.dataset.part;
+  steps.forEach(s=>s.toggleAttribute('data-on',s===e.target));blks.forEach(b=>b.toggleAttribute('data-on',b.dataset.part===part))}),{rootMargin:'-45% 0px -45% 0px'});
+ steps.forEach(s=>so.observe(s))}
 }</script>
+
 <script>
 (()=>{const ink=(t,on)=>{if(!t)return;if(!('IntersectionObserver' in window)){on.classList.add('inked');return}
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.intersectionRatio>=.6||(e.isIntersecting&&e.intersectionRect.height>=innerHeight*.5))){on.classList.add('inked');io.disconnect()}},{threshold:[0,.25,.6]});io.observe(t)};
