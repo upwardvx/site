@@ -1,6 +1,6 @@
 # upwardvx.com
 
-The static site for Upward Ventures: four pages, no build step and no dependencies. `public/index.html` is the home page, `public/plumbing/`, `public/accounting/` and `public/agencies/` hold one `index.html` each, and the brand files sit under `public/brand/`.
+The static site for Upward Ventures: four pages, no build step and no dependencies. `public/index.html` is the home page (hero, the tools it works in, one tabbed set of samples, how it works, about, pricing and questions; see `DESIGN.md`), `public/plumbing/`, `public/accounting/` and `public/agencies/` hold one `index.html` each, and the brand files sit under `public/brand/`.
 
 ## Run locally
 
