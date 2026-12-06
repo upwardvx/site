@@ -1,6 +1,6 @@
 # upwardvx.com
 
-One static page for Upward Ventures. No build step and no dependencies: `public/index.html` is the whole site, with the brand files under `public/brand/`.
+The static site for Upward Ventures: four pages, no build step and no dependencies. `public/index.html` is the home page, `public/plumbing/`, `public/accounting/` and `public/agencies/` hold one `index.html` each, and the brand files sit under `public/brand/`.
 
 ## Run locally
 
@@ -16,7 +16,7 @@ Render reads `render.yaml` and serves `public/` as a static site. In the Render 
 
 ## Editing
 
-Read `DESIGN.md` before changing anything visual. Copy changes go straight into `public/index.html`.
+Read `DESIGN.md` before changing anything visual. Copy changes go straight into the page's own `index.html`.
 
 ## Checks
 
