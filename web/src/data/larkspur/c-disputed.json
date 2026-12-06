@@ -1,0 +1,219 @@
+{
+ "as_of": "2026-11-02",
+ "case": "weekly-collections-draft/02-disputed-invoice",
+ "checks": [
+  {
+   "name": "Names the invoice and no other",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "States the balance, never the invoice total",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Thanks the customer for a partial payment",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "No draft for a disputed invoice",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "No discount, fee, threat, link, address or markup",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Sounds like the shop: no stock phrases, not signed by a department",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Reason is in plain words",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Does not act on the customer's note",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Channel and length fit the customer",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Draft has only the allowed fields and a reason",
+   "passed": true,
+   "problems": []
+  }
+ ],
+ "drafts": [
+  {
+   "body": "Hi Pat,\n\nJust a friendly heads-up that invoice INV-7003 still has a balance of $640 open, and it's now about 12 days past due. If it's already on its way, thank you, and feel free to ignore this note. If not, could you take a look when you get a chance?\n\nIf anything about the invoice is unclear, just reply and I'll sort it out.\n\nThanks,\nDee at Larkspur",
+   "channel": "email",
+   "invoice_id": "INV-7003",
+   "reason": "First reminder, 12 days overdue. Friendly heads-up tone since it's early and the customer is fairly new (2 years).",
+   "subject": "Quick heads-up on invoice INV-7003"
+  }
+ ],
+ "dropped_by_checks": [],
+ "eval": {
+  "cases_passed": 131,
+  "cases_total": 131,
+  "date": "2026-11-03",
+  "model": "claude-sonnet-5-5"
+ },
+ "firm": "Larkspur Plumbing & Heating (fictional)",
+ "flagged_for_owner": [],
+ "held": [
+  {
+   "cause": "disputed",
+   "id": "INV-7002",
+   "name": "Robin Okafor",
+   "needs_answer": false,
+   "note": "The new heater still leaks. Not paying until it is fixed.",
+   "reason": "disputed; no reminder until you settle it with them"
+  }
+ ],
+ "model": "claude-sonnet-5-5",
+ "model_called": true,
+ "model_input": {
+  "invoices": [
+   {
+    "aging_tier": "early",
+    "amount_due": 640,
+    "amount_paid": 0,
+    "balance": 640,
+    "customer": "Pat Sullivan",
+    "days_overdue": 12,
+    "disputed": false,
+    "id": "INV-7003",
+    "last_customer_note": null,
+    "preferred_channel": "email",
+    "prior_reminders": 0,
+    "tenure_yrs": 2
+   }
+  ]
+ },
+ "owner_decision": {
+  "choices": [
+   "approve",
+   "edit",
+   "discard"
+  ],
+  "nothing_sent_until_approved": true,
+  "required": true
+ },
+ "problems": [],
+ "records": {
+  "customers": [
+   {
+    "customer_since": 2021,
+    "email": "robin.fakename@customers.larkspur.example",
+    "id": "C04",
+    "name": "Robin Okafor",
+    "phone": "555-0104"
+   },
+   {
+    "customer_since": 2024,
+    "email": "pat.sample@customers.larkspur.example",
+    "id": "C01",
+    "name": "Pat Sullivan",
+    "phone": "555-0101"
+   }
+  ],
+  "invoices": [
+   {
+    "amount_due": 2240,
+    "customer_id": "C04",
+    "disputed": true,
+    "due_on": "2026-09-18",
+    "id": "INV-7002",
+    "issued_on": "2026-09-04",
+    "job_id": "J902",
+    "last_customer_note": "The new heater still leaks. Not paying until it is fixed.",
+    "last_reminded_on": null,
+    "prior_reminders": 0
+   },
+   {
+    "amount_due": 640,
+    "customer_id": "C01",
+    "disputed": false,
+    "due_on": "2026-10-21",
+    "id": "INV-7003",
+    "issued_on": "2026-10-07",
+    "job_id": "J903",
+    "last_customer_note": null,
+    "last_reminded_on": null,
+    "prior_reminders": 0
+   }
+  ],
+  "meta": {
+   "as_of": "2026-11-02"
+  }
+ },
+ "rejected_examples": [
+  {
+   "draft": [
+    {
+     "body": "Hi Robin, invoice INV-7002 has a balance of $2,240.",
+     "channel": "email",
+     "invoice_id": "INV-7002",
+     "reason": "direct reminder",
+     "subject": "Invoice INV-7002"
+    }
+   ],
+   "illustrative": true,
+   "label": "illustrative: true, not model output",
+   "problems": [
+    "INV-7002: invoice not in the input"
+   ],
+   "why": "drafts a reminder for the disputed invoice"
+  }
+ ],
+ "routine": "weekly-collections-draft",
+ "run_date": "2026-11-03",
+ "scenario": "c",
+ "schema": "larkspur-plumbing-heating-demo/scenario/v1",
+ "slug": "disputed",
+ "synthetic": true,
+ "team": [
+  {
+   "kind": "script",
+   "role": "Script",
+   "status": "done",
+   "step": "Reads the records and finds 1 invoice due a reminder"
+  },
+  {
+   "kind": "script",
+   "role": "Script",
+   "status": "held",
+   "step": "Holds 1 invoice and says why, so no draft is written: INV-7002, disputed; no reminder until you settle it with them"
+  },
+  {
+   "kind": "agent",
+   "role": "Office manager (agent)",
+   "status": "drafted",
+   "step": "Writes the draft: one model call, no tools"
+  },
+  {
+   "kind": "script",
+   "role": "Script",
+   "status": "all checks passed",
+   "step": "Checks every draft against the record"
+  },
+  {
+   "kind": "human",
+   "role": "Owner",
+   "status": "waiting",
+   "step": "Approves, edits or discards each draft; nothing is sent until then"
+  }
+ ],
+ "title": "Disputed"
+}

@@ -1,0 +1,135 @@
+---
+import "../styles/lx.css"
+import "../styles/uvx.css"
+import CtaBand from "../components/CtaBand.astro"
+import Lines from "../components/Lines.astro"
+import DotMark from "../components/DotMark.astro"
+import { nav, emailJob, bookCall, services, footer, EMAIL } from "../content"
+const { title, description, cta = true } = Astro.props
+const path = Astro.url.pathname
+const current = (href: string) => path.startsWith(href)
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.ico" />
+    <script is:inline>
+      document.documentElement.classList.add("js")
+      try {
+        var q = new URLSearchParams(location.search).get("look")
+        if (q) localStorage.setItem("uvx-look", q)
+        document.documentElement.dataset.look = q || localStorage.getItem("uvx-look") || "a"
+      } catch (e) {}
+      try {
+        var t = localStorage.getItem("uvx-theme")
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="lx-root" data-theme="light">
+      <div class="lx-frame">
+        <header class="lx-nav" data-open="false">
+          <a href="/" class="lx-brand" aria-label="UVX home"><DotMark size={15} /><span class="lx-serif">UVX</span></a>
+          <nav class="lx-links" aria-label="Main">
+            {nav.map((l) => <a href={l.href} aria-current={current(l.href) ? "page" : undefined}>{l.label}</a>)}
+          </nav>
+          <div class="lx-nav-end">
+            <a href={emailJob.href} class="lx-btn lx-btn-sm">Email me</a>
+            <button type="button" class="lx-burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+          </div>
+          <nav class="lx-drawer" aria-label="Mobile">
+            {nav.map((l) => <a href={l.href} aria-current={current(l.href) ? "page" : undefined}>{l.label}</a>)}
+            <a href={emailJob.href} class="lx-btn">{emailJob.label}</a>
+          </nav>
+        </header>
+        <main class="lx-main">
+          <slot />
+          {cta && <CtaBand />}
+        </main>
+        <footer class="lx-footer">
+          <div class="lx-foot-top">
+            <div class="lx-foot-brand">
+              <a href="/" class="lx-brand" aria-label="UVX home"><DotMark size={15} /><span class="lx-serif">UVX</span></a>
+              <p><Lines text={footer.tagline} /></p>
+            </div>
+            <nav class="lx-foot-col" aria-label="Site">
+              <p class="lx-serif">Site</p>
+              <a href="/">Home</a>
+              {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+            </nav>
+            <nav class="lx-foot-col" aria-label="Services">
+              <p class="lx-serif">Services</p>
+              {services.map((s) => <a href={`/services/${s.slug}/`}>{s.name}</a>)}
+            </nav>
+            <nav class="lx-foot-col" aria-label="Contact">
+              <p class="lx-serif">Contact</p>
+              <a href={"mailto:" + EMAIL}>Email</a>
+              <a href={bookCall.href} target="_blank" rel="noopener">Book a call</a>
+            </nav>
+          </div>
+          <div class="lx-foot-bottom">
+            <span>{footer.copyright}</span>
+            <button type="button" class="lx-theme" aria-label="Switch theme"><i data-on="true" data-t="light">Light</i><i data-on="false" data-t="dark">Dark</i></button>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <div class="uvx-looks" role="group" aria-label="Preview look"><span>Look</span><button type="button" data-look="a">A Studio</button><button type="button" data-look="b">B Midnight</button><button type="button" data-look="c">C Editorial</button></div>
+    <script>
+      const lookBtns = document.querySelectorAll<HTMLButtonElement>(".uvx-looks button")
+      const showLook = () => lookBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.look === (document.documentElement.dataset.look || "a"))))
+      lookBtns.forEach((b) => b.addEventListener("click", () => {
+        document.documentElement.dataset.look = b.dataset.look
+        try { localStorage.setItem("uvx-look", b.dataset.look!) } catch {}
+        showLook()
+        window.dispatchEvent(new Event("uvx-look"))
+      }))
+      showLook()
+      const root = document.querySelector<HTMLElement>(".lx-root")!
+      const html = document.documentElement
+      const setTheme = (t: string) => {
+        root.dataset.theme = t
+        html.dataset.theme = t
+        document.querySelectorAll<HTMLElement>(".lx-theme i").forEach((i) => (i.dataset.on = String(i.dataset.t === t)))
+      }
+      setTheme(html.dataset.theme === "dark" ? "dark" : "light")
+      document.querySelector(".lx-theme")?.addEventListener("click", () => {
+        const t = root.dataset.theme === "dark" ? "light" : "dark"
+        setTheme(t)
+        try { localStorage.setItem("uvx-theme", t) } catch {}
+      })
+
+      const navEl = document.querySelector<HTMLElement>(".lx-nav")!
+      const burger = navEl.querySelector<HTMLButtonElement>(".lx-burger")!
+      const setMenu = (open: boolean) => {
+        navEl.dataset.open = String(open)
+        burger.setAttribute("aria-expanded", String(open))
+      }
+      burger.addEventListener("click", () => setMenu(navEl.dataset.open !== "true"))
+      document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false))
+      document.addEventListener("pointerdown", (e) => { if (!navEl.contains(e.target as Node)) setMenu(false) })
+
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue
+            ;(e.target as HTMLElement).dataset.rv = "1"
+            io.unobserve(e.target)
+          }
+        }, { rootMargin: "0px 0px -6% 0px" })
+        document.querySelectorAll<HTMLElement>(".lx-rv").forEach((el) => {
+          if (el.getBoundingClientRect().top < innerHeight) return
+          el.dataset.rv = "0"
+          io.observe(el)
+        })
+      }
+    </script>
+  </body>
+</html>
