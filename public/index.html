@@ -218,6 +218,7 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
 .foot{border-top:1px solid rgba(247,240,227,.25);margin-top:var(--s8);padding-top:var(--s5);display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);justify-content:space-between;align-items:center;font:500 13px/1.6 var(--mono);color:var(--cream-muted)}
 .foot .logo{height:24px}
 .foot nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+.foot nav a{display:inline-block;padding:12px 0}
 .foot a{color:var(--cream)}
 .foot a:focus-visible{outline-color:var(--cream)}
 
@@ -411,7 +412,7 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
    <div class="dc-h"><span class="lab">Email to Pat Sullivan</span><span class="state need">Needs your OK</span></div>
    <p class="subj">Subject: Your 2025 1099-B from Cedarline Brokerage</p>
    <p class="draft">Hi Pat, Thanks for what you have sent so far. For your 2025 tax return, we still need your 1099-B from Cedarline Brokerage. The filing deadline is April 15, 2026, so there's plenty of&nbsp;time.</p>
-   <figcaption>Sample. Unedited AI output from the Nov 4, 2026 test&nbsp;run.</figcaption>
+   <figcaption>Sample. Unedited AI output from the Nov 4, 2026 test run. The scenario is set on Mar 2,&nbsp;2026.</figcaption>
   </figure>
  </section>
  <section class="tp" id="tp-ag" aria-labelledby="tab-ag">
@@ -490,7 +491,7 @@ if(btn&&dlg&&dlg.showModal){btn.setAttribute('role','button');btn.addEventListen
 /* hero: the week settles into one note (desktop motion only), then Approve stamps it Sent */
 const desk=document.getElementById('desk'),okc=document.getElementById('okc'),ap=document.getElementById('approve');
 if(desk&&MO){desk.classList.add('mess');requestAnimationFrame(()=>setTimeout(()=>desk.classList.remove('mess'),900))}
-if(ap)ap.addEventListener('click',()=>{okc.classList.add('sent');const st=document.getElementById('okst'),q=document.getElementById('wk-q');
+if(ap)ap.addEventListener('click',()=>{okc.classList.add('sent');{const s=okc.querySelector('.okrow span');if(s)s.textContent='Sent after your OK.';}const st=document.getElementById('okst'),q=document.getElementById('wk-q');
  st.textContent='Sent';st.className='state done';q.textContent='Sent';q.classList.remove('need');
  ap.textContent='Approved';ap.disabled=true;okc.focus({preventScroll:true});document.getElementById('tally').textContent='Nothing needs you.'});
 /* see it run: tabs with arrow keys; without JS all three panels stay stacked */
