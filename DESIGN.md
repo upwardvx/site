@@ -20,14 +20,14 @@ The page reads like a ledger statement: ruled lines, square corners, figures in 
 - Display: Bricolage Grotesque 500/700/800
 - Body: IBM Plex Sans 400/500/600
 - Figures and labels: IBM Plex Mono, never below 12px
-- The hero headline has fixed line breaks per breakpoint, matching where Bricolage breaks on its own, and the fallback is local Arial scaled to Bricolage's width, so nothing shifts when the font loads.
+- The home hero headline is centred, with one fixed break between its two sentences and `text-wrap: balance` inside each; the fallback is local Arial scaled to Bricolage's width, so nothing shifts when the font loads.
 
 ## Shape and motion
 - Square corners everywhere. Hairline, thick and double rules carry the structure.
-- Two inks: red means it needs you, forest means it's off your desk. On load the hero chores start as loose slips, the forest OFF YOUR DESK stamp presses onto each one (once, no loop) and each files flat into the ledger and the old status stays visible, plain. (It was struck through, but a strike reads as done and the overdue or missing item isn't.) On phones it fires when the ledger scrolls into view.
-- The sample brief swings down from its top edge as it feeds out on scroll (scroll-driven CSS where supported, fully shown elsewhere) and its last line gets the same stamp.
+- Two inks: red means it needs you, forest means it's off your desk. On the home page the red underline under "Keep the good work." draws in once on load, and the hero's task card (an illustration with made-up names) plays one job's steps, stops at a red NEEDS YOUR OK with an Approve button, and only moves on when the visitor presses it; approved jobs get the forest OFF YOUR DESK stamp. On /plumbing and /accounting the hero chores start as loose slips, the stamp presses onto each one (once, no loop) and each files flat into the ledger with the old status still visible, plain. (It was struck through, but a strike reads as done and the overdue or missing item isn't.) On phones it fires when the ledger scrolls into view.
+- On the sample pages, the sample brief swings down from its top edge as it feeds out on scroll (scroll-driven CSS where supported, fully shown elsewhere) and its last line gets the same stamp.
 - "While you were away": after a visitor leaves the tab for 60s+ and returns, one dismissible slip says nothing here needed them. Once per session.
-- The circled ↗ is the link cursor on desktop; while pressed it becomes the forest stamp. Nothing else follows the mouse.
+- The circled ↗ is the link cursor on desktop on the three sample pages (not the home page); while pressed it becomes the forest stamp. Nothing else follows the mouse.
 - The off-desk tab: after a visitor has been in another tab for 2s, the favicon becomes the forest stamp and the title reads “Nothing needs you · Upward Ventures”. Both switch back the moment they return; the away slip takes over from there.
 - The booking slip: a plain same-tab click on the “or book a 30-minute call” link feeds a small perforated slip out under it. Three red ledger dots stamp forest one at a time, then close into the circled ↗, labelled “Opening the calendar”. Never on cmd/ctrl/middle clicks; it retracts after 8s and resets when the page is restored from the back/forward cache.
 - Under `prefers-reduced-motion` everything renders already stamped and printed.
