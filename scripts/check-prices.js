@@ -10,6 +10,7 @@ const PRICES = {
   'Looking after it': '$500',
   'Software': '$0',
   'Audit': '$1,500',
+  'Audit and roadmap': '$1,500',
 };
 const SETUP = 1500, MONTHLY = 500, AUDIT = 1500;
 
