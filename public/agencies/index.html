@@ -36,7 +36,7 @@
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --paper:#EADFCC;--deep:#DED0B5;--ink:#1E3A2F;--muted:#4A4636;--rule:#1E3A2F;--hair:#C4B293;
   --red:#A8431F;
-  --night:#1E3A2F;--night-fg:#F7F0E3;--night-muted:#CBD6CC;--night-rule:#3E5A4D;
+  --cream:#F7F0E3;--cream-muted:#CBD6CC;--night:#1E3A2F;--night-fg:#F7F0E3;--night-muted:#CBD6CC;--night-rule:#3E5A4D;
   --lift:cubic-bezier(.2,.8,.2,1);--strike:cubic-bezier(.7,0,.9,.5);--settle:cubic-bezier(.2,.9,.2,1);--feed:cubic-bezier(.6,0,.2,1);
 }
 *{box-sizing:border-box}
@@ -320,34 +320,154 @@ h2{margin:0;max-width:20ch;font-family:var(--display);font-weight:700;font-size:
 .how li::before,#scen .case-no,#scen .lab .no{color:var(--ink)}
 .tslip .go{border-bottom-color:var(--ink)}
 .foot nav a{color:var(--night-fg);display:inline-block;padding:12px 0;text-underline-offset:4px}
+/* job + hours picker, as on home */
+.pick{margin:0;max-width:760px}
+.pick fieldset{border:0;margin:0 0 16px;padding:0}
+.band .pick legend{margin-bottom:12px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--cream-muted);color:var(--cream);font:500 15px/1 var(--body)}
+.chips label:hover span{border-color:var(--cream)}
+.chips input:checked+span{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.chips input:focus-visible+span{outline:2px solid var(--cream);outline-offset:3px}
+.band .addr{font:500 14px/1 var(--mono);color:var(--cream)}
+.hero-copy .facts{margin:16px 0 0;font:500 13.5px/1.6 var(--mono);color:var(--muted);max-width:46ch}
+.audit .ledger{margin:24px 0}
+.pain{padding-top:72px;padding-bottom:72px}.pain h2{max-width:22ch;margin:0}
+.audit{padding-top:72px}
+
+/* hero week note and approval card, same as home */
+:root{--s3:12px;--s4:16px;--s5:24px;--slip:#FBF6EC;--hair-deep:#A8946F;--cream:#F7F0E3}
+.state{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--hair-deep);padding:6px 8px;white-space:nowrap;align-self:start;flex:none}
+.state.need{color:var(--red);border-color:var(--red)}
+.state.done{color:var(--ink);border-color:var(--ink)}
+.okc .stamp{display:inline-flex;gap:6px;align-items:center;color:var(--ink);border:2px solid var(--ink);padding:5px 10px;font:600 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;transform:rotate(-4deg);background:var(--slip)}
+.okc .stamp svg{width:15px;height:15px}
+.desk{position:relative;margin:0}
+.desk-hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px var(--s3);margin-bottom:var(--s3)}
+.wk{list-style:none;margin:0;padding:0;position:relative;z-index:2}
+.wk li{display:flex;align-items:baseline;gap:12px;background:var(--slip);border:1px solid var(--ink);margin-top:-1px;padding:9px 12px;font-size:15px;line-height:1.35}
+.wk .k{font:600 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);width:92px;flex:none}
+.wk .t{flex:1;font-weight:600}
+.wk .s{display:grid;flex:none;text-align:right;font:600 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.wk .s>span{grid-area:1/1}
+.wk .was{color:var(--red);opacity:0}
+.wk .now{color:var(--ink)}
+.wk .now.need{color:var(--red)}
+.okc{position:relative;z-index:1;background:var(--slip);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;padding:var(--s4) var(--s5) var(--s5);margin-top:var(--s5);box-shadow:0 14px 32px rgba(30,58,47,.12)}
+.okc-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s3)}
+.okc .draft{font-size:16px;line-height:1.5;border-left:3px solid var(--hair-deep);padding-left:12px;margin-bottom:var(--s3)}
+.okc .chk{list-style:none;margin:0 0 var(--s4);padding:0;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 16px}
+.okc .chk li::before{content:"✓ ";color:var(--ink);font-weight:600}
+.okrow{display:none;gap:var(--s3);align-items:center;flex-wrap:wrap}
+.js .okrow{display:flex}
+.js .nojs{display:none}
+.okrow button{font:600 15px/1 var(--body);background:var(--ink);color:var(--cream);border:0;padding:13px 18px;min-height:44px;cursor:pointer}
+.okrow button[disabled]{background:var(--hair);color:var(--muted);cursor:default}
+.okrow span,.nojs{font-size:14px;color:var(--muted)}
+.okc .stamp{position:absolute;right:20px;bottom:22px;visibility:hidden}
+.okc.sent .stamp{visibility:visible}
+.tally{margin-top:var(--s5);text-align:center;color:var(--ink)}
+/* desktop motion only: the mess, before it settles */
+@media(min-width:1000px){
+ .mo .wk li{transition:transform .9s var(--settle),box-shadow .9s ease;transition-delay:calc(var(--i)*70ms)}
+ .mo .wk .s>span{transition:opacity .4s ease calc(var(--i)*70ms + .5s)}
+ .mo .okc{transition:opacity .5s ease 1.05s,transform .8s var(--settle) 1.05s}
+ .mo .tally{transition:opacity .5s ease 1.6s}
+ .mo .desk.mess .wk li{transform:translate(var(--mx),var(--my)) rotate(var(--mr));box-shadow:0 10px 22px rgba(30,58,47,.14)}
+ .mo .desk.mess .wk .was{opacity:1}
+ .mo .desk.mess .wk .now{opacity:0}
+ .mo .desk.mess .okc{opacity:0;transform:translateY(18px) scale(.97);visibility:hidden}
+ .mo .desk.mess .tally{opacity:0}
+ .mo .okc.sent .stamp{animation:press .32s var(--strike) both}
+ @keyframes press{from{transform:rotate(-12deg) scale(1.9);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+}
+@media(max-width:700px){
+ .wk li{flex-wrap:wrap;gap:2px 10px}
+ .wk .k{width:auto}
+ .wk .t{flex-basis:100%;order:3}
+ .wk .s{margin-left:auto;text-align:right}
+ .okc{padding:var(--s4)}
+ .okc .stamp{position:static;margin-top:var(--s3);display:none}
+ .okc.sent .stamp{display:inline-flex}
+}
+.okmore{font-size:15px;margin-top:var(--s3)}
+.okmore a{font-weight:600;text-underline-offset:4px}
+.desk .lab{font:600 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0}
+.okc .lab{font:600 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.hero-grid .desk{padding:32px 0 40px 40px;align-self:center}
+@media(max-width:999px){.hero-grid .desk{padding:28px 0 36px}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"AI workflow audit for marketing agencies","url":"https://upwardvx.com/agencies","provider":{"@type":"ProfessionalService","name":"Upward Ventures","url":"https://upwardvx.com/"},"audience":{"@type":"BusinessAudience","name":"Marketing agencies"},"areaServed":{"@type":"Country","name":"United States"},"offers":{"@type":"Offer","price":"1500","priceCurrency":"USD"}}
 </script>
+<script>document.documentElement.classList.add("js");if(matchMedia("(min-width:1000px) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches)document.documentElement.classList.add("mo")</script>
 </head>
 <body>
 <div class="page">
 
 <header class="wrap"><div class="mast">
 <a class="home" href="/"><img src="/brand/logos/wordmark-black.svg" alt="Upward Ventures home" width="131" height="40"></a>
-<nav class="sib" aria-label="Samples"><a class="all" href="/#samples">← All samples</a><a href="/plumbing/">Plumbing</a><a href="/accounting/">Tax firm</a><a href="/agencies/" aria-current="page">Agency audit</a></nav>
-<a href="mailto:siddharth@upwardvx.com?subject=Agency%20audit">Email&nbsp;me&nbsp;<span aria-hidden="true">↗</span></a>
+<nav class="sib" aria-label="Samples"><a class="all" href="/#samples">← All samples</a><a href="/plumbing/">Plumbing</a><a href="/accounting/">Tax firm</a><a href="/agencies/" aria-current="page">Agency</a></nav>
+<a href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email&nbsp;me&nbsp;<span aria-hidden="true">↗</span></a>
 </div>
 <hr class="dbl"></header>
 <main>
 <section class="hero">
 <div class="wrap">
-<p class="eyebrow">Audit · For marketing agencies</p>
-<h1>Find the 3 to 5 jobs worth automating&nbsp;first.</h1>
+<p class="eyebrow">Sample · made-up agency · For marketing agencies</p>
+<h1>The client report, off your&nbsp;desk.</h1>
 <div class="hero-grid">
 <div class="hero-copy">
-<div class="lede"><p>A fixed-price look at the work your team repeats every week: client reports, ad-spend pulls, invoicing, onboarding. You get a written plan naming what to automate first, what each job saves and what it costs to&nbsp;run.</p><p><strong>$1,500. 10 business&nbsp;days.</strong></p></div>
+<div class="lede"><p>The weekly client report, drafted from your ad platforms, and a flag when ad spend runs ahead of or behind budget. Nothing reaches a client until someone at the agency approves&nbsp;it.</p></div>
 <div class="cta-row">
-<a class="btn" href="mailto:siddharth@upwardvx.com?subject=Agency%20audit">Email me about the&nbsp;audit&nbsp;<span aria-hidden="true">↗</span></a>
-<p class="alt">or <a href="https://calendar.app.google/aUBpNXrjnjj6jeUE9">book a 30-minute&nbsp;call</a></p>
+<a class="btn" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email me one&nbsp;job&nbsp;<span aria-hidden="true">↗</span></a>
+</div>
+<p class="facts">Free: email me one job you repeat every week. Within 2 business days I’ll send back a sample draft built on your rules. No call or login&nbsp;needed.</p>
+</div>
+<figure class="desk" id="desk" aria-labelledby="desk-cap">
+  <div class="desk-hd"><p class="lab">Your week, in one note</p><p class="lab" id="desk-cap">Illustration · names made&nbsp;up</p></div>
+  <ul class="wk">
+   <li class="hero-row" style="--i:0;--mx:-14px;--my:250px;--mr:-5deg"><span class="k">Report</span><span class="t">Northgate Media · weekly report</span><span class="s"><span class="was">due Friday</span><span class="now need" id="wk-q">Needs your OK</span></span></li>
+   <li class="hero-row" style="--i:1;--mx:18px;--my:-14px;--mr:4deg"><span class="k">Pacing</span><span class="t">Search spend</span><span class="s"><span class="was">ahead of plan</span><span class="now">Flagged Wed</span></span></li>
+   <li class="hero-row" style="--i:2;--mx:-20px;--my:300px;--mr:3deg"><span class="k">Pacing</span><span class="t">Social spend</span><span class="s"><span class="was">behind plan</span><span class="now">Flagged Wed</span></span></li>
+  </ul>
+  <div class="okc" id="okc" tabindex="-1">
+   <div class="okc-h"><span class="lab">Client report · weekly</span><span class="state need" id="okst">Needs your OK</span></div>
+   <p class="draft">“Spend is 92% of plan with 6 days left. Search is ahead, social is&nbsp;behind.”</p>
+   <ul class="chk"><li>Figures match the ad platforms</li><li>Names this client only</li><li>No promise on results</li></ul>
+   <div class="okrow"><button type="button" id="approve">Approve</button><span>Nothing is sent until you press&nbsp;it.</span></div>
+   <p class="nojs">Nothing is sent until you approve&nbsp;it.</p>
+   <p class="okmore" id="okmore" hidden><a href="#pick">Now pick your job and email&nbsp;me&nbsp;↓</a></p>
+   <span class="stamp" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 10.6 10.4 5.6M6.9 5.6h3.5v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>Sent</span>
+  </div>
+  <p class="lab tally" id="tally" role="status">One draft waits for&nbsp;you.</p>
+ </figure>
 </div>
 </div>
+</section>
+
+<section class="wrap pain">
+<span class="kicker" aria-hidden="true"></span>
+<h2>Friday goes to building the same client reports by&nbsp;hand.</h2>
+</section>
+
+<section class="deep" aria-labelledby="does-h"><div class="wrap how">
+<span class="kicker" aria-hidden="true"></span>
+<h2 id="does-h">What it does each&nbsp;week</h2>
+<ol>
+<li><strong>Client&nbsp;report</strong>Drafted from your ad platforms in the format your clients already&nbsp;get.</li>
+<li><strong>Spend&nbsp;pacing</strong>Flags any account running ahead of or behind budget, with the&nbsp;numbers.</li>
+<li><strong>Your&nbsp;OK</strong>Each draft waits for you: approve, edit or discard. Nothing goes to a client on its&nbsp;own.</li>
+</ol>
+</div></section>
+
+<section class="wrap audit" aria-labelledby="audit-h">
+<span class="kicker" aria-hidden="true"></span>
+<h2 id="audit-h">Not sure which job? Start with an&nbsp;audit.</h2>
+<p class="next">Two 45-minute calls and a review of your tools, then a written plan ranking the 3 to 5 jobs worth handing off first, with what each saves and costs to run. Building isn’t included; each job gets its own setup&nbsp;quote.</p>
 <div class="ledger">
 <div class="statement plan">
 <span class="lab">Sample page from a plan. Agency and numbers are made&nbsp;up.</span>
@@ -361,21 +481,14 @@ h2{margin:0;max-width:20ch;font-family:var(--display);font-weight:700;font-size:
 <span class="foot-note">Your plan also gives each job’s running&nbsp;cost.</span>
 </div>
 </div>
+<div class="ptable">
+<div class="terms"><strong>Audit</strong><div class="amt">$1,500<small>plus any tax</small></div><div class="desc">Half when we start, half when you get the&nbsp;plan.</div></div>
+<div class="terms"><strong>Timeline</strong><div class="amt">10<small>business days</small></div><div class="desc">From the first call to the written&nbsp;plan.</div></div>
 </div>
-</div>
-</section>
+<p class="next">If you have me build one of the plan’s jobs within 60 days of getting it, the $1,500 you paid covers its setup. The monthly fee still applies. The plan is yours either&nbsp;way.</p>
+<p class="next"><strong>First three clients, first job:</strong> agencies can take a spot. If you have me build your first job, you get the <a href="/#pricing">home page</a> terms: a monthly fee that won’t go up for 12 months, and everything back for the build if it hasn’t run cleanly twice within 30 days of you giving me access. The audit fee isn’t part of that refund, because the plan is yours either way. In return I write up how it went, with your OK before anything is&nbsp;shared.</p>
 
-<section class="deep" aria-labelledby="get-h"><div class="wrap how">
-<span class="kicker" aria-hidden="true"></span>
-<h2 id="get-h">What you&nbsp;get</h2>
-<ol>
-<li><strong>Call one, 45&nbsp;minutes</strong>You walk me through the work your team repeats every&nbsp;week.</li>
-<li><strong>Tool&nbsp;review</strong>I review your CRM, ad platforms, reporting and billing tools between the calls, from what you showed&nbsp;me.</li>
-<li><strong>Call two, 45&nbsp;minutes</strong>We go through what I found and what to do&nbsp;first.</li>
-<li><strong>Written&nbsp;plan</strong>3 to 5 jobs, ranked, each with hours or dollars saved and running&nbsp;cost.</li>
-</ol>
-<p class="note">Not included: building the automations. If you want one built, it gets its own setup&nbsp;quote.</p>
-</div></section>
+</section>
 
 <section class="wrap">
 <span class="kicker" aria-hidden="true"></span>
@@ -388,16 +501,6 @@ h2{margin:0;max-width:20ch;font-family:var(--display);font-weight:700;font-size:
 </div>
 </section>
 
-<section class="wrap price">
-<h2>Price and&nbsp;timeline</h2>
-<div class="ptable">
-<div class="terms"><strong>Audit</strong><div class="amt">$1,500<small>plus any tax</small></div><div class="desc">Half when we start, half when you get the&nbsp;plan.</div></div>
-<div class="terms"><strong>Timeline</strong><div class="amt">10<small>business days</small></div><div class="desc">From the first call to the written&nbsp;plan.</div></div>
-</div>
-<p class="next">If you have me build one of the plan’s jobs within 60 days of getting it, the $1,500 you paid covers its setup. The monthly fee still applies. The plan is yours either&nbsp;way.</p>
-<p class="next"><strong>First three clients, first job:</strong> agencies can take a spot. If you have me build your first job, you get the <a href="/#pricing">home page</a> terms: a monthly fee that won’t go up for 12 months, and everything back for the build if it hasn’t run cleanly twice within 30 days of you giving me access. The audit fee isn’t part of that refund, because the plan is yours either way. In return I write up how it went, with your OK before anything is&nbsp;shared.</p>
-</section>
-
 <section class="wrap faq" aria-labelledby="faq-h">
 <span class="kicker" aria-hidden="true"></span>
 <h2 id="faq-h">Questions</h2>
@@ -408,11 +511,14 @@ h2{margin:0;max-width:20ch;font-family:var(--display);font-weight:700;font-size:
 
 <section class="band">
 <div class="wrap band-inner">
-<h2>Email me where your team’s week&nbsp;goes.</h2>
-<p>One line is enough: your team size and the job that takes the most hours. I’ll reply with whether the audit is worth it for&nbsp;you.</p>
+<h2>Hand off your first&nbsp;job.</h2>
+<p>Pick the job and how long it takes you each week, then add a line on how you do it today. No customer names needed. Within 2 business days I’ll send back a sample draft and what it would&nbsp;cost.</p>
+<form class="pick" id="pick" action="mailto:siddharth@upwardvx.com" onsubmit="return false">
+ <fieldset><legend class="lab">The job</legend><div class="chips"><label><input type="radio" name="job" value="Quotes gone quiet"><span>Quotes gone quiet</span></label><label><input type="radio" name="job" value="Overdue invoices"><span>Overdue invoices</span></label><label><input type="radio" name="job" value="Missing documents"><span>Missing documents</span></label><label><input type="radio" name="job" value="A weekly report"><span>A weekly report</span></label><label><input type="radio" name="job" value="Something else"><span>Something else</span></label></div></fieldset>
+ <fieldset><legend class="lab">Hours a week</legend><div class="chips"><label><input type="radio" name="hrs" value="Under 2"><span>Under 2</span></label><label><input type="radio" name="hrs" value="2 to 5"><span>2 to 5</span></label><label><input type="radio" name="hrs" value="5 to 10"><span>5 to 10</span></label><label><input type="radio" name="hrs" value="More than 10"><span>More than 10</span></label></div></fieldset>
+</form>
 <div class="row">
-<a class="btn" href="mailto:siddharth@upwardvx.com?subject=Agency%20audit">Email me about the&nbsp;audit&nbsp;<span aria-hidden="true">↗</span></a>
-<a class="mail" href="mailto:siddharth@upwardvx.com">siddharth@upwardvx.com</a>
+<a class="btn" id="pick-go" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email me one&nbsp;job&nbsp;<span aria-hidden="true">↗</span></a><span class="addr">siddharth@upwardvx.com</span>
 </div>
 </div>
 </section>
@@ -445,5 +551,29 @@ bs.classList.toggle('r',r);bs.style.left=Math.max(0,x)+'px';bs.style.top=(l.offs
 if(!RM){void bs.offsetWidth;bs.classList.add('on')}bsr.textContent='Opening the calendar';bkT=setTimeout(bkClose,8000)}));
 addEventListener('pageshow',bkReset);})();
 </script>
+<script>{
+/* picker: the chosen job and hours fill in the email; without JS the plain link stays */
+const pf=document.getElementById('pick'),pg=document.getElementById('pick-go');
+if(pf&&pg){const upd=()=>{const j=(pf.querySelector('[name=job]:checked')||{}).value,h=(pf.querySelector('[name=hrs]:checked')||{}).value,e=encodeURIComponent;
+ const subj=j&&j!=='Something else'?'One job to hand off: '+j:"The job I'd hand off first";
+ const body='The job: '+(j&&j!=='Something else'?j:'')+'\nHow I do it today: \n\nHours a week: '+(h||'')+'\n\nSoftware: ';
+ pg.href='mailto:siddharth@upwardvx.com?subject='+e(subj)+'&body='+e(body)};
+ pf.addEventListener('change',upd)}
+}</script>
+<script>{const H=document.documentElement,MO=H.classList.contains('mo');
+/* hero: the week settles into one note (desktop motion only), then Approve stamps it Sent */
+const desk=document.getElementById('desk'),okc=document.getElementById('okc'),ap=document.getElementById('approve');
+if(desk&&MO){desk.classList.add('mess');requestAnimationFrame(()=>setTimeout(()=>desk.classList.remove('mess'),900))}
+if(ap)ap.addEventListener('click',()=>{okc.classList.add('sent');{const s=okc.querySelector('.okrow span');if(s)s.textContent='Sent after your OK.';}const st=document.getElementById('okst'),q=document.getElementById('wk-q');
+ st.textContent='Sent';st.className='state done';q.textContent='Sent';q.classList.remove('need');
+ ap.textContent='Approved';ap.disabled=true;document.getElementById('okmore').hidden=false;okc.focus({preventScroll:true});document.getElementById('tally').textContent='Nothing needs you.'});
+/* picker: the chosen job and hours fill in the email; without JS the plain link stays */
+const pf=document.getElementById('pick'),pg=document.getElementById('pick-go');
+if(pf&&pg){const upd=()=>{const j=(pf.querySelector('[name=job]:checked')||{}).value,h=(pf.querySelector('[name=hrs]:checked')||{}).value,e=encodeURIComponent;
+ const subj=j&&j!=='Something else'?'One job to hand off: '+j:"The job I'd hand off first";
+ const body='The job: '+(j&&j!=='Something else'?j:'')+'\nHow I do it today: \n\nHours a week: '+(h||'')+'\n\nSoftware: ';
+ pg.href='mailto:siddharth@upwardvx.com?subject='+e(subj)+'&body='+e(body)};
+ pf.addEventListener('change',upd)}
+}</script>
 </body>
 </html>

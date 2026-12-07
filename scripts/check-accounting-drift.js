@@ -311,7 +311,7 @@ for (const s of shown) {
 /* ---- hero and the rest of the page ---- */
 console.log('hero and page copy');
 const inputs = Object.values(exportsByLetter).flatMap(d => [].concat((d.model_input || {}).invoices || [], (d.model_input || {}).clients || []));
-for (const row of all(doc, n => cls(n).includes('chore'))) {
+for (const row of all(doc, n => cls(n).includes('chore') || cls(n).includes('hero-row'))) {
   const t = words(row).replace(/[‐‑]/g, '-');
   const id = (t.match(/\b(INV-\d+|CL-\d+)\b/) || [])[1];
   if (!id) continue;
