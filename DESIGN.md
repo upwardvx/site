@@ -22,7 +22,6 @@ Home page tone rhythm, top to bottom, using only these tokens: hero paper, Tools
 - Display: Bricolage Grotesque 500/700/800
 - Body: IBM Plex Sans 400/500/600
 - Figures and labels: IBM Plex Mono, never below 12px
-- Accent: Instrument Serif, italic 400 only (home page). One word or short phrase per H1/H2 that carries the meaning (`<em class="ser">`), set at 1.1em to match Bricolage optically. Never body text, never two in one heading. Fallback Georgia italic.
 - The home hero is two columns on desktop (copy left, the illustration right) and stacked below 1000px. The headline is left-aligned with `text-wrap: balance` and `&nbsp;` before its last word; the fallback is local Arial scaled to Bricolage's width, so nothing shifts when the font loads.
 
 ## Shape and motion
