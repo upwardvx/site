@@ -228,6 +228,12 @@ dialog.menu[open]{display:flex;flex-direction:column;overflow-y:auto;overscroll-
 .okmore{font-size:15px;margin-top:var(--s3)}
 .okmore a{font-weight:600;text-underline-offset:4px}
 .close .addr{font:500 14px/1 var(--mono);color:var(--cream)}
+/* closing ask: copy-email (secondary, outlined like the menu button), the no-call line */
+.copy-email{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:120px;padding:0 16px;background:transparent;color:var(--cream);border:1.5px solid var(--cream-muted);font:600 12.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.copy-email[hidden]{display:none}
+.copy-email:hover{border-color:var(--cream)}
+.copy-email:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.close .nocall{margin:var(--s4) 0 0;font-size:16px}
 .foot{border-top:1px solid rgba(247,240,227,.25);margin-top:var(--s8);padding-top:var(--s5);display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);justify-content:space-between;align-items:center;font:500 13px/1.6 var(--mono);color:var(--cream-muted)}
 .foot .logo{height:24px}
 .foot nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
@@ -492,7 +498,8 @@ dialog.menu[open]{display:flex;flex-direction:column;overflow-y:auto;overscroll-
   <fieldset><legend class="lab">The job</legend><div class="chips"><label><input type="radio" name="job" value="Quotes gone quiet"><span>Quotes gone quiet</span></label><label><input type="radio" name="job" value="Overdue invoices"><span>Overdue invoices</span></label><label><input type="radio" name="job" value="Missing documents"><span>Missing documents</span></label><label><input type="radio" name="job" value="A weekly report"><span>A weekly report</span></label><label><input type="radio" name="job" value="Something else"><span>Something else</span></label></div></fieldset>
   <fieldset><legend class="lab">Hours a week</legend><div class="chips"><label><input type="radio" name="hrs" value="Under 2"><span>Under 2</span></label><label><input type="radio" name="hrs" value="2 to 5"><span>2 to 5</span></label><label><input type="radio" name="hrs" value="5 to 10"><span>5 to 10</span></label><label><input type="radio" name="hrs" value="More than 10"><span>More than 10</span></label></div></fieldset>
  </form>
- <div class="cta"><a class="btn" id="pick-go" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email me one&nbsp;job ↗</a><span class="addr">siddharth@upwardvx.com</span></div>
+ <div class="cta"><a class="btn" id="pick-go" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email me one&nbsp;job ↗</a><span class="addr">siddharth@upwardvx.com</span><button type="button" class="copy-email" data-copy aria-live="polite" hidden>Copy email</button></div>
+ <p class="nocall">No call needed. Fake names are fine; I just need how the job&nbsp;works.</p>
  <div class="foot"><img class="logo" src="/brand/logos/wordmark-white.svg" alt="Upward Ventures" width="92" height="28" loading="lazy"><nav id="site-nav" aria-label="Site"><a href="#samples">Samples</a><a href="#how">How it works</a><a href="#tools">Tools</a><a href="#me">About</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="#terms">Terms</a></nav><span>© 2026 Upward Ventures · Los Angeles</span></div>
 </div></footer>
 <div class="sr-only" role="status" id="away-sr"></div>
@@ -564,4 +571,8 @@ bs.classList.toggle('r',r);bs.style.left=Math.max(0,x)+'px';bs.style.top=(l.offs
 if(!RM){void bs.offsetWidth;bs.classList.add('on')}bsr.textContent='Opening the calendar';bkT=setTimeout(bkClose,8000)}));
 addEventListener('pageshow',bkReset);})();
 </script>
+<script>{/* copy email: reads the address from the closing mailto; only shown when the clipboard API is there */
+const a=document.getElementById('pick-go');if(a&&navigator.clipboard)document.querySelectorAll('[data-copy]').forEach(b=>{b.hidden=false;let t=0;
+ b.addEventListener('click',()=>{const m=decodeURIComponent((a.getAttribute('href')||'').replace(/^mailto:/,'').split('?')[0]);
+  navigator.clipboard.writeText(m).then(()=>{b.textContent='Copied';clearTimeout(t);t=setTimeout(()=>{b.textContent='Copy email'},2000)},()=>{})})})}</script>
 </body></html>
