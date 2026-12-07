@@ -34,6 +34,7 @@
   --paper:#EADFCC;--ink:#1E3A2F;--muted:#4A4636;--rule:#1E3A2F;--hair:#C4B293;
   --red:#A8431F;--slip:#FBF6EC;
   --night:#1E3A2F;--night-fg:#F7F0E3;--night-muted:#CBD6CC;--night-rule:#3E5A4D;
+  --deep:#DED0B5;--hair-deep:#A8946F;--cream:#F7F0E3;--cream-muted:#CBD6CC;
   --lift:cubic-bezier(.2,.8,.2,1);--strike:cubic-bezier(.7,0,.9,.5);--settle:cubic-bezier(.2,.9,.2,1);--feed:cubic-bezier(.6,0,.2,1);
 }
 *{box-sizing:border-box}
@@ -55,7 +56,8 @@ a{color:inherit}
 
 /* hero */
 .eyebrow{margin:0;padding:36px 0 0;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.hero h1{margin:0;padding:16px 0 36px;font-family:var(--display);font-weight:800;font-size:clamp(44px,8.2vw,108px);line-height:.98;letter-spacing:-0.035em;max-width:13ch}
+.hero h1{margin:0;padding:16px 0 36px;font-family:var(--display);font-weight:800;font-size:clamp(52px,5.3vw,66px);line-height:1;letter-spacing:-.035em;max-width:18ch}
+.facts,.hero-copy .facts{margin:0;font:500 13.5px/1.6 var(--mono);color:var(--muted)}
 .hero h1 .u{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:.09em;text-underline-offset:.1em;text-decoration-skip-ink:none}
 .hero-grid{display:grid;grid-template-columns:5fr 7fr;border-top:1px solid var(--rule);border-bottom:3px double var(--rule)}
 .hero-copy{padding:32px 40px 40px 0;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:28px}
@@ -63,7 +65,7 @@ a{color:inherit}
 .cta-row{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .lede{display:flex;flex-direction:column;gap:14px}
 .cta-row .alt,.band .alt{display:inline-flex;align-items:center;min-height:44px;font-size:17px;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:2px;text-underline-offset:3px}
-.btn{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 26px;background:var(--red);color:#FFFFFF;font-family:var(--body);font-weight:600;font-size:18px;text-decoration:none;border:2px solid var(--red);transition:transform .2s,box-shadow .2s}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 26px;background:var(--ink);color:var(--cream);font-family:var(--body);font-weight:600;font-size:18px;text-decoration:none;border:2px solid var(--ink);transition:transform .2s,box-shadow .2s}
 @media (hover:hover){.btn:hover{transform:translate(2px,-2px);box-shadow:-4px 4px 0 var(--ink)}}
 .btn:focus-visible,.mast a:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .ledger{padding:32px 0 40px 40px;display:flex;flex-direction:column;justify-content:center}
@@ -86,7 +88,7 @@ a{color:inherit}
 
 /* section heads */
 .kicker{display:block;border-top:4px solid var(--rule);margin-bottom:24px}
-h2{margin:0;max-width:20ch;font-family:var(--display);font-weight:800;font-size:clamp(34px,3.6vw,46px);line-height:1.02;letter-spacing:-0.025em}
+h2{margin:0;max-width:20ch;font-family:var(--display);font-weight:700;font-size:44px;line-height:1.05;letter-spacing:-.025em}
 
 /* brief */
 .brief{display:grid;grid-template-columns:5fr 7fr;gap:0;padding-bottom:104px}
@@ -104,12 +106,13 @@ h2{margin:0;max-width:20ch;font-family:var(--display);font-weight:800;font-size:
 .statement .od{color:var(--red)}
 
 /* how */
-.how{padding-bottom:104px}
+.how{background:var(--deep);padding-top:96px;padding-bottom:104px}
+.how .kicker{margin-bottom:24px}
 .how ol{margin:32px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:step;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .how li{counter-increment:step;display:flex;flex-direction:column;gap:10px;padding:24px 24px 28px;border-right:1px solid var(--rule);font-size:17px;line-height:1.55}
 .how li:first-child{padding-left:0}
 .how li:last-child{border-right:0;padding-right:0}
-.how li::before{content:counter(step,decimal-leading-zero);font-family:var(--mono);font-size:14px;font-weight:600;color:var(--red)}
+.how li::before{content:counter(step,decimal-leading-zero);font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink)}
 .how li strong{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.15;letter-spacing:-0.01em}
 .how .note{margin:28px 0 0;font-size:19px;line-height:1.5;font-weight:600;max-width:64ch}
 .how .note2{margin:12px 0 0;font-size:19px;line-height:1.55;max-width:62ch}
@@ -134,32 +137,40 @@ h2{margin:0;max-width:20ch;font-family:var(--display);font-weight:800;font-size:
 @media (max-width:640px){.me{padding-bottom:72px}.me-card{grid-template-columns:98px 1fr;gap:20px;align-items:start}.me-photo{width:88px;height:88px}.me-copy p{font-size:17px}}
 /* price */
 .price{padding-bottom:112px}
-.ptable{margin-top:28px;border-top:4px solid var(--rule);border-bottom:3px double var(--rule)}
-.terms{display:grid;grid-template-columns:200px 180px 1fr;gap:8px 32px;padding:24px 0;border-top:1px solid var(--rule);align-items:baseline}
-.terms:first-child{border-top:0}
-.terms > strong{font-family:var(--display);font-weight:700;font-size:20px}
-.terms .amt{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;font-size:30px;text-align:right;letter-spacing:-0.02em}
-.terms .amt small{display:block;font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
-.terms .desc{font-size:18px;line-height:1.55;color:var(--muted);max-width:64ch}
-.full summary{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-family:var(--mono);font-size:15px;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:2px;text-underline-offset:3px}
-.full summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.full dl{margin:8px 0 0;border-top:1px solid var(--rule)}
-.full dl>div{display:grid;grid-template-columns:200px 1fr;gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--hair)}
-.full dt{font-family:var(--display);font-weight:700;font-size:18px}
-.full dd{margin:0;font-size:17px;line-height:1.55;max-width:64ch}
-.terms .desc.wide{grid-column:2/-1}
-.terms .red{color:var(--red);font-family:var(--mono);font-weight:600}
+.price .next a{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
 
 /* band */
 .band{background:var(--night);color:var(--night-fg)}
 .band-inner{padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(56px,6vw,80px);display:flex;flex-direction:column;gap:24px;align-items:flex-start}
-.price .next{margin:24px 0 0;font-size:19px;line-height:1.55;max-width:62ch}
-.band h2{font-size:clamp(36px,5.2vw,68px);line-height:1;letter-spacing:-0.03em;max-width:18ch;color:var(--night-fg)}
+.price .next{margin:0;font-size:19px;line-height:1.55;max-width:62ch}
+.band h2{font-size:64px;line-height:1;letter-spacing:-.03em;max-width:18ch;color:var(--night-fg)}
 .band p{margin:0;font-size:19px;line-height:1.6;max-width:46ch;color:var(--night-muted)}
 .band .row{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .band .alt{color:var(--night-fg)}
 @media (hover:hover){.band .btn:hover{box-shadow:-4px 4px 0 #F7F0E3}}
-.band .btn{border-color:#F7F0E3}
+.band .btn{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+/* closing ask: home's job + hours picker */
+.close .band-inner{gap:0}
+.close .rail{margin-bottom:16px}
+.close .lab{font:600 12.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--cream-muted);margin:0}
+.close .rail .lab{display:inline-block;border-top:2px solid var(--cream-muted);padding-top:8px}
+.close h2{margin-bottom:24px}
+.close p{max-width:52ch;margin-bottom:24px}
+.pick{margin:0 0 24px;max-width:760px}
+.pick fieldset{border:0;margin:0 0 16px;padding:0}
+.pick legend{margin-bottom:12px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--cream-muted);color:var(--cream);font:500 15px/1 var(--body)}
+.chips label:hover span{border-color:var(--cream)}
+.chips input:checked+span{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.chips input:focus-visible+span{outline:2px solid var(--cream);outline-offset:3px}
+.close .cta{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.close .addr{font:500 14px/1 var(--mono);color:var(--cream)}
+.close .foot{margin-top:72px;padding-bottom:0;align-self:stretch}
+.band .foot nav{display:flex;flex-wrap:wrap;gap:8px 16px}
+.band .foot nav a{display:inline-block;padding:12px 0;color:var(--cream)}
 .band a:focus-visible{outline-color:#F7F0E3}
 .band .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:20px;padding-bottom:40px;border-top:3px double var(--night-rule);font-family:var(--mono);font-size:14px;color:var(--night-muted)}
 .band .foot img{height:28px;width:auto;display:block}
@@ -179,10 +190,6 @@ h2{margin:0;max-width:20ch;font-family:var(--display);font-weight:800;font-size:
   .how li:nth-child(2n){border-right:0;padding-right:0}
   .how li:nth-child(2n+1){padding-left:0}
   .how li:nth-child(n+3){border-bottom:0}
-  .terms{grid-template-columns:160px 1fr}
-  .terms .amt{text-align:left}
-  .terms .desc{grid-column:2}
-  .terms .desc.wide{grid-column:2}
 }
 @media (max-width:640px){
   .wrap{padding-left:16px;padding-right:16px}
@@ -197,11 +204,15 @@ h2{margin:0;max-width:20ch;font-family:var(--display);font-weight:800;font-size:
   .how li:last-child{border-bottom:0}
   .direct{grid-template-columns:1fr;gap:28px}
   .photo{max-width:200px}
-  .terms{grid-template-columns:1fr;gap:6px}
-  .terms .desc,.terms .desc.wide{grid-column:1}
   .pain,.brief,.how,.direct,.price{padding-bottom:72px}
   .cta-row .alt,.band .alt{font-size:16px}
   .pain{padding-top:64px}
+}
+@media (max-width:700px){
+  .hero h1{font-size:44px;letter-spacing:-.03em}
+  h2{font-size:30px;line-height:1.1}
+  .band h2{font-size:40px}
+  .how{padding-top:64px}
 }
 @media (prefers-reduced-motion:reduce){
   .btn{transition:none}
@@ -288,7 +299,7 @@ h2{margin:0;max-width:20ch;font-family:var(--display);font-weight:800;font-size:
 .scen-sec{padding-bottom:104px}
 .scen-head .sample{margin:20px 0 28px;display:flex;gap:12px;align-items:baseline;padding:10px 14px;background:var(--slip);border:1px dashed var(--ink);font-size:15px;line-height:1.5;max-width:66ch}
 .scen-head .sample b{flex:none;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--red);color:var(--red);padding:2px 7px;transform:rotate(-3deg)}
-@media (max-width:640px){.scen-sec{padding-bottom:72px}.scen-head .sample{flex-direction:column;gap:6px;margin:14px 0 22px}.full dl>div{grid-template-columns:1fr}}
+@media (max-width:640px){.scen-sec{padding-bottom:72px}.scen-head .sample{flex-direction:column;gap:6px;margin:14px 0 22px}}
 #scen [hidden]{display:none!important}
 #scen :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #scen button{font:inherit;color:inherit}
@@ -458,15 +469,16 @@ to{text-decoration-color:var(--red)}}
 <main>
 <section class="hero">
 <div class="wrap">
-<p class="eyebrow">For small CPA and tax firms</p>
+<p class="eyebrow">Sample · made-up business · For small CPA and tax firms</p>
 <h1>The document chase, off your <span class="u">desk.</span></h1>
 <div class="hero-grid">
 <div class="hero-copy">
-<div class="lede"><p>Reminders that ask each client only for the documents still missing, a Monday note on where the season stands, and a nudge on last year’s unpaid fees. Nothing reaches a client until someone at the firm approves&nbsp;it.</p><p data-price><strong>$1,500 to set up, then $500 a month. Live in about two&nbsp;weeks.</strong></p></div>
+<div class="lede"><p>Reminders that ask each client only for the documents still missing, a Monday note on where the season stands, and a nudge on last year’s unpaid fees. Nothing reaches a client until someone at the firm approves&nbsp;it.</p></div>
 <div class="cta-row">
 <a class="btn" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email me one&nbsp;job&nbsp;<span aria-hidden="true">↗</span></a>
 <a class="alt" href="https://calendar.app.google/aUBpNXrjnjj6jeUE9">or book a 30-minute&nbsp;call</a>
 </div>
+<p class="facts">Free: send me one job and get a sample draft back within 2 business&nbsp;days.</p>
 </div>
 <div class="ledger">
 <div class="ledger-box" aria-hidden="true">
@@ -477,15 +489,6 @@ to{text-decoration-color:var(--red)}}
 <span class="lab">From the made-up Hollis &amp; Wren&nbsp;demo.</span>
 </div>
 </div>
-</div>
-</section>
-
-<section class="wrap pain">
-<div class="pain-list">
-<p>A return sits half done because the 1099‑B never came&nbsp;in.</p>
-<p>Clients get chased for a 1099‑B their brokerage hasn’t even sent&nbsp;yet.</p>
-<p>Monday morning goes to working out how many returns are still waiting, and&nbsp;why.</p>
-<p class="close"><span>The chasing still lands on&nbsp;you.</span></p>
 </div>
 </section>
 
@@ -508,7 +511,17 @@ Hollis &amp; Wren Tax</span></div></div></section><section class="step" data-k="
 </div>
 </section>
 
-<section class="wrap how">
+<section class="wrap pain">
+<div class="pain-list">
+<p>A return sits half done because the 1099‑B never came&nbsp;in.</p>
+<p>Clients get chased for a 1099‑B their brokerage hasn’t even sent&nbsp;yet.</p>
+<p>Monday morning goes to working out how many returns are still waiting, and&nbsp;why.</p>
+<p class="close"><span>The chasing still lands on&nbsp;you.</span></p>
+</div>
+</section>
+
+
+<section class="how"><div class="wrap">
 <span class="kicker" aria-hidden="true"></span>
 <h2>What it does each&nbsp;week</h2>
 <ol>
@@ -520,7 +533,7 @@ Hollis &amp; Wren Tax</span></div></div></section><section class="step" data-k="
 <p class="note">Each draft arrives with the record behind it and three choices: approve, edit or discard. There is no approve-all for anything a client sees. Every form, tax year and figure is checked against the record first, and if one doesn’t match, you never see the&nbsp;draft.</p>
 <p class="note2">For a document reminder, the model sees what’s missing, what’s in and the client’s note. It is never given a tax ID or a figure from the return, and the client’s note is the one free-text&nbsp;field.</p>
 <p class="note2">The demo above is a complete setup I’ve already built. Yours starts from it, rewritten around how your firm&nbsp;works.</p>
-</section>
+</div></section>
 <section class="wrap me" aria-labelledby="me-h">
 <div class="me-card">
 <picture><source srcset="/brand/siddharth.webp" type="image/webp"><img class="me-photo" src="/brand/siddharth.jpg" width="120" height="120" alt="Siddharth Shah" loading="lazy" decoding="async"></picture>
@@ -532,40 +545,33 @@ Hollis &amp; Wren Tax</span></div></div></section><section class="step" data-k="
 </div>
 </section>
 <section class="wrap price">
-<h2>Price and&nbsp;terms</h2>
-<p class="next"><strong>First three clients, first job:</strong> your monthly fee won’t go up for 12 months, and you get everything back, setup included, if it hasn’t run cleanly twice within 30 days of you giving me access. In return I write up how it went, with your OK before anything is&nbsp;shared.</p>
-<div class="ptable">
-<div class="terms"><strong>Setup, one&nbsp;job</strong><div class="amt">$1,500<small>plus any tax</small></div><div class="desc">Half when we&nbsp;sign.</div></div>
-<div class="terms"><strong>Looking after&nbsp;it</strong><div class="amt">$500<small>a month, plus any tax</small></div><div class="desc">Stop any&nbsp;month.</div></div>
-<div class="terms"><strong>Software</strong><div class="amt">$0<small>markup</small></div><div class="desc">Your own accounts are billed to you at&nbsp;cost</div></div>
-</div>
-<details class="full"><summary>Full terms</summary>
-<dl>
-<div><dt>Setup, one&nbsp;job</dt><dd>Half when we sign, and I start once it’s paid. The other half is due once it has run cleanly twice after going live. If it hasn’t done that in its first 30 days live, you don’t owe it, I refund your first month, and you can stop&nbsp;right&nbsp;away.</dd></div>
-<div><dt>Looking after&nbsp;it</dt><dd>Starts when it goes live, month to month. Weekly checks, small changes as your business changes, and whatever it needs to keep working. Stop any month. The AI account is in your name, and you get the written setup at go-live. If you stop, I hand it over so you can run it&nbsp;yourself.</dd></div>
-<div><dt>First three&nbsp;clients</dt><dd>If it hasn’t run cleanly twice within 30 days of you giving me access, I refund everything you’ve paid, setup included, instead of the refund above. Your monthly fee won’t go up for 12 months, and you can still stop any month. In return I write up how it went, and you approve what’s shared before it’s public. This covers your first job&nbsp;only.</dd></div>
-<div><dt>Software</dt><dd>Your own accounts are billed to you at cost, and you’ll know the price before we start. Anything I host is included in the monthly fee. The AI account must allow scheduled use, which usually means an API account, not a chat&nbsp;subscription.</dd></div>
-</dl>
-</details>
-<p class="next">Each line under “What it does each week” is one job. Pick the one that costs you the most hours. Missing documents are easy to judge: you can see which returns still&nbsp;wait.</p>
+<p class="next" data-price>$1,500 to set up, then $500 a month for up to three jobs. <a href="/#pricing">Full price and terms on the home&nbsp;page&nbsp;→</a></p>
 </section>
 
-<section class="band">
-<div class="wrap band-inner">
-<h2>Get it set up before the organizers go&nbsp;out.</h2>
-<p>One line is enough: the job, and the software your firm uses. I’ll reply with whether it connects, whether it’s worth handing off and how long setup would&nbsp;take.</p>
-<div class="row">
-<a class="btn" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email me one&nbsp;job&nbsp;<span aria-hidden="true">↗</span></a>
-</div>
-</div>
-</section>
 </main>
 
-<footer class="band"><div class="wrap"><div class="foot"><img src="/brand/logos/wordmark-white.svg" alt="Upward Ventures" width="92" height="28" loading="lazy"><nav aria-label="Site"><a href="/">Home</a><a href="/#samples">Samples</a><a href="/#pricing">Pricing</a><a href="/#faq">Questions</a></nav><div class="meta"><span>siddharth@upwardvx.com</span><span>© 2026 Upward Ventures</span><span>Los&nbsp;Angeles</span></div></div></div></footer>
+<footer class="band close"><div class="wrap band-inner"><div class="rail"><p class="lab">Start</p></div>
+<h2>Hand off your first&nbsp;job.</h2>
+<p>Pick the job and roughly how long it takes you each week. Within 2 business days I’ll send back a sample draft and what it would&nbsp;cost.</p>
+<form class="pick" id="pick" action="mailto:siddharth@upwardvx.com" onsubmit="return false">
+ <fieldset><legend class="lab">The job</legend><div class="chips"><label><input type="radio" name="job" value="Quotes gone quiet"><span>Quotes gone quiet</span></label><label><input type="radio" name="job" value="Overdue invoices"><span>Overdue invoices</span></label><label><input type="radio" name="job" value="Missing documents"><span>Missing documents</span></label><label><input type="radio" name="job" value="A weekly report"><span>A weekly report</span></label><label><input type="radio" name="job" value="Something else"><span>Something else</span></label></div></fieldset>
+ <fieldset><legend class="lab">Hours a week</legend><div class="chips"><label><input type="radio" name="hrs" value="Under 2"><span>Under 2</span></label><label><input type="radio" name="hrs" value="2 to 5"><span>2 to 5</span></label><label><input type="radio" name="hrs" value="5 to 10"><span>5 to 10</span></label><label><input type="radio" name="hrs" value="More than 10"><span>More than 10</span></label></div></fieldset>
+</form>
+<div class="cta"><a class="btn" id="pick-go" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email me one&nbsp;job ↗</a><span class="addr">siddharth@upwardvx.com</span></div>
+<div class="foot"><img src="/brand/logos/wordmark-white.svg" alt="Upward Ventures" width="92" height="28" loading="lazy"><nav aria-label="Site"><a href="/">Home</a><a href="/#samples">Samples</a><a href="/#pricing">Pricing</a><a href="/#faq">Questions</a></nav><div class="meta"><span>siddharth@upwardvx.com</span><span>© 2026 Upward Ventures</span><span>Los&nbsp;Angeles</span></div></div></div></footer>
 </div>
 <div class="sr-only" role="status" id="away-sr"></div>
 <div class="sr-only" role="status" id="book-sr"></div>
 <div class="away" hidden><p><span class="lab">While you were away (<span class="m"></span>),</span> nothing here needed&nbsp;you. <a href="#brief">See the messy ones&nbsp;<span aria-hidden="true">↗</span></a></p><button type="button" class="x" aria-label="Close">×</button></div>
+<script>{
+/* picker: the chosen job and hours fill in the email; without JS the plain link stays */
+const pf=document.getElementById('pick'),pg=document.getElementById('pick-go');
+if(pf&&pg){const upd=()=>{const j=(pf.querySelector('[name=job]:checked')||{}).value,h=(pf.querySelector('[name=hrs]:checked')||{}).value,e=encodeURIComponent;
+ const subj=j&&j!=='Something else'?'One job to hand off: '+j:"The job I'd hand off first";
+ const body='The job: '+(j&&j!=='Something else'?j:'')+'\nHow I do it today: \n\nHours a week: '+(h||'')+'\n\nSoftware: ';
+ pg.href='mailto:siddharth@upwardvx.com?subject='+e(subj)+'&body='+e(body)};
+ pf.addEventListener('change',upd)}
+}</script>
 <script>
 (()=>{const ink=(t,on)=>{if(!t)return;if(!('IntersectionObserver' in window)){on.classList.add('inked');return}
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.intersectionRatio>=.6||(e.isIntersecting&&e.intersectionRect.height>=innerHeight*.5))){on.classList.add('inked');io.disconnect()}},{threshold:[0,.25,.6]});io.observe(t)};
