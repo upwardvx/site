@@ -4,7 +4,7 @@
 <title>Hand off the busywork. Keep the good work · Upward Ventures</title>
 <meta name="description" content="AI agents and automations for service businesses: quote follow-ups, unpaid-invoice reminders and missing-document requests, drafted inside the tools you already use. Nothing is sent until you approve it. $1,500 to set up.">
 <meta property="og:title" content="Hand off the busywork. Keep the good work.">
-<meta property="og:description" content="Quote follow-ups, unpaid-invoice reminders and missing-document requests, written each week inside the tools you already use. Nothing is sent until you approve it.">
+<meta property="og:description" content="I set up AI in the tools you already use to handle the repeat work. You OK every message before a customer sees it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://upwardvx.com/">
 <meta name="theme-color" content="#EADFCC">
@@ -78,7 +78,9 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
 .menu .top{display:flex;justify-content:space-between;align-items:center;padding:var(--s3) var(--s5);border-bottom:1px solid var(--hair)}
 .menu ul{list-style:none;margin:0;padding:0 var(--s5)}
 .menu li a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--hair);font:700 24px/1.1 var(--display);text-decoration:none}
-.menu .mfoot{position:absolute;left:0;right:0;bottom:0;padding:var(--s5);border-top:1px solid var(--hair);background:var(--paper)}
+dialog.menu[open]{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+.menu .top,.menu ul{flex:none}
+.menu .mfoot{flex:none;margin-top:auto;padding:var(--s5);border-top:1px solid var(--hair);background:var(--paper)}
 .menu .mfoot .btn{width:100%;justify-content:center}
 .menu .mfoot p{margin-top:var(--s3);text-align:center}
 /* buttons and links: forest, because red means it needs you */
@@ -267,6 +269,7 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
  .me img{width:160px;height:160px}
  .terms{grid-template-columns:1fr;gap:4px}.full dl>div{grid-template-columns:1fr}
 }
+@media(max-width:360px){.tab{padding-inline:8px}.tab b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* away slip and booking slip (shared with the sample pages) */
@@ -368,7 +371,7 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
 
 <section class="band deep" id="samples" aria-labelledby="samples-h"><span id="brief"></span><div class="row"><div class="rail"><p class="lab">See it run</p></div>
  <h2 id="samples-h">See it on a made-up&nbsp;business.</h2>
- <p class="intro measure">No clients yet, so here are three made-up ones, messy cases&nbsp;included.</p>
+ <p class="intro measure">No clients yet. Here are three, messy cases&nbsp;included.</p>
  <div class="tabs-nav" id="tabs-nav">
   <button class="tab" type="button" id="tab-plumb" aria-controls="tp-plumb"><span class="lab">Sample</span><b>Plumbing &amp;&nbsp;HVAC</b></button>
   <button class="tab" type="button" id="tab-tax" aria-controls="tp-tax"><span class="lab">Sample</span><b>Tax firm</b></button>
@@ -416,7 +419,7 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
    <div class="dc-h"><span class="lab">Client report · weekly</span><span class="state need">Needs your OK</span></div>
    <p class="subj">Ad spend from 3 platforms</p>
    <p class="draft">Spend is 92% of plan with 6 days left. Search is ahead, social is&nbsp;behind…</p>
-   <figcaption>Illustration. Names and numbers are made&nbsp;up.</figcaption>
+   <figcaption>Illustration.</figcaption>
   </figure>
  </section>
 <p class="midask"><a href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Have a job like this? Email me one&nbsp;job&nbsp;↗</a></p></div></section>
@@ -426,7 +429,7 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
  <div class="how">
   <div><p class="lab">01</p><h3>Pick the&nbsp;job.</h3><p>Email me one job and get a free sample&nbsp;draft.</p></div>
   <div><p class="lab">02</p><h3>Build&nbsp;it.</h3><p>You show me how it’s done today, and I set it up in your tools in about two&nbsp;weeks.</p></div>
-  <div><p class="lab">03</p><h3>You stay in&nbsp;charge.</h3><p>Every customer message waits for your OK, with no approve-all. It goes live after a test run on your real&nbsp;records.</p></div>
+  <div><p class="lab">03</p><h3>You stay in&nbsp;charge.</h3><p>No approve-all: each message waits for your OK. It goes live after a test run on your real&nbsp;records.</p></div>
  </div>
 </div></section>
 
@@ -470,15 +473,14 @@ dialog.menu::backdrop{background:rgba(30,58,47,.4)}
 <div><dt>Software</dt><dd>Your own accounts are billed to you at cost, and you’ll know the price before we start. Anything I host is included in the monthly fee. The AI account must allow scheduled use, which usually means an API account, not a chat&nbsp;subscription.</dd></div>
 <div><dt>Audit and&nbsp;roadmap</dt><dd>Two calls and a review of your tools, then a written plan ranking the 3 to 5 jobs worth handing off first, with what each saves and costs to run. Half when we start, half when you get the plan, about 10 business days later. If you have me build one of the plan’s jobs within 60 days of getting it, the $1,500 you paid covers its setup. The monthly fee still applies. The plan is yours either&nbsp;way.</dd></div>
 </dl></details></div>
-<p class="midask"><a href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Ready? Email me one&nbsp;job&nbsp;↗</a></p></div></section>
+</div></section>
 <section class="band deep" id="faq" aria-labelledby="faq-h"><div class="row"><div class="rail"><p class="lab">Questions</p></div>
  <h2 id="faq-h">Questions</h2>
  <div class="faq">
   <details><summary>Do I need clean data first?</summary><p>No. It works from the records you already keep. If something’s missing or unclear, it holds that case for a person instead of&nbsp;guessing.</p></details>
   <details><summary>Which tools do you work in?</summary><p>The ones you already use: email, your field-service or practice software, QuickBooks, Google Sheets, HubSpot and more. If it has an export or an API, it can probably work. Send me the name and I’ll check before you&nbsp;pay.</p></details>
-  <details><summary>Where does my data go?</summary><p>It sees only the records the job needs, and you can switch off its access any day. The AI account is in your name, and you choose the provider and plan. Ask me exactly where your data goes, and I’ll answer in writing before you&nbsp;sign.</p></details>
+  <details><summary>Where does my data go?</summary><p>Only to the records the job needs, and you can switch off access any day. The AI account is in your name, on the provider and plan you choose. Ask, and I’ll answer in writing before you&nbsp;sign.</p></details>
   <details><summary>What if nothing is worth automating?</summary><p>I’ll say so before you pay. If a $1,500 audit’s first call shows it isn’t worth doing, either of us can stop there, and I refund the $750 you paid up&nbsp;front.</p></details>
-  <details><summary>What happens if I stop?</summary><p>The monthly fee is month to month. You get the written setup at go-live, and if you stop, I hand it over so you can run it&nbsp;yourself.</p></details>
  </div>
 </div></section>
 </main>
