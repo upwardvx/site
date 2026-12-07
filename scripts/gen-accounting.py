@@ -29,6 +29,13 @@ SKIP = {}
 # Page order: the document chase first, then the Monday brief, then fee reminders.
 ROUTINE_ORDER = ['weekly-missing-docs-chase', 'monday-firm-brief', 'weekly-prior-year-fee-reminder']
 OPEN_SLUG = 'sent-w2-not-1099b'  # the tab rendered open
+# Short tab labels for the long export titles, by slug. The case itself keeps the export title.
+# Keep in step with TAB in check-accounting-drift.js.
+TAB = {
+    'injection-mark-complete': 'A ‘mark it complete’ note',
+    'waiting-on-client-spike': 'The Monday brief',
+    'overdue-fee-reminder': 'Last year’s fee',
+}
 FIRM = 'Hollis &amp; Wren Tax'
 KIND = {'weekly-missing-docs-chase': 'Documents', 'monday-firm-brief': 'Monday brief',
         'weekly-prior-year-fee-reminder': 'Last year’s fee'}
@@ -186,9 +193,9 @@ def checks_html(d):
 
 
 def approve_block(line, tag, reason):
-    return ('<p class="item a" style="--t:0.05s">%s<span class="ex"><b class="tag">%s</b><span data-f="reason">%s</span></span></p>'
+    return ('<p class="item a" style="--t:0.05s">%s<span class="ex"><b class="tag%s">%s</b><span data-f="reason">%s</span></span></p>'
             '<div class="btns a" style="--t:0.15s"><button type="button" class="b appr" style="--p:.6s">Approve</button><button type="button" class="b edit">Edit</button><button type="button" class="b disc">Discard</button></div>'
-            '<p class="cstat" aria-live="polite"></p><p class="okst a" style="--t:0.95s">%sOff your desk</p>') % (line, tag, e(reason), OK)
+            '<p class="cstat" aria-live="polite"></p><p class="okst a" style="--t:0.95s">%sOff your desk</p>') % (line, ' need' if tag == 'For the team' else '', tag, e(reason), OK)
 
 
 def team_html(d, held):
@@ -198,7 +205,7 @@ def team_html(d, held):
     if isinstance(d['drafts'], dict):
         out.append('<p class="item a" style="--t:0.05s">Monday brief · for you<span class="ex"><b class="tag">Sent to you</b><span>Nothing here goes to a client.</span></span></p>')
     for dr in d['drafts'] if isinstance(d['drafts'], list) else []:
-        tag = 'For the team' if d['flagged_for_owner'] else 'Why'
+        tag = 'For the team' if d['flagged_for_owner'] else 'Why'  # only "For the team" is red: it needs you
         if 'invoice_id' in dr:
             inv = d['records']['invoices'][0]
             line = 'Fee reminder · %s · %s · $%s' % (e(name_of(d, inv['client_id'])), dr['invoice_id'], format(inv['amount_due'], ','))
@@ -278,7 +285,7 @@ def main():
         d = data[s['scenario']]
         sel = i == open_i
         tabs.append('<button type="button" role="tab" class="tab" id="sc-t%d" aria-controls="sc-c%d" aria-selected="%s" tabindex="%s"><span class="tk">%s</span><span class="tt">%s</span></button>' % (
-            i + 1, i + 1, 'true' if sel else 'false', '0' if sel else '-1', KIND[d['routine']], nb(e(s['title']))))
+            i + 1, i + 1, 'true' if sel else 'false', '0' if sel else '-1', KIND[d['routine']], nb(e(TAB.get(s['slug'], s['title'])))))
         arts.append(article(i + 1, s, d, sel))
     block = ('<div id="scen">\n<div class="tabs" role="tablist" aria-label="Situations" id="sc-tabs">' + ''.join(tabs) + '</div>\n'
              '<div id="sc-cases">' + '\n'.join(arts) + '</div>\n</div>')
