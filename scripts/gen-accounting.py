@@ -278,6 +278,8 @@ def main():
         need(s['routine'] in ROUTINE_ORDER, 'routine %s has no place in ROUTINE_ORDER' % s['routine'])
     shown = [s for s in idx['scenarios'] if s['scenario'] not in SKIP]
     shown.sort(key=lambda s: ROUTINE_ORDER.index(s['routine']))  # stable: export order within a routine
+    for k in TAB:  # check-accounting-drift.js checks the same
+        need(any(s['slug'] == k for s in shown), 'TAB entry %s names no scenario shown on the page' % k)
     data = {s['scenario']: json.load(open(os.path.join(EXP, s['file']))) for s in shown}
     open_i = next((i for i, s in enumerate(shown) if s['slug'] == OPEN_SLUG), 0)
     tabs, arts = [], []

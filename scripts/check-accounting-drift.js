@@ -227,6 +227,16 @@ eq('scenarios on the page, in page order', arts.map(a => a.attrs['data-scenario'
   shown.map(s => s.scenario + ':' + s.file));
 const tabs = all(doc, n => n.attrs.role === 'tab');
 eq('tab titles', tabs.map(t => loose(flat(all(t, n => cls(n).includes('tt'))[0] || t))), shown.map(s => loose(TAB[s.slug] || s.title)));
+for (const k of Object.keys(TAB)) ok('TAB entry ' + k + ' names a scenario shown on the page', shown.some(s => s.slug === k));
+// A short tab label never replaces the export title: each case keeps it in its aria-label and its case line ("01 · <title> · <kind>").
+shown.forEach((s, i) => {
+  const art = arts.find(a => a.attrs['data-scenario'] === s.scenario);
+  if (!art) return;
+  eq(s.scenario + ' case aria-label is the full export title', loose(art.attrs['aria-label'] || ''), loose(s.title));
+  const no = all(art, n => cls(n).includes('case-no'))[0];
+  const want = String(i + 1).padStart(2, '0') + ' · ' + loose(s.title) + ' · ';
+  ok(s.scenario + ' case line shows the full export title', no && loose(flat(no)).startsWith(want), no ? 'page: ' + JSON.stringify(loose(flat(no))) + '\n          want: ' + JSON.stringify(want + '…') : 'no .case-no');
+});
 
 for (const s of shown) {
   const d = exportsByLetter[s.scenario];
