@@ -447,15 +447,78 @@ to{text-decoration-color:var(--red)}}
 .how li::before,#scen .case-no,#scen .lab .no{color:var(--ink)}
 .tslip .go{border-bottom-color:var(--ink)}
 .foot nav a{color:var(--night-fg);display:inline-block;padding:12px 0;text-underline-offset:4px}
+
+/* hero week note and approval card, same as home */
+:root{--s3:12px;--s4:16px;--s5:24px;--slip:#FBF6EC;--hair-deep:#A8946F;--cream:#F7F0E3}
+.state{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--hair-deep);padding:6px 8px;white-space:nowrap;align-self:start;flex:none}
+.state.need{color:var(--red);border-color:var(--red)}
+.state.done{color:var(--ink);border-color:var(--ink)}
+.okc .stamp{display:inline-flex;gap:6px;align-items:center;color:var(--ink);border:2px solid var(--ink);padding:5px 10px;font:600 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;transform:rotate(-4deg);background:var(--slip)}
+.okc .stamp svg{width:15px;height:15px}
+.desk{position:relative;margin:0}
+.desk-hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px var(--s3);margin-bottom:var(--s3)}
+.wk{list-style:none;margin:0;padding:0;position:relative;z-index:2}
+.wk li{display:flex;align-items:baseline;gap:12px;background:var(--slip);border:1px solid var(--ink);margin-top:-1px;padding:9px 12px;font-size:15px;line-height:1.35}
+.wk .k{font:600 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);width:92px;flex:none}
+.wk .t{flex:1;font-weight:600}
+.wk .s{display:grid;flex:none;text-align:right;font:600 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.wk .s>span{grid-area:1/1}
+.wk .was{color:var(--red);opacity:0}
+.wk .now{color:var(--ink)}
+.wk .now.need{color:var(--red)}
+.okc{position:relative;z-index:1;background:var(--slip);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;padding:var(--s4) var(--s5) var(--s5);margin-top:var(--s5);box-shadow:0 14px 32px rgba(30,58,47,.12)}
+.okc-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s3)}
+.okc .draft{font-size:16px;line-height:1.5;border-left:3px solid var(--hair-deep);padding-left:12px;margin-bottom:var(--s3)}
+.okc .chk{list-style:none;margin:0 0 var(--s4);padding:0;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 16px}
+.okc .chk li::before{content:"✓ ";color:var(--ink);font-weight:600}
+.okrow{display:none;gap:var(--s3);align-items:center;flex-wrap:wrap}
+.js .okrow{display:flex}
+.js .nojs{display:none}
+.okrow button{font:600 15px/1 var(--body);background:var(--ink);color:var(--cream);border:0;padding:13px 18px;min-height:44px;cursor:pointer}
+.okrow button[disabled]{background:var(--hair);color:var(--muted);cursor:default}
+.okrow span,.nojs{font-size:14px;color:var(--muted)}
+.okc .stamp{position:absolute;right:20px;bottom:22px;visibility:hidden}
+.okc.sent .stamp{visibility:visible}
+.tally{margin-top:var(--s5);text-align:center;color:var(--ink)}
+/* desktop motion only: the mess, before it settles */
+@media(min-width:1000px){
+ .mo .wk li{transition:transform .9s var(--settle),box-shadow .9s ease;transition-delay:calc(var(--i)*70ms)}
+ .mo .wk .s>span{transition:opacity .4s ease calc(var(--i)*70ms + .5s)}
+ .mo .okc{transition:opacity .5s ease 1.05s,transform .8s var(--settle) 1.05s}
+ .mo .tally{transition:opacity .5s ease 1.6s}
+ .mo .desk.mess .wk li{transform:translate(var(--mx),var(--my)) rotate(var(--mr));box-shadow:0 10px 22px rgba(30,58,47,.14)}
+ .mo .desk.mess .wk .was{opacity:1}
+ .mo .desk.mess .wk .now{opacity:0}
+ .mo .desk.mess .okc{opacity:0;transform:translateY(18px) scale(.97);visibility:hidden}
+ .mo .desk.mess .tally{opacity:0}
+ .mo .okc.sent .stamp{animation:press .32s var(--strike) both}
+ @keyframes press{from{transform:rotate(-12deg) scale(1.9);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+}
+@media(max-width:700px){
+ .wk li{flex-wrap:wrap;gap:2px 10px}
+ .wk .k{width:auto}
+ .wk .t{flex-basis:100%;order:3}
+ .wk .s{margin-left:auto;text-align:right}
+ .okc{padding:var(--s4)}
+ .okc .stamp{position:static;margin-top:var(--s3);display:none}
+ .okc.sent .stamp{display:inline-flex}
+}
+.okmore{font-size:15px;margin-top:var(--s3)}
+.okmore a{font-weight:600;text-underline-offset:4px}
+.desk .lab{font:600 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0}
+.okc .lab{font:600 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.hero-grid .desk{padding:32px 0 40px 40px;align-self:center}
+@media(max-width:999px){.hero-grid .desk{padding:28px 0 36px}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
+<script>if(matchMedia("(min-width:1000px) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches)document.documentElement.classList.add("mo")</script>
 </head>
 <body>
 <div class="page">
 
 <header class="wrap"><div class="mast">
 <a class="home" href="/"><img src="/brand/logos/wordmark-black.svg" alt="Upward Ventures home" width="131" height="40"></a>
-<nav class="sib" aria-label="Samples"><a class="all" href="/#samples">← All samples</a><a href="/plumbing/" aria-current="page">Plumbing</a><a href="/accounting/">Tax firm</a><a href="/agencies/">Agency audit</a></nav>
+<nav class="sib" aria-label="Samples"><a class="all" href="/#samples">← All samples</a><a href="/plumbing/" aria-current="page">Plumbing</a><a href="/accounting/">Tax firm</a><a href="/agencies/">Agency</a></nav>
 <a href="mailto:siddharth@upwardvx.com?subject=My%20shop&body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email&nbsp;me</a>
 </div>
 <hr class="dbl"></header>
@@ -472,14 +535,24 @@ to{text-decoration-color:var(--red)}}
 </div>
 <p class="facts">Free: email me one job you repeat every week. Within 2 business days I’ll send back a sample draft built on your rules. No call or login&nbsp;needed.</p>
 </div>
-<div class="ledger">
-<div class="ledger-box" aria-hidden="true">
-<div class="chore"><strong>Water heater quote, Q-301</strong><span class="st"><span class="was">sent 4 days ago</span><span class="ok" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 10.6 10.4 5.6M6.9 5.6h3.5v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>Off your desk</span></span></div>
-<div class="chore"><strong>Invoice INV-7041</strong><span class="st"><span class="was stamp">70 days overdue</span><span class="ok" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 10.6 10.4 5.6M6.9 5.6h3.5v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>Off your desk</span></span></div>
-<div class="chore"><strong>Monday numbers</strong><span class="st"><span class="was">jobs, callbacks, who owes</span><span class="ok" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 10.6 10.4 5.6M6.9 5.6h3.5v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>Off your desk</span></span></div>
-</div>
-<span class="lab">From the made-up Larkspur&nbsp;demo.</span>
-</div>
+<figure class="desk" id="desk" aria-labelledby="desk-cap">
+  <div class="desk-hd"><p class="lab">Your week, in one note</p><p class="lab" id="desk-cap">From the made-up Larkspur&nbsp;demo</p></div>
+  <ul class="wk">
+   <li class="hero-row" style="--i:0;--mx:-14px;--my:250px;--mr:-5deg"><span class="k">Quote</span><span class="t">Water heater quote, Q-301</span><span class="s"><span class="was">sent 4 days ago</span><span class="now need" id="wk-q">Needs your OK</span></span></li>
+   <li class="hero-row" style="--i:1;--mx:18px;--my:-14px;--mr:4deg"><span class="k">Invoice</span><span class="t">Invoice INV-7041</span><span class="s"><span class="was">70 days overdue</span><span class="now">Approved Tue</span></span></li>
+   <li class="hero-row" style="--i:2;--mx:-20px;--my:300px;--mr:3deg"><span class="k">Numbers</span><span class="t">Monday numbers</span><span class="s"><span class="was">jobs, callbacks, who owes</span><span class="now">Sent to you Mon</span></span></li>
+  </ul>
+  <div class="okc" id="okc" tabindex="-1">
+   <div class="okc-h"><span class="lab">Quote Q-301 · follow-up</span><span class="state need" id="okst">Needs your OK</span></div>
+   <p class="draft">“Hi Avery, just checking in on your water heater replacement quote (Q-301) for $2,480, sent a few days&nbsp;ago.”</p>
+   <ul class="chk"><li>Price matches the quote</li><li>Names Q-301 and no other</li><li>No date promised</li></ul>
+   <div class="okrow"><button type="button" id="approve">Approve</button><span>Nothing is sent until you press&nbsp;it.</span></div>
+   <p class="nojs">Nothing is sent until you approve&nbsp;it.</p>
+   <p class="okmore" id="okmore" hidden><a href="#pick">Now pick your job and email&nbsp;me&nbsp;↓</a></p>
+   <span class="stamp" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 10.6 10.4 5.6M6.9 5.6h3.5v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>Sent</span>
+  </div>
+  <p class="lab tally" id="tally" role="status">One draft waits for&nbsp;you.</p>
+ </figure>
 </div>
 </div>
 </section>
@@ -678,6 +751,21 @@ show(Math.max(0,tabs.findIndex(t=>t.getAttribute('aria-selected')==='true')));
 
 </script>
 <script>{
+/* picker: the chosen job and hours fill in the email; without JS the plain link stays */
+const pf=document.getElementById('pick'),pg=document.getElementById('pick-go');
+if(pf&&pg){const upd=()=>{const j=(pf.querySelector('[name=job]:checked')||{}).value,h=(pf.querySelector('[name=hrs]:checked')||{}).value,e=encodeURIComponent;
+ const subj=j&&j!=='Something else'?'One job to hand off: '+j:"The job I'd hand off first";
+ const body='The job: '+(j&&j!=='Something else'?j:'')+'\nHow I do it today: \n\nHours a week: '+(h||'')+'\n\nSoftware: ';
+ pg.href='mailto:siddharth@upwardvx.com?subject='+e(subj)+'&body='+e(body)};
+ pf.addEventListener('change',upd)}
+}</script>
+<script>{const H=document.documentElement,MO=H.classList.contains('mo');
+/* hero: the week settles into one note (desktop motion only), then Approve stamps it Sent */
+const desk=document.getElementById('desk'),okc=document.getElementById('okc'),ap=document.getElementById('approve');
+if(desk&&MO){desk.classList.add('mess');requestAnimationFrame(()=>setTimeout(()=>desk.classList.remove('mess'),900))}
+if(ap)ap.addEventListener('click',()=>{okc.classList.add('sent');{const s=okc.querySelector('.okrow span');if(s)s.textContent='Sent after your OK.';}const st=document.getElementById('okst'),q=document.getElementById('wk-q');
+ st.textContent='Sent';st.className='state done';q.textContent='Sent';q.classList.remove('need');
+ ap.textContent='Approved';ap.disabled=true;document.getElementById('okmore').hidden=false;okc.focus({preventScroll:true});document.getElementById('tally').textContent='Nothing needs you.'});
 /* picker: the chosen job and hours fill in the email; without JS the plain link stays */
 const pf=document.getElementById('pick'),pg=document.getElementById('pick-go');
 if(pf&&pg){const upd=()=>{const j=(pf.querySelector('[name=job]:checked')||{}).value,h=(pf.querySelector('[name=hrs]:checked')||{}).value,e=encodeURIComponent;
