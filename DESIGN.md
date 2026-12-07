@@ -46,3 +46,4 @@ Home page tone rhythm, top to bottom, using only these tokens: hero paper, Tools
 - Logos: `brand/logos/wordmark-black.svg` on sand, `wordmark-white.svg` on the closing band (tightly cropped copies of the originals).
 - Share image: `brand/og.png` (1200×630). PNG favicon and apple-touch-icon sit beside the SVG icon for Safari.
 - Headshot: `brand/siddharth.webp` with a `.jpg` fallback, square, ledger-style double outline. 240px column on desktop, 200px on phones.
+- /agencies has the same scenario explorer as /plumbing (same markup, CSS and script, five tabs), right after the hero. Its five cases (weekly client report, search pacing flag to the account lead, a stale platform pull held, month-end invoice, a client's "Why did our CPA double?" routed to the account lead) are written by hand and labelled "Illustration": Northgate, its clients and numbers are made up, not from a test run. Replace them with an export once a Northgate test run exists.
