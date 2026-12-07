@@ -117,24 +117,8 @@ h2{margin:0;max-width:20ch;font-family:var(--display);font-weight:700;font-size:
 .how .note{margin:28px 0 0;font-size:19px;line-height:1.5;font-weight:600;max-width:64ch}
 .how .note2{margin:12px 0 0;font-size:19px;line-height:1.55;max-width:62ch}
 
-/* direct */
-.direct{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:start;padding-bottom:104px}
-.photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:4px}
-.direct-copy{display:flex;flex-direction:column;gap:18px;max-width:64ch}
-.direct-copy p{margin:0;font-size:19px;line-height:1.65}
-.me-copy a.more{display:inline-flex;align-items:center;min-height:44px}
-.direct-copy a{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:2px;text-underline-offset:3px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-/* signed card */
-.me{padding-bottom:96px}
-.me-card{display:grid;grid-template-columns:130px 1fr;gap:32px;align-items:center;border-top:4px solid var(--rule);padding-top:32px}
-.me-photo{display:block;width:120px;height:120px;margin:5px;object-fit:cover;border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:4px}
-.me-copy{display:flex;flex-direction:column;gap:12px;max-width:60ch}
-.me-copy h2{margin:0}
-.me-copy p{margin:0;font-size:18px;line-height:1.6}
-.me-copy a{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:2px;text-underline-offset:3px}
-@media (max-width:640px){.me{padding-bottom:72px}.me-card{grid-template-columns:98px 1fr;gap:20px;align-items:start}.me-photo{width:88px;height:88px}.me-copy p{font-size:17px}}
 /* price */
 .price{padding-bottom:112px}
 .price .next a{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
@@ -172,6 +156,19 @@ h2{margin:0;max-width:20ch;font-family:var(--display);font-weight:700;font-size:
 .band .foot nav{display:flex;flex-wrap:wrap;gap:8px 16px}
 .band .foot nav a{display:inline-block;padding:12px 0;color:var(--cream)}
 .band a:focus-visible{outline-color:#F7F0E3}
+/* closing ask: copy-email (secondary, outlined like the menu button), the no-call line */
+.copy-email{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:120px;padding:0 16px;background:transparent;color:var(--night-fg);border:1.5px solid var(--cream-muted);font:600 12.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.copy-email[hidden]{display:none}
+.copy-email:hover{border-color:var(--night-fg)}
+.copy-email:focus-visible{outline:3px solid var(--night-fg);outline-offset:3px}
+/* closing ask: the one-line bio (the full bio is on home) */
+.band .by{display:flex;align-items:center;gap:14px;margin:0;font-size:16px;line-height:1.5;max-width:52ch;color:var(--night-muted)}
+.band .by picture{flex:none}
+.band .by img{display:block;width:48px;height:48px;border-radius:50%;object-fit:cover}
+.band .by a{color:var(--night-fg);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.close .nocall{margin:16px 0 24px;font-size:16px}
+.close .by{margin-bottom:0}
+.scen-sec .when{margin:10px 0 0;font:500 13.5px/1.6 var(--mono);color:var(--muted)}
 .band .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:20px;padding-bottom:40px;border-top:3px double var(--night-rule);font-family:var(--mono);font-size:14px;color:var(--night-muted)}
 .band .foot img{height:28px;width:auto;display:block}
 .band .foot .meta{display:flex;gap:24px;flex-wrap:wrap}
@@ -202,9 +199,7 @@ h2{margin:0;max-width:20ch;font-family:var(--display);font-weight:700;font-size:
   .how ol{grid-template-columns:1fr}
   .how li,.how li:nth-child(n){padding:20px 0;border-right:0;border-bottom:1px solid var(--rule)}
   .how li:last-child{border-bottom:0}
-  .direct{grid-template-columns:1fr;gap:28px}
-  .photo{max-width:200px}
-  .pain,.brief,.how,.direct,.price{padding-bottom:72px}
+  .pain,.brief,.how,.price{padding-bottom:72px}
   .cta-row .alt,.band .alt{font-size:16px}
   .pain{padding-top:64px}
 }
@@ -589,6 +584,7 @@ dialog.menu[open]{display:flex;flex-direction:column;overflow-y:auto;overscroll-
 <section class="wrap scen-sec" id="brief" aria-labelledby="scen-h">
 <span class="kicker" aria-hidden="true"></span>
 <h2 id="scen-h">See it handle the messy&nbsp;ones.</h2>
+<p class="when">Sample week from last tax season, March&nbsp;2026.</p>
 <div class="scen-head">
 <p class="sample" role="note" data-proof><b>Sample<span class="sr-only">: </span></b><span>Hollis &amp; Wren Tax and its clients are made up, and no real taxpayer data is used. The drafts are unedited AI output from a test run on Nov 4, 2026, where 111 of 112 test cases passed. The scenarios are set on Mar 2, 2026, before the Apr 15 filing&nbsp;deadline.</span></p>
 </div>
@@ -628,16 +624,6 @@ Hollis &amp; Wren Tax</span></div></div></section><section class="step" data-k="
 <p class="note2">For a document reminder, the model sees what’s missing, what’s in and the client’s note. It is never given a tax ID or a figure from the return, and the client’s note is the one free-text&nbsp;field.</p>
 <p class="note2">The demo above is a full setup I’ve built. Yours starts from it, fitted to your&nbsp;firm.</p>
 </div></section>
-<section class="wrap me" aria-labelledby="me-h">
-<div class="me-card">
-<picture><source srcset="/brand/siddharth.webp" type="image/webp"><img class="me-photo" src="/brand/siddharth.jpg" width="120" height="120" alt="Siddharth Shah" loading="lazy" decoding="async"></picture>
-<div class="me-copy">
-<h2 id="me-h">You work with me&nbsp;directly.</h2>
-<p>I’m Siddharth Shah. I set this up and look after it&nbsp;myself.</p>
-<p><a class="more" href="/#me">More about me&nbsp;<span aria-hidden="true">↗</span></a></p>
-</div>
-</div>
-</section>
 <section class="wrap price">
 <p class="next" data-price>$1,500 to set up, then $500 a month for up to three jobs. The first three clients get everything back, setup included, if it hasn’t run cleanly twice within 30&nbsp;days. <a href="/#pricing">Full&nbsp;terms&nbsp;→</a></p>
 </section>
@@ -651,7 +637,9 @@ Hollis &amp; Wren Tax</span></div></div></section><section class="step" data-k="
  <fieldset><legend class="lab">The job</legend><div class="chips"><label><input type="radio" name="job" value="Overdue invoices"><span>Overdue invoices</span></label><label><input type="radio" name="job" value="Missing documents" checked><span>Missing documents</span></label><label><input type="radio" name="job" value="A weekly report"><span>A weekly report</span></label><label><input type="radio" name="job" value="Something else"><span>Something else</span></label></div></fieldset>
  <fieldset><legend class="lab">Hours a week</legend><div class="chips"><label><input type="radio" name="hrs" value="Under 2"><span>Under 2</span></label><label><input type="radio" name="hrs" value="2 to 5"><span>2 to 5</span></label><label><input type="radio" name="hrs" value="5 to 10"><span>5 to 10</span></label><label><input type="radio" name="hrs" value="More than 10"><span>More than 10</span></label></div></fieldset>
 </form>
-<div class="cta"><a class="btn" id="pick-go" href="mailto:siddharth@upwardvx.com?subject=One%20job%20to%20hand%20off%3A%20Missing%20documents&amp;body=The%20job%3A%20Missing%20documents%0AHow%20I%20do%20it%20today%3A%20%0A%0AHours%20a%20week%3A%20%0A%0ASoftware%3A%20">Email me one&nbsp;job ↗</a><span class="addr">siddharth@upwardvx.com</span></div>
+<div class="cta"><a class="btn" id="pick-go" href="mailto:siddharth@upwardvx.com?subject=One%20job%20to%20hand%20off%3A%20Missing%20documents&amp;body=The%20job%3A%20Missing%20documents%0AHow%20I%20do%20it%20today%3A%20%0A%0AHours%20a%20week%3A%20%0A%0ASoftware%3A%20">Email me one&nbsp;job ↗</a><span class="addr">siddharth@upwardvx.com</span><button type="button" class="copy-email" data-copy aria-live="polite" hidden>Copy email</button></div>
+<p class="nocall">No call needed. Fake names are fine; I just need how the job&nbsp;works.</p>
+<p class="by"><picture><source srcset="/brand/siddharth.webp" type="image/webp"><img src="/brand/siddharth.jpg" width="48" height="48" alt="Siddharth Shah" loading="lazy" decoding="async"></picture><span>Built and run by Sidd. You work with me directly, no hand&#8209;offs. <a href="/#me">More about&nbsp;me&nbsp;→</a></span></p>
 <div class="foot"><img src="/brand/logos/wordmark-white.svg" alt="Upward Ventures" width="92" height="28" loading="lazy"><nav id="site-nav" aria-label="Site"><a href="/">Home</a><a href="/#samples">Samples</a><a href="/#pricing">Pricing</a><a href="/#faq">Questions</a></nav><div class="meta"><span>siddharth@upwardvx.com</span><span>© 2026 Upward Ventures</span><span>Los&nbsp;Angeles</span></div></div></div></footer>
 </div>
 <div class="sr-only" role="status" id="away-sr"></div>
@@ -800,5 +788,9 @@ if(pf&&pg){const upd=()=>{const j=(pf.querySelector('[name=job]:checked')||{}).v
  pg.href='mailto:siddharth@upwardvx.com?subject='+e(subj)+'&body='+e(body)};
  pf.addEventListener('change',upd);upd()}
 }</script>
+<script>{/* copy email: reads the address from the closing mailto; only shown when the clipboard API is there */
+const a=document.getElementById('pick-go');if(a&&navigator.clipboard)document.querySelectorAll('[data-copy]').forEach(b=>{b.hidden=false;let t=0;
+ b.addEventListener('click',()=>{const m=decodeURIComponent((a.getAttribute('href')||'').replace(/^mailto:/,'').split('?')[0]);
+  navigator.clipboard.writeText(m).then(()=>{b.textContent='Copied';clearTimeout(t);t=setTimeout(()=>{b.textContent='Copy email'},2000)},()=>{})})})}</script>
 </body>
 </html>
