@@ -51,6 +51,12 @@ if (!expArg) {
   process.exit(2);
 }
 const SKIP = {};
+// Short tab labels for long export titles, by slug; the case keeps the export title. Keep in step with gen-accounting.py.
+const TAB = {
+  'injection-mark-complete': 'A ‘mark it complete’ note',
+  'waiting-on-client-spike': 'The Monday brief',
+  'overdue-fee-reminder': 'Last year’s fee',
+};
 const ROUTINE_ORDER = ['weekly-missing-docs-chase', 'monday-firm-brief', 'weekly-prior-year-fee-reminder'];
 const FIRM = 'Hollis & Wren Tax';
 const EXP = path.resolve(expArg);
@@ -220,7 +226,7 @@ for (const k of Object.keys(SKIP)) ok('SKIP entry ' + k + ' names a scenario in 
 eq('scenarios on the page, in page order', arts.map(a => a.attrs['data-scenario'] + ':' + a.attrs['data-export']),
   shown.map(s => s.scenario + ':' + s.file));
 const tabs = all(doc, n => n.attrs.role === 'tab');
-eq('tab titles', tabs.map(t => loose(flat(all(t, n => cls(n).includes('tt'))[0] || t))), shown.map(s => loose(s.title)));
+eq('tab titles', tabs.map(t => loose(flat(all(t, n => cls(n).includes('tt'))[0] || t))), shown.map(s => loose(TAB[s.slug] || s.title)));
 
 for (const s of shown) {
   const d = exportsByLetter[s.scenario];
