@@ -1,0 +1,57 @@
+---
+import Arrow from "./Arrow.astro"
+import Head from "./Head.astro"
+import { process as steps } from "../content"
+const { kicker, title } = Astro.props
+---
+<section class="lx-section" id="process" data-steps>
+  <Head kicker={kicker} title={title} />
+  <div class="lx-proc lx-rv">
+    <div class="lx-steps">
+      {steps.map((st, i) => (
+        <button type="button" class="lx-step" data-on={i === 0 ? "true" : "false"} aria-pressed={i === 0 ? "true" : "false"}>
+          <span class="lx-step-days">{st.days}</span>
+          <b class="lx-serif">{st.title}</b>
+          <span class="lx-step-bar"><i></i></span>
+        </button>
+      ))}
+    </div>
+    {steps.map((st, i) => (
+      <div class="lx-proc-panel" data-on={i === 0 ? "" : undefined}>
+        <div class="lx-proc-copy">
+          <span class="lx-proc-n lx-serif">{String(i + 1).padStart(2, "0")} · {st.title}</span>
+          <p class="lx-proc-lead lx-serif">{st.description}</p>
+          <ul>
+            {st.deliverables.map((d) => (
+              <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" /></svg>{d}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="lx-timeline">
+          <div class="lx-tl-top"><span>Day 1</span><span>Live</span></div>
+          <div class="lx-tl" role="presentation">
+            {steps.map((_, j) => (
+              <span class="lx-tl-seg" data-on={j === i ? "true" : "false"} data-done={j < i ? "true" : "false"} style={`left:${j * 25}%;width:25%`}></span>
+            ))}
+          </div>
+          <a href="/pricing/" class="lx-link">What it costs <Arrow size={12} /></a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-steps]")) {
+    const btns = [...root.querySelectorAll<HTMLButtonElement>(".lx-step")]
+    const panels = [...root.querySelectorAll<HTMLElement>(".lx-proc-panel")]
+    btns.forEach((b, i) =>
+      b.addEventListener("click", () => {
+        btns.forEach((x, j) => {
+          x.dataset.on = String(i === j)
+          x.setAttribute("aria-pressed", String(i === j))
+        })
+        panels.forEach((p, j) => (i === j ? p.setAttribute("data-on", "") : p.removeAttribute("data-on")))
+      }),
+    )
+  }
+</script>

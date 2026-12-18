@@ -1,0 +1,15 @@
+---
+import Arrow from "./Arrow.astro"
+import { services } from "../content"
+---
+<div class="uvx-rows lx-rv">
+  {services.map((s, i) => (
+    <a href={`/services/${s.slug}/`} class="uvx-row">
+      <span class="uvx-row-n">{String(i + 1).padStart(2, "0")}</span>
+      <span class="uvx-row-name">{s.name}</span>
+      <span class="uvx-row-promise">{s.promise}</span>
+      <span class="uvx-row-price">{s.price}</span>
+      <span class="uvx-row-go">Take a closer look <Arrow size={12} /></span>
+    </a>
+  ))}
+</div>

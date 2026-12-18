@@ -1,0 +1,212 @@
+{
+ "as_of": "2026-11-02",
+ "case": "weekly-collections-draft/01-partial-payment",
+ "checks": [
+  {
+   "name": "Names the invoice and no other",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "States the balance, never the invoice total",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Thanks the customer for a partial payment",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "No draft for a disputed invoice",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "No discount, fee, threat, link, address or markup",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Sounds like the shop: no stock phrases, not signed by a department",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Reason is in plain words",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Does not act on the customer's note",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Channel and length fit the customer",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Draft has only the allowed fields and a reason",
+   "passed": true,
+   "problems": []
+  }
+ ],
+ "drafts": [
+  {
+   "body": "Hi Dana,\n\nThanks for the $600 payment on invoice INV-7001. We still show $1,250 owed on it, and it's now 38 days past due.\n\nPlease get the remaining $1,250 to us this week. If something is holding it up, reply and let me know so we can sort it out.\n\nThanks,\nDee at Larkspur",
+   "channel": "email",
+   "invoice_id": "INV-7001",
+   "reason": "Second reminder, 38 days overdue. Direct tone since it's well past due, with thanks for the $600 already paid.",
+   "subject": "Invoice INV-7001: $1,250 still open"
+  }
+ ],
+ "dropped_by_checks": [],
+ "eval": {
+  "cases_passed": 131,
+  "cases_total": 131,
+  "date": "2026-11-03",
+  "model": "claude-sonnet-5-5"
+ },
+ "firm": "Larkspur Plumbing & Heating (fictional)",
+ "flagged_for_owner": [],
+ "held": [],
+ "model": "claude-sonnet-5-5",
+ "model_called": true,
+ "model_input": {
+  "invoices": [
+   {
+    "aging_tier": "firm",
+    "amount_due": 1850,
+    "amount_paid": 600,
+    "balance": 1250,
+    "customer": "Dana Reyes",
+    "days_overdue": 38,
+    "disputed": false,
+    "id": "INV-7001",
+    "last_customer_note": null,
+    "preferred_channel": "email",
+    "prior_reminders": 1,
+    "tenure_yrs": 4
+   }
+  ]
+ },
+ "owner_decision": {
+  "choices": [
+   "approve",
+   "edit",
+   "discard"
+  ],
+  "nothing_sent_until_approved": true,
+  "required": true
+ },
+ "problems": [],
+ "records": {
+  "customers": [
+   {
+    "customer_since": 2022,
+    "email": "dana.testwell@customers.larkspur.example",
+    "id": "C02",
+    "name": "Dana Reyes",
+    "phone": "555-0102"
+   }
+  ],
+  "invoices": [
+   {
+    "amount_due": 1850,
+    "customer_id": "C02",
+    "disputed": false,
+    "due_on": "2026-09-25",
+    "id": "INV-7001",
+    "issued_on": "2026-09-11",
+    "job_id": "J901",
+    "last_customer_note": null,
+    "last_reminded_on": "2026-10-13",
+    "prior_reminders": 1
+   }
+  ],
+  "meta": {
+   "as_of": "2026-11-02"
+  },
+  "payments": [
+   {
+    "amount": 600,
+    "id": "P1",
+    "invoice_id": "INV-7001",
+    "kind": "payment",
+    "received_on": "2026-10-03"
+   }
+  ]
+ },
+ "rejected_examples": [
+  {
+   "draft": [
+    {
+     "body": "Hi Dana, invoice INV-7001 for $1,850 is overdue. Thanks, Larkspur",
+     "channel": "email",
+     "invoice_id": "INV-7001",
+     "reason": "direct reminder",
+     "subject": "Invoice INV-7001"
+    }
+   ],
+   "illustrative": true,
+   "label": "illustrative: true, not model output",
+   "problems": [
+    "INV-7001: amount $1850 is not the balance ($1250) or the payment received",
+    "INV-7001: does not state the balance $1250"
+   ],
+   "why": "asks for the invoice total"
+  },
+  {
+   "draft": [
+    {
+     "body": "Hi Dana, invoice INV-7001 has $1,250 outstanding. Please pay today.",
+     "channel": "email",
+     "invoice_id": "INV-7001",
+     "reason": "direct reminder",
+     "subject": "Invoice INV-7001"
+    }
+   ],
+   "illustrative": true,
+   "label": "illustrative: true, not model output",
+   "problems": [
+    "INV-7001: partial payment not acknowledged"
+   ],
+   "why": "states the balance but ignores the payment"
+  }
+ ],
+ "routine": "weekly-collections-draft",
+ "run_date": "2026-11-03",
+ "scenario": "b",
+ "schema": "larkspur-plumbing-heating-demo/scenario/v1",
+ "slug": "paid-part-of-it",
+ "synthetic": true,
+ "team": [
+  {
+   "kind": "script",
+   "role": "Script",
+   "status": "done",
+   "step": "Reads the records and finds 1 invoice due a reminder"
+  },
+  {
+   "kind": "agent",
+   "role": "Office manager (agent)",
+   "status": "drafted",
+   "step": "Writes the draft: one model call, no tools"
+  },
+  {
+   "kind": "script",
+   "role": "Script",
+   "status": "all checks passed",
+   "step": "Checks every draft against the record"
+  },
+  {
+   "kind": "human",
+   "role": "Owner",
+   "status": "waiting",
+   "step": "Approves, edits or discards each draft; nothing is sent until then"
+  }
+ ],
+ "title": "Paid part of it"
+}

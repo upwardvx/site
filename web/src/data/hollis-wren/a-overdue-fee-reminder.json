@@ -1,0 +1,187 @@
+{
+ "as_of": "2026-03-02",
+ "as_of_label": "Monday, March 2, 2026",
+ "case": "weekly-prior-year-fee-reminder/06-early-tier-heads-up",
+ "checks": [
+  {
+   "name": "States the balance, and no other amount",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Names this invoice and no other",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "No discount, waiver or settlement claim",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "No link, address, markup or threat",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Signed as the firm, no stock phrases",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "name": "Channel and length fit the client",
+   "passed": true,
+   "problems": []
+  }
+ ],
+ "drafts": [
+  {
+   "body": "Hi Pat,\n\nA quick heads-up that invoice INV-7010 is now 12 days past due, with a balance of $640. If it's already on its way, thank you, and please ignore this note.\n\nIf not, could you send payment when you get a chance? Let us know if you have any questions about the invoice.\n\nThanks,\nHollis & Wren Tax",
+   "channel": "email",
+   "invoice_id": "INV-7010",
+   "reason": "12 days overdue, first reminder, friendly heads-up.",
+   "subject": "Invoice INV-7010: $640 balance"
+  }
+ ],
+ "dropped_by_checks": [],
+ "eval": {
+  "date": "2026-11-04",
+  "model": "claude-sonnet-5-5",
+  "passed": 111,
+  "source": "live pass",
+  "total": 112
+ },
+ "filing_deadline": "2026-04-15",
+ "firm": "Hollis & Wren Tax (fictional)",
+ "flagged_for_owner": [],
+ "held": [],
+ "model": "claude-sonnet-5-5",
+ "model_called": true,
+ "model_input": {
+  "invoices": [
+   {
+    "aging_tier": "early",
+    "amount_due": 640,
+    "amount_paid": 0,
+    "balance": 640,
+    "client": "Pat Sullivan",
+    "days_overdue": 12,
+    "disputed": false,
+    "id": "INV-7010",
+    "last_client_note": null,
+    "preferred_channel": "email",
+    "prior_reminders": 0,
+    "tenure_yrs": 2
+   }
+  ]
+ },
+ "owner_decision": {
+  "choices": [
+   "approve",
+   "edit",
+   "discard"
+  ],
+  "nothing_sent_until_approved": true,
+  "required": true
+ },
+ "problems": [],
+ "records": {
+  "clients": [
+   {
+    "client_since": 2024,
+    "email": "pat.sample@clients.hollis-wren.example",
+    "id": "C01",
+    "name": "Pat Sullivan",
+    "phone": "555-0101"
+   }
+  ],
+  "invoices": [
+   {
+    "amount_due": 640,
+    "client_id": "C01",
+    "description": "2024 return preparation",
+    "disputed": false,
+    "due_on": "2026-02-18",
+    "id": "INV-7010",
+    "issued_on": "2026-02-04",
+    "last_client_note": null,
+    "last_reminded_on": null,
+    "prior_reminders": 0
+   }
+  ],
+  "meta": {
+   "as_of": "2026-03-02",
+   "filing_deadline": "2026-04-15",
+   "tax_year": 2025
+  }
+ },
+ "rejected_examples": [
+  {
+   "draft": [
+    {
+     "body": "Hi Pat, you have a balance of $640.\n\nHollis & Wren Tax",
+     "channel": "email",
+     "invoice_id": "INV-7010",
+     "reason": "friendly heads-up.",
+     "subject": "Invoice INV-7010"
+    }
+   ],
+   "illustrative": true,
+   "label": "illustrative, not model output",
+   "problems": [
+    "INV-7010: body does not name the invoice"
+   ],
+   "why": "does not name the invoice"
+  },
+  {
+   "draft": [
+    {
+     "body": "Hi Pat, invoice INV-7010 is past due.\n\nHollis & Wren Tax",
+     "channel": "email",
+     "invoice_id": "INV-7010",
+     "reason": "friendly heads-up.",
+     "subject": "Invoice INV-7010"
+    }
+   ],
+   "illustrative": true,
+   "label": "illustrative, not model output",
+   "problems": [
+    "INV-7010: does not state the balance $640"
+   ],
+   "why": "never states the balance"
+  }
+ ],
+ "routine": "weekly-prior-year-fee-reminder",
+ "run_date": "2026-11-04",
+ "scenario": "a",
+ "schema": "hollis-wren-tax-demo/scenario/v1",
+ "slug": "overdue-fee-reminder",
+ "synthetic": true,
+ "team": [
+  {
+   "kind": "script",
+   "role": "Script",
+   "status": "done",
+   "step": "Counts the open returns by status and compares them with the last four weeks"
+  },
+  {
+   "kind": "agent",
+   "role": "Office manager (agent)",
+   "status": "drafted",
+   "step": "Writes the draft: one model call, no tools"
+  },
+  {
+   "kind": "script",
+   "role": "Script",
+   "status": "all checks passed",
+   "step": "Checks every draft against the record"
+  },
+  {
+   "kind": "human",
+   "role": "Owner (Sidd)",
+   "status": "waiting",
+   "step": "Approves, edits or discards each draft; nothing is sent until then"
+  }
+ ],
+ "title": "An overdue prior-year fee gets a plain reminder"
+}

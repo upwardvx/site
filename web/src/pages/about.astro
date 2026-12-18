@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro"
+import Lines from "../components/Lines.astro"
+import { about } from "../content"
+---
+<Base title="About · UVX" description="UVX is Siddharth Shah's practice in Los Angeles. You work with him directly.">
+  <section class="lx-hero lx-hero-cases">
+    <h1 class="lx-h1 lx-serif lx-in"><Lines text={about.title} /></h1>
+    <p class="lx-lede lx-in" style="animation-delay:80ms">{about.lede}</p>
+  </section>
+  <div class="uvx-about">
+    <img src="/brand/siddharth.webp" alt="Siddharth Shah" width="480" height="480" loading="lazy" class="lx-rv" />
+    <div class="lx-prose">
+      {about.sections.map((sec) => (
+        <section class="lx-prose-sec lx-rv">
+          <span class="lx-pill">{sec.label}</span>
+          <p class="lx-prose-lead lx-serif">{sec.lead}</p>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

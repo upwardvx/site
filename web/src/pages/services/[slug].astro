@@ -1,0 +1,53 @@
+---
+import Base from "../../layouts/Base.astro"
+import Field from "../../components/Field.tsx"
+import Arrow from "../../components/Arrow.astro"
+import { services, examples } from "../../content"
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug } }))
+}
+const { slug } = Astro.params
+const i = services.findIndex((s) => s.slug === slug)
+const s = services[i]
+const next = services[(i + 1) % services.length]
+const exs = examples.filter((e) => s.examples.includes(e.id))
+---
+<Base title={`${s.name} · UVX`} description={s.promise.replace(/ /g, " ")}>
+  <article class="lx-detail">
+    <Field client:visible field={["dusk", "copper", "ember", "glacier", "noir"][i % 5]} salt={"svc" + s.slug} live track className="lx-banner lx-in">
+      <a href="/services/" class="lx-chip-btn lx-banner-back" aria-label="All services"><Arrow dir="left" /></a>
+      <span class="lx-case-tag lx-banner-tag">{String(i + 1).padStart(2, "0")} · {s.price}</span>
+      <div class="lx-banner-copy">
+        <h1 class="lx-serif">{s.name}</h1>
+        <p>{s.promise}</p>
+      </div>
+      <a href={`/services/${next.slug}/`} class="lx-chip-btn lx-chip-dark lx-banner-next" aria-label={"Next service: " + next.name}><Arrow /></a>
+    </Field>
+    <div class="lx-prose">
+      {s.sections.map((sec) => (
+        <section class="lx-prose-sec lx-rv">
+          <span class="lx-pill">{sec.label}</span>
+          <p class="lx-prose-lead lx-serif">{sec.lead}</p>
+          {sec.body && <p class="lx-prose-body">{sec.body}</p>}
+        </section>
+      ))}
+      <section class="lx-prose-sec lx-rv">
+        <span class="lx-pill">How it runs</span>
+        <div class="uvx-meta">{s.flow.map((f) => <span>{f}</span>)}</div>
+      </section>
+      <section class="lx-prose-sec lx-rv">
+        <span class="lx-pill">See it run</span>
+        <div class="uvx-meta">{exs.map((e) => <a href={`/examples/${e.id}/`}>{e.name} <Arrow size={12} /></a>)}</div>
+      </section>
+      <section class="lx-prose-sec lx-rv">
+        <span class="lx-pill">Price</span>
+        <p class="lx-prose-lead lx-serif">{s.slug === "automation-audit" ? "$1,500, plus any tax. Half when we start, half when you get the plan." : "$1,500 to set up, plus any tax. Then $500 a month, which looks after up to three jobs."}</p>
+        <p class="lx-prose-body"><a class="lx-link" href="/pricing/">Full terms <Arrow size={12} /></a></p>
+      </section>
+    </div>
+    <a href={`/services/${next.slug}/`} class="lx-next lx-rv">
+      <span class="lx-next-copy"><small>Next service</small><b class="lx-serif">{next.name}</b><span>{next.promise}</span></span>
+      <Field client:visible field={["dusk", "copper", "ember", "glacier", "noir"][services.indexOf(next) % 5]} salt={"svc" + next.slug} className="lx-next-img"><span class="lx-serif" style="font-size:28px">{String(services.indexOf(next) + 1).padStart(2, "0")}</span></Field>
+    </a>
+  </article>
+</Base>

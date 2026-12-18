@@ -1,0 +1,11 @@
+---
+const { items } = Astro.props
+---
+<div class="lx-faq lx-rv">
+  {items.map((f, i) => (
+    <details open={i === 0}>
+      <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+      <p>{f.a}</p>
+    </details>
+  ))}
+</div>
