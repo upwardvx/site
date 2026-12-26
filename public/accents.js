@@ -2,11 +2,7 @@
 (function(){
   var d=document.documentElement,$=function(s){return document.querySelector(s)},calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
   if(!calm)d.classList.add('calm-off');
-  /* pen marks are redrawn at their real size, so the line keeps one even width */
-  var inks=[].slice.call(document.querySelectorAll('.pen svg'));
-  function ink(){inks.forEach(function(s){var p=s.firstChild,v=s.v||(s.v=s.getAttribute('viewBox').split(' ')),o=s.o||(s.o=p.getAttribute('d')),w=s.clientWidth,h=s.clientHeight,i=0;if(!w)return;s.setAttribute('viewBox','0 0 '+w+' '+h);p.setAttribute('d',o.replace(/(\d*\.?\d+)|-/g,function(m){return m==='-'?' ':(m*(i++%2?h/v[3]:w/v[2])).toFixed(1)}))})}
-  ink();addEventListener('resize',ink);if(document.fonts)document.fonts.ready.then(ink);
-  /* pen marks and steps draw once, when seen */
+  /* underlines and steps draw once, when seen */
   var see=[].slice.call(document.querySelectorAll('.pen,#how .g4'));
   function seen(x){x.classList.add(x.classList.contains('pen')?'drawn':'seen')}
   if(calm||!('IntersectionObserver' in window))see.forEach(seen);

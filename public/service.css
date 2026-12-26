@@ -55,7 +55,7 @@
 @keyframes hello{40%{transform:translateY(-.2em);color:var(--accent)}}
 @keyframes goup{49%{transform:translate(20px,-20px)}50%{transform:translate(-20px,20px)}}
 @media(prefers-reduced-motion:reduce){.lift .ch{transform:none}}
-.pr2 h3{position:relative;z-index:0}.pr2 .pen.o{margin:0 .11em 0 .2em}.nw{white-space:nowrap}
+.pr2 h3{position:relative;z-index:0}.nw{white-space:nowrap}
 /* sample scorecard rows */
 .sm{border-top:1px solid var(--line)}.sm li{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid var(--line);padding:14px 0;font-size:16px;line-height:1.4}.sm b{flex:none;font-size:14px;line-height:1;padding:8px 12px;border-radius:99px;background:var(--mark);color:var(--text)}.sm b.k{background:var(--text);color:var(--bg)}.sm b.m{background:none;box-shadow:inset 0 0 0 1px var(--line)}.bx .sn{font-size:14px;margin-top:12px}
 .ql p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.bx{scroll-margin-top:90px}

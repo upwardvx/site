@@ -28,7 +28,7 @@ for (const f of files) {
   for (const m of code.matchAll(/font-family:\s*([^;}]+)/g)) {
     if (!/^("?Hanken (Grotesk|Fallback)"?|inherit)/.test(m[1])) errors.push(`${f}: font ${m[1]} isn't in DESIGN.md`);
   }
-  if (/\.pen[^{}]*\{[^}]*stroke-width:\s*[\d.]+(px)?[;}]/.test(code)) errors.push(`${f}: a pen mark has a fixed thin stroke; it should scale with the text`);
+  if (/\bpen o\b|\.pen\.o\b/.test(code)) errors.push(`${f}: hand-drawn circles around words were removed; use the thick underline`);
   if (/scroll-snap-type:\s*y|addEventListener\('wheel'/.test(code)) errors.push(`${f}: pages scroll normally; nothing may take over the wheel`);
   if (f.endsWith('.html')) {
     const text = src.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
