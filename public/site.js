@@ -26,15 +26,12 @@
     });
   });
 
-  /* pieces that play once, when they come into view */
-  var plays=[].slice.call(document.querySelectorAll('[data-play]'));
-  if(!('IntersectionObserver' in window))plays.forEach(function(p){p.classList.add('play')});
-  else{
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting){e.target.classList.add('play');io.unobserve(e.target)}
-    })},{threshold:.4});
-    plays.forEach(function(p){io.observe(p)});
-  }
+  /* tool logos: repeat each row so it can drift without a gap; without this they simply wrap */
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.works .lg').forEach(function(row){
+    var run=document.createElement('div'),ul=row.querySelector('ul');
+    run.className='run';row.appendChild(run);run.appendChild(ul);
+    for(var i=0;i<3;i++){var copy=ul.cloneNode(true);copy.setAttribute('aria-hidden','true');run.appendChild(copy)}
+  });
 
   /* demo tabs: without this script every example shows, one after another */
   document.querySelectorAll('.lab').forEach(function(lab){
