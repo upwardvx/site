@@ -139,3 +139,15 @@ details.dd{border:0;align-self:center}.mm summary::after{content:none!important}
 /* services on the tint: the palest box keeps an edge */
 .wash .opn li:first-child a{box-shadow:inset 0 0 0 1px var(--line)}
 .night .w{padding-top:calc(var(--room) + 20px);padding-bottom:calc(var(--room) + 20px)}
+/* the opening example for four kinds of business: small labels under the box. Each changing line shares one grid cell with its other versions, so the box never changes size */
+.swap{display:grid}.swap>*{grid-area:1/1;min-width:0}.swap>:not(.on){visibility:hidden}
+.kinds{position:relative;display:flex;justify-content:center;align-items:center;gap:2px;margin-top:12px;font-size:14px;color:var(--muted)}.kinds+.cap{margin-top:0}.kinds span{margin-right:4px}
+.kinds button{position:relative;font:inherit;font-weight:500;line-height:1.2;color:inherit;background:none;border:0;border-radius:99px;min-height:44px;padding:0 13px;cursor:pointer;white-space:nowrap}
+.kinds button:hover,.kinds [aria-pressed=true]{color:var(--text)}.kinds [aria-pressed=true]{font-weight:600}
+.kinds [aria-pressed=true]::after{content:"";position:absolute;left:13px;right:13px;bottom:7px;height:4px;border-radius:2px;background:var(--mark)}
+.js .demo.rolled .s{animation:none}
+/* the extra row hangs below the opening, so the headline stays level with the box */
+@media (min-width:981px){.stage:has(.kinds){margin-bottom:-42px}}
+@media (prefers-reduced-motion:no-preference){.js .demo.rolled .swap .on{animation:up1 .5s calc(var(--i)*70ms) both cubic-bezier(.2,.8,.2,1)}}
+@keyframes up1{from{opacity:0;transform:translateY(12px)}}
+@media (max-width:480px){.kinds span{display:none}.kinds button{padding:0 9px}.kinds [aria-pressed=true]::after{left:9px;right:9px}}

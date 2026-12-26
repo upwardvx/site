@@ -94,3 +94,27 @@
   dds.forEach(function(m){m.addEventListener('focusout',function(e){if(e.relatedTarget&&!m.contains(e.relatedTarget))m.open=false})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')dds.forEach(function(m){if(m.open){m.open=false;m.querySelector('summary').focus()}})});
 })();
+/* the opening example: the same story for four kinds of business, changed only by a click. Without this file the first one simply stands there.
+   Keep every line about as long as the first one's, so nothing wraps differently */
+(function(){
+  var box=document.querySelector('#sample'),demo=box&&box.querySelector('.demo');if(!demo)return;
+  var KINDS=[
+    {name:'Contractor',href:'/plumbing/',link:'See a plumbing\u00a0example'},
+    {name:'Accountant',href:'/accounting/',link:'See an accounting\u00a0example',lines:['Can you do my taxes this year? I just started a business.\u00a0Priya.','Automatic reply: Got it, Priya. You’ll hear from us in the\u00a0morning.','Priya needs a tax return. Saved as a new\u00a0lead.','Marcus, about a missing\u00a01099.','Offer Priya a call Tuesday at\u00a010?']},
+    {name:'Ad agency',href:'/agencies/',link:'See an agency\u00a0example',lines:['Can you run ads for our three gyms? Erin, gym\u00a0owner.','Automatic reply: Got it, Erin. You’ll hear from us in the\u00a0morning.','Erin wants ads for three gyms. Saved as a new\u00a0lead.','Theo, about Monday’s\u00a0proposal.','Offer Erin a call Tuesday at\u00a010?']},
+    {name:'Salon',href:'/ai-assistants/',link:'See AI\u00a0Assistants',lines:['Can I get a cut and color this week? It’s my first visit.\u00a0Noelle.','Automatic reply: Got it, Noelle. You’ll hear from us in the\u00a0morning.','Noelle wants a cut and color. Saved to your client\u00a0list.','Tess, about Friday’s\u00a0appointment.','Offer Noelle a spot Tuesday at\u00a010?']}];
+  var cap=box.querySelector('.cap'),link=cap.querySelector('a'),ok=demo.querySelector('.ok'),swaps=[],buttons=[];
+  function wrap(first,parent,tag,i){
+    var w=document.createElement(tag);w.className='swap';parent.insertBefore(w,first);w.appendChild(first);first.classList.add('on');first.style.setProperty('--i',i);
+    KINDS.slice(1).forEach(function(k){var c=first.cloneNode(false);c.classList.remove('on','s');c.textContent=k.lines[i];w.appendChild(c)});swaps.push(w)}
+  demo.querySelectorAll('.b').forEach(function(b){wrap(b,b.parentNode,'div',swaps.length)});
+  demo.querySelectorAll('.rr>span').forEach(function(s){var line=document.createElement('span'),head=s.querySelector('b');while(head.nextSibling)line.appendChild(head.nextSibling);s.appendChild(line);wrap(line,s,'span',swaps.length)});
+  function show(n){
+    demo.classList.add('rolled');swaps.forEach(function(w){[].forEach.call(w.children,function(c,i){c.classList.toggle('on',i===n)})});
+    if(ok.getAttribute('aria-pressed')==='true')ok.click();
+    link.href=KINDS[n].href;link.textContent=KINDS[n].link;buttons.forEach(function(b,i){b.setAttribute('aria-pressed',i===n)})}
+  var note=document.createElement('span');note.className='nw';note.textContent='Samples. These businesses are made up.';cap.replaceChild(note,cap.firstChild);cap.insertBefore(document.createTextNode(' '),link);
+  var bar=document.createElement('div');bar.className='kinds';bar.setAttribute('role','group');bar.setAttribute('aria-label','See it for');bar.innerHTML='<span aria-hidden="true">See it for</span>';
+  KINDS.forEach(function(k,n){var b=document.createElement('button');b.type='button';b.textContent=k.name;b.setAttribute('aria-pressed',n===0);b.addEventListener('click',function(){show(n)});buttons.push(b);bar.appendChild(b)});
+  box.insertBefore(bar,cap);
+})();
