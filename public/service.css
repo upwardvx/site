@@ -68,6 +68,7 @@
 /* phones: corner arrow stays whole and clear of the small print */
 @media(max-width:860px){.cl>svg.big{width:96px;height:96px;right:14px;bottom:14px}.cl .sg{max-width:calc(100% - 104px);min-height:60px}}
 .sm b.k{margin:0}
+@media(min-width:701px) and (max-width:860px){.md{margin-inline:-28px;padding-inline:28px;scroll-padding:0 28px}}
 @media print{.js .wt>svg{visibility:visible!important}.dr *{animation:none!important}.js .cl .arr{transform:none!important}.md{overflow:visible!important;flex-wrap:wrap}}
 /* between phone and laptop: the first two drawings don't fill the whole screen */
 @media(min-width:600px) and (max-width:860px){.sp .hd .sk{width:100%;max-width:524px;margin-inline:auto}.ab .scene{width:100%;max-width:400px;margin-inline:auto}}

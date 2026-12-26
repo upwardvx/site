@@ -53,9 +53,15 @@ One style, always thick, always an underline behind the words, drawn once when f
 - One big blue shape a page at most.
 
 ## Menu
-Services, How it works, Pricing, Examples, About, FAQ, the light and dark switch, then Book a free call. Under 980px it's one menu button. Right of the logo, from 1140px wide: a sun or moon, Los Angeles and its time, and the temperature. Under 980px it's the last line in the menu button. The temperature comes from `/weather.json` on our own address (`.github/workflows/weather.yml` and `scripts/weather.js` write it, `render.yaml` serves it); a visitor's browser never contacts a weather company. Older than two hours or missing, the time stands alone. Never type in a number.
+Services (opens the four service pages, each with one line), How it works, Pricing, Examples (the three demos and the sample free audit, marked made up), About, the light and dark switch, then Book a free call. One opens at a time and Escape closes it. The page you're on is marked in `accent`. FAQ is in the phone menu and the footer only. Under 980px it's one menu button. Right of the logo, from 1140px wide: a sun or moon, Los Angeles and its time, and the temperature. Under 980px it's the last line in the menu button. The temperature comes from `/weather.json` on our own address (`.github/workflows/weather.yml` and `scripts/weather.js` write it, `render.yaml` serves it); a visitor's browser never contacts a weather company. Older than two hours or missing, the time stands alone. Never type in a number.
 
-The same menu and footer are on every page, demos and legal pages included, copied by hand: change them everywhere.
+The same menu and footer are on every page, demos and legal pages included, styled in `nav.css`, which loads last: change them everywhere.
+
+## Footer
+The logo, one line on what we do, Book a free call and the email address. Then three columns: Services, Examples, UpwardVX (How it works, Pricing, Free audit, FAQ, About). Last, under a rule: the company line, Terms and Privacy. Up to 860px wide the logo part sits above the three columns; up to 760px there are two columns.
+
+## Sharing and search
+Each service page has its own sharing picture (`/brand/share/`, 1200 by 630) with its own headline. Every other page uses `/brand/og-2026.png`. The service pages and About tell search engines where they sit (Home, then the page). The three demos and the sample audit are linked but kept out of search and the sitemap.
 
 ## Logo
 Two stacked words in `text`, arrow badge in `accent`, from `public/brand/logos/logo.svg#uv`, 36px high. The arrow alone is the browser icon and profile picture. In all writing it's "UpwardVX", spelled exactly that way (Sidd, 26 December 2026). The footer, terms and privacy each say once that it's short for Upward Ventures, so the logo and the name read as one company. The logo's own label says what the logo says.
