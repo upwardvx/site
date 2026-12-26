@@ -118,4 +118,4 @@ section.x .w{padding-top:52px;padding-bottom:52px}section.x .w::before{margin-to
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .tabs button,.do b,.kv dd,li,summary,.rows span,main b,.row span{text-wrap:balance}.doc li{text-wrap:pretty}
 /* paper: everything shown, nothing waiting to be scrolled to */
-@media print{header{position:static!important}.js .pane[hidden]{display:block!important}.js .tabs{display:none}.js .up1,.js .up1>span,.js.calm-off #how .st{clip-path:none!important;transform:none!important}.js .pen.u{background-size:100% 36%!important}.lamp,.tip{display:none!important}}
+@media print{header{position:static!important}.js .pane[hidden]{display:block!important}.js .tabs{display:none}.js .up1,.js .up1>span,.js.calm-off #how .st{clip-path:none!important;transform:none!important}.js .pen.u{background-size:100% 36%!important}.tip,.alt{display:none!important}}
