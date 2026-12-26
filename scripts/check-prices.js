@@ -8,7 +8,7 @@ const path = require('path');
 const PRICES = {
   'Built for you': '$2,000',
   'Ongoing care': '$500',
-  'AI Strategy and Training': '$1,000',
+  'AI consulting': '$1,000',
 };
 const MONTHLY = ['$500', '$1,000'];
 

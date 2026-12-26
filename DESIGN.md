@@ -82,7 +82,7 @@ Once each, small, and always upward: headline letters rise near the pointer, hea
 
 ## Promises and prices
 `/terms/` is the full version; `scripts/check-prices.js` holds the prices.
-- Built for you from $2,000. Ongoing care $500 a month, optional, stop any month, up to three builds. AI Strategy and Training from $1,000 a month.
+- Built for you from $2,000. Ongoing care $500 a month, optional, stop any month, up to three builds. AI consulting $1,000 a month flat, stop any month.
 - Working within 30 days, or your money back. Fixes are free for 30 days after launch.
 - Care: a reply within one business day, and a short monthly note of what was checked, fixed and changed.
 - Every AI assistant says it's an AI, keeps the same phone number, sends the owner the details of every conversation, and lets a caller ask for a person. If nobody is free, it takes a message. Never say a person is always available.
