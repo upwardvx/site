@@ -9,25 +9,34 @@
   function say(head,rest){var b=document.createElement('b');b.textContent=head;note.replaceChildren(b,rest)}
   function failed(){
     var a=document.createElement('a'),s=document.createElement('span');a.href='mailto:siddharth@upwardvx.com?subject=Free%20audit';a.textContent='siddharth@upwardvx.com';
-    s.append('Try again, or write to ',a,'.');say('That didn\u2019t\u00a0send.',s);busy=false;btn.disabled=false;btn.innerHTML=label}
-  function sent(to){f.classList.add('done');f.style.setProperty('--p','100%');ins.forEach(function(i){i.readOnly=true});
-    note.tabIndex=-1;note.focus({preventScroll:true});
-    if(sample)say('Sample, nothing was\u00a0sent.','On the real site, this says your audit is on its\u00a0way.');
-    else say('Got it. I\u2019ll get\u00a0started.','Your audit will reach '+to+' within 3\u00a0business\u00a0days.')}
+    s.append('Try again, or write to ',a,'.');say('That didn\u2019t\u00a0send.',s);busy=false;btn.disabled=false;f.classList.remove('busy');btn.innerHTML=label}
+  /* the form turns into a receipt: their own details, what happens next, and the free call as an extra */
+  function sent(v){
+    ins.forEach(function(i,n){f.querySelector('[data-o='+i.name+']').textContent=v[n]});
+    f.querySelector('.pw').hidden=!site(v[1]);
+    f.querySelector('.pf').hidden=true;var p=f.querySelector('.pr');p.hidden=false;f.querySelector('.px').hidden=false;
+    f.classList.add('done');f.style.setProperty('--p','100%');note.textContent=sample?'Sample, nothing was\u00a0sent.':'';note.hidden=!sample;
+    p.querySelector('h3').focus({preventScroll:true});
+    var top=f.getBoundingClientRect().top;if(top<80)window.scrollBy({top:top-96,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  /* extras for the email Sidd gets: one tap to see the business, and the day the audit is due (Los Angeles, weekends skipped) */
+  function site(w){return /^\S+\.[a-z]{2,}(\/\S*)?$/i.test(w)?(/^https?:/i.test(w)?w:'https://'+w):''}
+  function due(){var d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'})),n=3;while(n){d.setDate(d.getDate()+1);if(d.getDay()%6)n--}return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}
+  function mail(v){var u=site(v[1]),o={access_key:key,from_name:'Upward Ventures website',subject:'Free audit for '+v[0],replyto:v[2],'Business':v[0]};
+    o[u?'Website':'Town']=u||v[1];o.email=v[2];o['Send the audit by']=due();o['See them on Google']='https://www.google.com/search?q='+encodeURIComponent(v[0]+' '+v[1]);return o}
   if(sample)note.textContent='Sample, nothing is\u00a0sent.';
-  f.addEventListener('input',function(e){if(e.target===trap)return;f.style.setProperty('--p',8+Math.min(92,ins.filter(good).length*28)+'%');e.target.removeAttribute('aria-invalid');err.textContent=''});
+  f.addEventListener('input',function(e){if(e.target===trap)return;f.style.setProperty('--p',8+Math.min(92,ins.filter(good).length*28)+'%');e.target.removeAttribute('aria-invalid');e.target.removeAttribute('aria-describedby');err.textContent=''});
   f.addEventListener('submit',function(e){e.preventDefault();
     if(busy||f.classList.contains('done'))return;
     var bad=ins.filter(function(i){return!good(i)});
     ins.forEach(function(i){if(bad.indexOf(i)>-1)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')});
-    if(bad.length){err.textContent=ASK[bad[0].name];bad[0].focus();return}
+    if(bad.length){bad[0].parentNode.after(err);err.textContent=ASK[bad[0].name];bad[0].setAttribute('aria-describedby','pe');bad[0].focus();return}
     var v=ins.map(function(i){return i.value.trim()});
-    if(sample){sent(v[2]);return}
+    if(sample){sent(v);return}
     if(!key||trap.value){failed();return}
-    busy=true;btn.disabled=true;btn.textContent='Sending';note.textContent='';
+    busy=true;btn.disabled=true;f.classList.add('busy');btn.firstChild.textContent='Sending';note.textContent='';
     var c=new AbortController(),t=setTimeout(function(){c.abort()},15000);
     fetch('https://api.web3forms.com/submit',{method:'POST',signal:c.signal,referrerPolicy:'strict-origin-when-cross-origin',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({access_key:key,subject:'Free audit request: '+v[0],'Business name':v[0],'Website or town':v[1],email:v[2]})})
+      body:JSON.stringify(mail(v))})
       .then(function(r){return r.json().then(function(j){if(!r.ok||j.success!==true)throw 0})})
-      .then(function(){clearTimeout(t);sent(v[2])},function(){clearTimeout(t);failed()})});
+      .then(function(){clearTimeout(t);sent(v)},function(){clearTimeout(t);failed()})});
 })();
