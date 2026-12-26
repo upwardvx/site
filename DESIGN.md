@@ -7,7 +7,7 @@ This is the locked style of upwardvx.com, written from what is built. **Any chan
 White, plain and quick to read. One modern sans, big medium-weight headings, plenty of room, thin rules, one blue. The drawings and the thick blue marker are what make it ours.
 
 ## Color
-Variables at the top of `public/site.css`, with a light and a dark set. Pages follow the visitor's system setting; the switch in the menu (footer on demo and legal pages) overrides it. Always use the variable, never a new hex.
+Variables at the top of `public/site.css`, with a light and a dark set. Pages follow the visitor's system setting; the switch in the menu overrides it. Always use the variable, never a new hex.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
@@ -53,7 +53,7 @@ One style, always thick, always behind the words, drawn once when first seen.
 - One big blue shape a page at most.
 
 ## Menu
-Services, How it works, Pricing, Examples, About, FAQ, the light and dark switch, then Book a free call. Under 980px it's one menu button. It's copied by hand into home, About and the four service pages: change all six. Demo pages keep their own short menu.
+Services, How it works, Pricing, Examples, About, FAQ, the light and dark switch, then Book a free call. Under 980px it's one menu button. The same menu and footer are on every page, demos and legal pages included, copied by hand: change them everywhere.
 
 ## Logo
 Two stacked words in `text`, arrow badge in `accent`, from `public/brand/logos/logo.svg#uv`, 36px high. The arrow alone is the browser icon and profile picture. In text it's "Upward Ventures"; the address is upwardvx.com.
