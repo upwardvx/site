@@ -7,18 +7,21 @@ All colours are variables at the top of `public/site.css`, with a light and a da
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| bg | #FFFFFF | #0C111D | page |
-| soft | #F5F7FA | #121929 | tools strip, picture areas, footer |
-| text | #0D1322 | #EEF2FA | headings and body |
-| muted | #525C70 | #A7B1C6 | supporting text |
-| line | #DCE1EA | #29334B | borders and rules |
-| accent | #1F44FF | #7D96FF | buttons, small labels, ticks |
-| mark | #C9D4FF | #2A3F9E | the highlighter under one phrase in each page's headline |
+| bg | #FFFFFF | #0A121C | page |
+| soft | #F3F7FC | #111C2A | tools strip, picture areas, footer |
+| text | #0A1626 | #EFF5FC | headings and body |
+| muted | #4C5B6E | #A3B3C6 | supporting text |
+| line | #D8E1EC | #26364A | borders and rules |
+| accent | #0062E0 | #5AA9FF | buttons, small labels, ticks |
+| mark | #C2E1FF | #0B4A94 | the highlighter under one phrase in each page's headline |
 
 No cream, tan or yellowish backgrounds.
 
 ## Type
 Hanken Grotesk 400 to 800, self-hosted in `public/fonts/`. No serif fonts. h1 58px (40px on phones), h2 34px (28px), body 16px.
+
+## Logo
+The Upward Ventures logo: two stacked words in `--text`, arrow badge in `--accent`. Pages load it from `public/brand/logos/logo.svg#uv`, 36px high in the menu and footer, so it follows light and dark. The arrow alone is the browser icon and profile picture. The business name in text is "Upward Ventures"; the address stays upwardvx.com.
 
 ## Shape and layout
 - Corners: 7px buttons, 12px cards, 18px demo panels.
