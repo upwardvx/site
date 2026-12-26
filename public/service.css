@@ -71,3 +71,6 @@
 @media print{.js .wt>svg{visibility:visible!important}.dr *{animation:none!important}.js .cl .arr{transform:none!important}.md{overflow:visible!important;flex-wrap:wrap}}
 /* between phone and laptop: the first two drawings don't fill the whole screen */
 @media(min-width:600px) and (max-width:860px){.sp .hd .sk{width:100%;max-width:524px;margin-inline:auto}.ab .scene{width:100%;max-width:400px;margin-inline:auto}}
+/* closing panel: email as the second way to reach out, like home */
+.cl .ml{display:inline-block;margin-top:8px;padding:8px 0;font-size:15px;line-height:1.5;color:inherit;text-decoration:underline;text-underline-offset:4px}.cl .sg{margin-top:14px}
+@media(max-width:340px){.cl .ml{font-size:14px}}
