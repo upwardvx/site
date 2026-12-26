@@ -3,6 +3,9 @@
 Static site, no framework and no build. `public/index.html` is the home page. `public/plumbing/`, `public/accounting/` and `public/agencies/` are demo pages: noindex and not in the sitemap, but linked from the Examples menu, where they’re labelled as made-up businesses. `public/digital-presence/`, `public/workflow-automation/`, `public/ai-assistants/` and `public/ai-consulting/` are the four service pages: same layout, in the sitemap, linked from the boxes on home. `public/about/` is the About page. `public/terms/` and `public/privacy/` are linked in every footer. All pages share `public/site.css`, `public/site.js` and one self-hosted font. Deployed to Render as a static site via `render.yaml`. Each page must read fully without JavaScript.
 
 ## Rules
+- In all writing the business is UpwardVX, spelled that way. The logo reads Upward Ventures, and the footer, terms and privacy each say once that one is short for the other.
+- `public/sample-audit/` is the whole free audit for a made-up plumber: noindex, not in the sitemap, linked beside the audit form. Never put a real company's audit on the site.
+- The full guarantee and care wording lives on home and `/terms`; other pages give the short version and link to `/terms/#guarantee` and `/terms/#care`.
 - DESIGN.md is the locked style. Read it before any visual change. Changing a color, font, accent, layout, motion or how a page scrolls needs Sidd's yes first, then an update to DESIGN.md in the same change. Run `node scripts/check-design.js`.
 - Copy is reader-based and owner-facing. Proof is past tense or a labelled sample — no client claims until real clients exist.
 - Never name the current employer on the page.
