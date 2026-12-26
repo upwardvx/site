@@ -16,3 +16,5 @@
 @media (max-width:760px){#audit{padding:30px 16px 20px}#audit>div{padding:0 6px}.pass{rotate:0deg}.pass .pm,.pass .ps{padding-left:18px;padding-right:18px}.pass .ph{margin:0 -18px;padding:12px 18px}.pass .pj b{font-size:32px}.pass u{width:110px}}
 @media (max-width:430px){.pass .ph span{display:none}}
 @media (prefers-reduced-motion:reduce){.pass,.pass *{transition:none!important}}
+/* on phones the form comes straight after the text, and the sample lines go under it */
+@media (max-width:860px){#audit{display:flex;flex-direction:column;align-items:stretch;gap:0}#audit>div{display:contents}#audit .pass{order:1;margin:22px auto 0}#audit .sm{order:2;margin-top:30px}#audit .sn{order:3}}
