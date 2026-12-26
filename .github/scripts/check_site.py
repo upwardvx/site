@@ -78,7 +78,8 @@ def main():
     if os.environ.get("CI"):
         for page in pages:
             text = page.read_text(encoding="utf-8")
-            if 'id="pass"' in text and not re.search(r'data-key="[0-9a-f-]{36}"', text):
+            wants = page.parent.name == "digital-presence"
+            if (wants or 'id="pass"' in text) and not re.search(r'data-key="[0-9a-f-]{36}"', text):
                 problems.append(f"{page.relative_to(ROOT)}: the audit form has no form id, so it can't send")
             if "Your photo goes" in text:
                 problems.append(f"{page.relative_to(ROOT)}: the photo is still a blank")
