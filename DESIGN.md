@@ -1,38 +1,88 @@
 # Design
 
-White, plain and quick to read. One bold sans, small headings, thin borders, soft corners, and one colour used sparingly.
+This is the locked style of upwardvx.com, written from what is built. **Any change to it needs Sidd's yes first**: colors, type, accents, buttons, cards, menu, motion, scrolling, or a new section. Fixing a mistake or adding words in the existing style doesn't. `node scripts/check-design.js` fails if a color, font or thin accent outside this file appears.
 
-## Colour
-All colours are variables at the top of `public/site.css`, with a light and a dark set. The page follows the visitor's system setting; the footer button overrides it.
+White, plain and quick to read. One modern sans, big medium-weight headings, plenty of room, thin rules, one blue. The drawings and the thick blue marker are what make it ours.
+
+## Color
+Variables at the top of `public/site.css`, with a light and a dark set. Pages follow the visitor's system setting; the switch in the menu (footer on demo and legal pages) overrides it. Always use the variable, never a new hex.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | bg | #FFFFFF | #0A121C | page |
-| soft | #F3F7FC | #111C2A | tools section, footer |
+| soft | #F3F7FC | #111C2A | tools section, footer, picture panels |
+| card | #FFFFFF | #111C2A | cards |
 | text | #0A1626 | #EFF5FC | headings and body |
-| muted | #4C5B6E | #A3B3C6 | supporting text |
+| muted | #4C5B6E | #A3B3C6 | supporting text, small labels |
 | line | #D8E1EC | #26364A | borders and rules |
-| accent | #0062E0 | #5AA9FF | buttons, small labels, ticks |
-| mark | #C2E1FF | #0B4A94 | the highlighter under one phrase in each page's headline |
+| accent | #0062E0 | #5AA9FF | buttons, step line, ticks |
+| hover | #004FB8 | #7CBBFF | accent, pointed at |
+| mark | #C2E1FF | #0B4A94 | the thick marker, picture panels |
+| in / out | #EBF1F8 / #0A1626 | #1B2A3D / #12467F | chat bubbles |
+| panel | #0A1626 | #16263A | closing and promise panels, text on them #FFFFFF and #B3C0D0 |
 
-No cream, tan or yellowish backgrounds.
+Service boxes on home, left to right: light #DCEBFF, #9CCAFF, #0062E0, #0A1626; dark #12263F, #0B3D80, #0062E0, #8CC4FF. White buttons on dark panels turn #E4E9F5 when pointed at. Tool logos show their own brand color only when pointed at.
 
 ## Type
-Hanken Grotesk 400 to 800, self-hosted in `public/fonts/`. No serif fonts. h1 58px (40px on phones), h2 34px (28px), body 16px.
+Hanken Grotesk, self-hosted in `public/fonts/`. Nothing else, and never a serif.
+
+| | Computer | Phone | |
+|---|---|---|---|
+| h1, service pages | 80px | 46px | weight 600, tight |
+| h1, every other page | 58 to 60px | about 37 to 42px | weight 600, tight |
+| h2, home and service pages | 52px | 30px | weight 600 |
+| h2, demo pages | 42px | 30px | weight 600 |
+| body | 16 to 18px | 16px | weight 400 |
+| label above a heading | 14px | 14px | muted, weight 400 |
+
+Prices and step numbers are weight 700. No line may end on a single word: headings and short lines use `text-wrap:balance`, paragraphs `pretty`, and `&nbsp;` goes before the last word where that isn't enough.
+
+## Accents
+One style, always thick, always behind the words, drawn once when first seen.
+- Underline: a solid band in `mark` over the bottom third of the letters. On dark panels it is #0062E0. One per heading at most, on the words that matter.
+- Circle: the same color, a marker stroke about an eighth of the text size. One a page, on the promise that matters most.
+- Step line: 6px accent on computers, 4px on phones.
+- Never a thin line under or around words. Ordinary links keep a normal underline.
+
+## Buttons and cards
+- Buttons are pills. The main one carries the logo's arrow in a circle; pointed at, the arrow leaves up and to the right.
+- Cards have 14px corners, demo and closing panels 18px. Prices, steps, questions and lists use rules, not boxes.
+- One big blue shape a page at most.
+
+## Menu
+Services, How it works, Pricing, Examples, About, FAQ, the light and dark switch, then Book a free call. Under 980px it's one menu button. It's copied by hand into home, About and the four service pages: change all six. Demo pages keep their own short menu.
 
 ## Logo
-The Upward Ventures logo: two stacked words in `--text`, arrow badge in `--accent`. Pages load it from `public/brand/logos/logo.svg#uv`, 36px high in the menu and footer, so it follows light and dark. The arrow alone is the browser icon and profile picture. The business name in text is "Upward Ventures"; the address stays upwardvx.com.
+Two stacked words in `text`, arrow badge in `accent`, from `public/brand/logos/logo.svg#uv`, 36px high. The arrow alone is the browser icon and profile picture. In text it's "Upward Ventures"; the address is upwardvx.com.
 
-## Shape and layout
-- Corners: 7px buttons, 12px cards, 18px demo panels.
-- Sections are split by a hairline, 68px of space each side.
-- Services are four plain rows: name, what it does, one line, arrow. No pictures; each row opens that service's own page.
-- Tools: two rows of six-sided shapes, grey until hovered, then the brand's color. On touch screens they light up in turn. Logos live in one file, `public/brand/tools.svg`. The section says "works with", never "partner" or "client".
-- Boxes only where things are compared (prices). Steps, questions and lists use rules, not boxes.
-- The one big object on each page is the demo: a chat on home, a tabbed panel on the demo pages (what came in, what it did, what's left for you).
+## Pages
+- **Scrolling: every page scrolls down, the normal way.** Sidd decided this on 26 December 2026 after trying an upward version. No page takes over the wheel, snaps, or scrolls sideways as a whole. "Upward" lives in the logo, the arrows and home's closing line.
+- **Home:** opening with a chat sample, tools, services, how it works, pricing, questions, closing. Services are a line of four boxes; pointing at one opens it, and on phones, tablets and with reduced motion all four are open. Tools are two rows of six-sided shapes, grey until pointed at, named above the top row and below the bottom row. The section says "works with", never "partner" or "client". The closing is "We've reached cruising altitude."
+- **Service pages:** one layout for four pages. Name, one line, four facts and small print beside a small drawing; what it does beside one big sample, with the promise card overlapping it; three cards; how it works in four steps; questions; tools (Digital Presence: the free scorecard); free call; next service. About 4,000px long at 1280 and 5,500px at 375. One paragraph after the lead, 3 to 5 questions, 4 steps, 3 cards. A fact appears once. To add something, take something out. On phones the three cards slide sideways with the next one showing.
+- **About:** short, no photo.
+- **Demo pages:** one tabbed panel each: what came in, what it did, what's left for you.
+- Space between sections: about 100px on home and service pages, 68px on demos, 52 to 64px on phones.
+
+## Drawings
+2px outlines, flat fills from the color variables, one round check badge. They draw themselves once when seen and again when pointed at. No photos, stock pictures, gradients over text or generated art.
 
 ## Motion
-The demo's steps appear in order, once, on load or when a tab is picked. On home, the two rows of tool logos drift slowly in opposite directions and stop when hovered. Nothing moves on scroll. Under `prefers-reduced-motion`, or without JavaScript, everything is simply there.
+Once each, small, and always upward: headline letters rise near the pointer, headings come up from their own line, marks and drawings draw themselves, dots light up around the mouse. Tool logos drift slowly and stop when pointed at. With reduced motion or without JavaScript everything is simply there.
 
-## The ask
-"Book a free call" is the one main button. The free report opens an email.
+## Words
+- Write what the reader gets, in plain English. Refine, don't overhaul. No over-explaining, and no line that gives the customer homework.
+- The offer is wider than AI. Name AI only where it does something specific.
+- Not used: busywork, office work, chores, hand off, evenings back, chasing, quote, invoice, paperwork, agent. Say "estimate". No em dashes.
+- Every sample is labelled made up. No client claims, results or testimonials until they're real.
+- "Book a free call" is the one main ask. "Get a free scorecard" is the second, smaller one and goes to `/digital-presence/#scorecard`.
+
+## Promises and prices
+`/terms/` is the full version; `scripts/check-prices.js` holds the prices.
+- Built for you from $2,000. Ongoing care $500 a month, optional, stop any month, up to three builds. AI Strategy and Training from $1,000 a month.
+- Working within 30 days, or your money back. Fixes are free for the first 30 days after launch.
+- Care: a reply within one business day, and a short monthly note of what was checked, fixed and changed.
+- Every AI assistant says it's an AI, keeps the same phone number, sends the owner the details of every conversation, and lets a caller ask for a person. If nobody is free, it takes a message. Never say a person is always available.
+- The free scorecard arrives within 3 business days.
+
+## Ruled out
+Tried or rejected by Sidd, so don't bring them back: scrolling upward or section by section, thin underlines and circles, serif fonts, cream or yellowish backgrounds, yellow or lime, navy with coral, purple-leaning blue, big pictures with text under them, before and after cards, scattered logos, plain service rows, "pick your trade" tabs, a photo or long story about Sidd, "for you / not for you" lists, live weather.

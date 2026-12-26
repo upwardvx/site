@@ -1,9 +1,9 @@
 # upwardvx.com — CLAUDE.md
 
-Static site, no framework and no build. `public/index.html` is the home page. `public/plumbing/`, `public/accounting/` and `public/agencies/` are demo pages Sidd sends to people directly: noindex, not in the sitemap, not linked from home or from each other. `public/terms/` and `public/privacy/` are linked in every footer. All pages share `public/site.css`, `public/site.js` and one self-hosted font. Deployed to Render as a static site via `render.yaml`. Each page must read fully without JavaScript.
+Static site, no framework and no build. `public/index.html` is the home page. `public/plumbing/`, `public/accounting/` and `public/agencies/` are demo pages: noindex and not in the sitemap, but linked from the Examples menu, where they’re labelled as made-up businesses. `public/digital-presence/`, `public/workflow-automation/`, `public/ai-assistants/` and `public/ai-strategy-training/` are the four service pages: same layout, in the sitemap, linked from the boxes on home. `public/about/` is the About page. `public/terms/` and `public/privacy/` are linked in every footer. All pages share `public/site.css`, `public/site.js` and one self-hosted font. Deployed to Render as a static site via `render.yaml`. Each page must read fully without JavaScript.
 
 ## Rules
-- Read DESIGN.md before any visual change. Don't add colors, fonts or sections without approval.
+- DESIGN.md is the locked style. Read it before any visual change. Changing a color, font, accent, layout, motion or how a page scrolls needs Sidd's yes first, then an update to DESIGN.md in the same change. Run `node scripts/check-design.js`.
 - Copy is reader-based and owner-facing. Proof is past tense or a labelled sample — no client claims until real clients exist.
 - Never name the current employer on the page.
 - Never mention that the practice is run alongside a full-time job.
@@ -14,3 +14,7 @@ Static site, no framework and no build. `public/index.html` is the home page. `p
 - `/accounting` says no real taxpayer data is used; don't add copy that implies real client tax data goes anywhere (IRC §7216 consent is an open question for real clients).
 - `/terms` is the full version of every promise. If a price, the guarantee or a payment rule changes on a page, change it there too.
 - Prices are typed by hand on every page; `scripts/check-prices.js` holds the one list. Change a price there first, then on every page, and run `node scripts/check-prices.js`.
+- Home has its own `home.css` and `home.js`; both only add to a page that already works. Every page scrolls down normally. The menu is copied by hand into home, About and the four service pages: change it on all six.
+- About says Sidd personally does every call, plan, build and test, with no photo. Don’t add facts about Sidd without asking.
+- The $500 care promises (reply within one business day, a short monthly note) and the four AI assistant promises (says it’s an AI, same phone number, details of every conversation, a caller can ask for a person and it takes a message if nobody is free) are Sidd’s decisions. Use the same words everywhere and never say a person is always available.
+- The four service pages share `service.css` and `service.js`, plus the menu and accents in `accents.css` and `accents.js`. A layout change goes on all four. `/digital-presence/#scorecard` is the only full explanation of the free scorecard.
