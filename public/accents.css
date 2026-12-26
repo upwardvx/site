@@ -1,7 +1,7 @@
 /* Copied from climb/extra.css (the source). Load after site.css. */
 .pen{--ink:var(--mark);position:relative;display:inline-block;white-space:nowrap}
 .pen.u{background:linear-gradient(var(--ink),var(--ink)) 0 88%/100% 36% no-repeat;padding:0 .06em;margin:0 -.06em}
-.end .pen,.cl .pen{--ink:#0062E0}
+.end .pen,.cl .pen{--ink:#0A6B47}
 .nw{white-space:nowrap}
 h1,h2{position:relative;z-index:0}
 .js .pen.u{background-size:0 36%}.js .pen.u.drawn{background-size:100% 36%;transition:background-size .75s .35s cubic-bezier(.5,.1,.2,1)}
