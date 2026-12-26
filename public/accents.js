@@ -28,5 +28,6 @@
   /* menus close on a click elsewhere, a pick, or Escape */
   var dds=[].slice.call(document.querySelectorAll('.dd'));
   document.addEventListener('click',function(e){dds.forEach(function(m){if(m.open&&(!m.contains(e.target)||e.target.closest('a')))m.open=false})});
+  dds.forEach(function(m){m.addEventListener('focusout',function(e){if(e.relatedTarget&&!m.contains(e.relatedTarget))m.open=false})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')dds.forEach(function(m){if(m.open){m.open=false;m.querySelector('summary').focus()}})});
 })();

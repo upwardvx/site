@@ -2,6 +2,8 @@
 
 This is the locked style of upwardvx.com, written from what is built. **Any change to it needs Sidd's yes first**: colors, type, accents, buttons, cards, menu, motion, scrolling, or a new section. Fixing a mistake or adding words in the existing style doesn't. `node scripts/check-design.js` fails if a color, font or thin accent outside this file appears.
 
+**Still being decided by Sidd (26 December 2026):** the pricing section, including training and where time saved is mentioned; the dots around the mouse; and the Los Angeles time and weather. Treat what this file says about those as temporary.
+
 White, plain and quick to read. One modern sans, big medium-weight headings, plenty of room, thin rules, one blue. The drawings and the thick blue marker are what make it ours.
 
 ## Color
@@ -46,7 +48,7 @@ One style, always thick, always behind the words, drawn once when first seen.
 - Never a thin line under or around words. Ordinary links keep a normal underline.
 
 ## Buttons and cards
-- Buttons are pills. The main one carries the logo's arrow in a circle; pointed at, the arrow leaves up and to the right.
+- Buttons are pills. The main one is 52px high and carries the logo's arrow in a 38px circle, on every page; the small one in the menu is plain. Pointed at, the arrow leaves up and to the right.
 - Cards and closing panels have 14px corners, demo panels 18px. Prices, steps, questions and lists use rules, not boxes.
 - One big blue shape a page at most.
 

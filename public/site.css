@@ -23,6 +23,9 @@ header .w{display:flex;align-items:center;justify-content:space-between;height:6
 .brand,.fb{line-height:0}.logo{display:block;width:124px;height:36px}.fb{flex-basis:100%;margin-bottom:6px}
 nav{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:500}nav a:not(.btn):hover{color:var(--accent)}
 nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+/* the logo's arrow on the main button leaves up and to the right */
+.btn:has(.go){min-height:52px;padding:0 7px 0 24px;gap:14px}.go{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--on);color:var(--accent);overflow:hidden;flex:none}.end .go{background:#0062E0;color:#fff}.go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.btn:hover .go svg,.btn:focus-visible .go svg{animation:goup .36s cubic-bezier(.2,.7,.2,1)}@keyframes goup{49%{transform:translate(20px,-20px)}50%{transform:translate(-20px,20px)}}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:64px;align-items:center;padding-top:72px;padding-bottom:80px}
 .mark{background:linear-gradient(var(--mark),var(--mark)) 0 88%/100% 38% no-repeat;padding:0 .06em;margin:0 -.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .lede{font-size:19px;line-height:1.55;color:var(--muted);margin-top:22px;max-width:520px}
@@ -114,3 +117,5 @@ section.x .w{padding-top:52px;padding-bottom:52px}section.x .w::before{margin-to
 @media (max-width:760px){.th{padding-top:44px;padding-bottom:32px}.js .tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{padding:13px 14px;border-bottom:1px solid var(--line)}.tabs button:nth-child(2n){border-right:0}.tabs button:nth-child(n+3){border-bottom:0}.pane{padding:20px 16px}.ph h3{font-size:20px}.lab-w{padding-bottom:52px}.doc{padding-top:44px}.doc h1{font-size:36px}.legal nav a:not(.btn){display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .tabs button,.do b,.kv dd,li,summary,.rows span,main b,.row span{text-wrap:balance}.doc li{text-wrap:pretty}
+/* paper: everything shown, nothing waiting to be scrolled to */
+@media print{header{position:static!important}.js .pane[hidden]{display:block!important}.js .tabs{display:none}.js .up1,.js .up1>span,.js.calm-off #how .st{clip-path:none!important;transform:none!important}.js .pen.u{background-size:100% 36%!important}.js .pen path{opacity:1!important;stroke-dashoffset:0!important}.lamp,.tip{display:none!important}}

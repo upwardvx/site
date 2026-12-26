@@ -39,9 +39,6 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
     document.querySelectorAll('main h2').forEach(function(x){var s=document.createElement('span');while(x.firstChild)s.appendChild(x.firstChild);x.appendChild(s);x.classList.add('up1');io.observe(x)});
   }
-
-  /* 3. arrow on the main buttons */
-  document.querySelectorAll('main .btn[href*="calendar"]').forEach(function(b){var s=document.createElement('span');s.className='go';s.innerHTML=arrow;b.appendChild(s)});
 })();
 /* Home: the line of service boxes. On computers one box is open at a time; everywhere else all four are open and nothing here is needed. */
 (function(){
@@ -85,5 +82,6 @@
   /* menus close on a click elsewhere, a pick, or Escape */
   var dds=[].slice.call(document.querySelectorAll('.dd'));
   document.addEventListener('click',function(e){dds.forEach(function(m){if(m.open&&(!m.contains(e.target)||e.target.closest('a')))m.open=false})});
+  dds.forEach(function(m){m.addEventListener('focusout',function(e){if(e.relatedTarget&&!m.contains(e.relatedTarget))m.open=false})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')dds.forEach(function(m){if(m.open){m.open=false;m.querySelector('summary').focus()}})});
 })();
