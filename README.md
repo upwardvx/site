@@ -1,6 +1,6 @@
 # upwardvx.com
 
-The static site for Upward Ventures: no build step and no dependencies. `public/index.html` is the home page; `public/plumbing/`, `public/accounting/` and `public/agencies/` are demo pages that are sent out directly; `public/terms/` and `public/privacy/` sit in the footer. Styles, script and font are shared: `public/site.css`, `public/site.js`, `public/fonts/`.
+The static site for UpwardVX: no build step and no dependencies. `public/index.html` is the home page; `public/plumbing/`, `public/accounting/` and `public/agencies/` are demo pages that are sent out directly; `public/terms/` and `public/privacy/` sit in the footer. Styles, script and font are shared: `public/site.css`, `public/site.js`, `public/fonts/`.
 
 ## Run locally
 
