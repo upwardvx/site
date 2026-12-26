@@ -26,6 +26,16 @@
     });
   });
 
+  /* pieces that play once, when they come into view */
+  var plays=[].slice.call(document.querySelectorAll('[data-play]'));
+  if(!('IntersectionObserver' in window))plays.forEach(function(p){p.classList.add('play')});
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('play');io.unobserve(e.target)}
+    })},{threshold:.4});
+    plays.forEach(function(p){io.observe(p)});
+  }
+
   /* demo tabs: without this script every example shows, one after another */
   document.querySelectorAll('.lab').forEach(function(lab){
     var tabs=[].slice.call(lab.querySelectorAll('.tabs button')),panes=[].slice.call(lab.querySelectorAll('.pane'));
