@@ -1,0 +1,25 @@
+# Puts the Los Angeles temperature in weather.json on the "weather" branch. Render serves it at upwardvx.com/weather.json
+# (render.yaml), so a visitor's browser never contacts anyone else. That branch holds one commit and never deploys.
+name: weather
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: weather
+jobs:
+  weather:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - run: node scripts/weather.js "$RUNNER_TEMP/weather.json"
+      - run: |
+          git checkout --orphan weather-new
+          git rm -rfq .
+          cp "$RUNNER_TEMP/weather.json" weather.json
+          git add weather.json
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Los Angeles temperature"
+          git push -fq origin HEAD:weather

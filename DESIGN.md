@@ -2,7 +2,7 @@
 
 This is the locked style of upwardvx.com, written from what is built. **Any change to it needs Sidd's yes first**: colors, type, accents, buttons, cards, menu, motion, scrolling, or a new section. Fixing a mistake or adding words in the existing style doesn't. `node scripts/check-design.js` fails if a color, font or thin accent outside this file appears.
 
-**Still being decided by Sidd (26 December 2026):** the pricing section, including training and where time saved is mentioned; the dots around the mouse; and the Los Angeles time and weather. Treat what this file says about those as temporary.
+**Still being decided by Sidd (26 December 2026):** the pricing section, including training and where time saved is mentioned. Treat what this file says about it as temporary.
 
 White, plain and quick to read. One modern sans, big medium-weight headings, plenty of room, thin rules, one blue. The drawings and the thick blue marker are what make it ours.
 
@@ -52,7 +52,9 @@ One style, always thick, always an underline behind the words, drawn once when f
 - One big blue shape a page at most.
 
 ## Menu
-Services, How it works, Pricing, Examples, About, FAQ, the light and dark switch, then Book a free call. Under 980px it's one menu button. The same menu and footer are on every page, demos and legal pages included, copied by hand: change them everywhere.
+Services, How it works, Pricing, Examples, About, FAQ, the light and dark switch, then Book a free call. Under 980px it's one menu button. Right of the logo, from 1140px wide: a sun or moon, Los Angeles and its time, and the temperature. Under 980px it's the last line in the menu button. The temperature comes from `/weather.json` on our own address (`.github/workflows/weather.yml` and `scripts/weather.js` write it, `render.yaml` serves it); a visitor's browser never contacts a weather company. Older than two hours or missing, the time stands alone. Never type in a number.
+
+The same menu and footer are on every page, demos and legal pages included, copied by hand: change them everywhere.
 
 ## Logo
 Two stacked words in `text`, arrow badge in `accent`, from `public/brand/logos/logo.svg#uv`, 36px high. The arrow alone is the browser icon and profile picture. In text it's "Upward Ventures"; the address is upwardvx.com.
@@ -69,7 +71,7 @@ Two stacked words in `text`, arrow badge in `accent`, from `public/brand/logos/l
 2px outlines, flat fills from the color variables, one round check badge. They draw themselves once when seen and again when pointed at. No photos, stock pictures, gradients over text or generated art.
 
 ## Motion
-Once each, small, and always upward: headline letters rise near the pointer, headings come up from their own line, marks and drawings draw themselves, dots light up around the mouse. Tool logos drift slowly and stop when pointed at. With reduced motion or without JavaScript everything is simply there.
+Once each, small, and always upward: headline letters rise near the pointer, headings come up from their own line, marks and drawings draw themselves. On home, a small altimeter at the bottom right climbs from 0 to 35,000 ft as you read down and gets there with the closing panel. It sits outside the text column from 1210px wide and isn't shown below that. It is the only scroll marker. Tool logos drift slowly and stop when pointed at. With reduced motion or without JavaScript everything is simply there.
 
 ## Words
 - Write what the reader gets, in plain English. Refine, don't overhaul. No over-explaining, and no line that gives the customer homework.
@@ -87,4 +89,4 @@ Once each, small, and always upward: headline letters rise near the pointer, hea
 - The free scorecard arrives within 3 business days.
 
 ## Ruled out
-Tried or rejected by Sidd, so don't bring them back: scrolling upward or section by section, thin underlines, hand-drawn circles around words, serif fonts, cream or yellowish backgrounds, yellow or lime, navy with coral, purple-leaning blue, big pictures with text under them, before and after cards, scattered logos, plain service rows, "pick your trade" tabs, a photo or long story about Sidd, "for you / not for you" lists.
+Tried or rejected by Sidd, so don't bring them back: scrolling upward or section by section, thin underlines, hand-drawn circles around words, serif fonts, cream or yellowish backgrounds, yellow or lime, navy with coral, purple-leaning blue, big pictures with text under them, before and after cards, scattered logos, plain service rows, "pick your trade" tabs, a photo or long story about Sidd, dots around the mouse, "for you / not for you" lists.
