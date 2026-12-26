@@ -61,9 +61,6 @@
   function seen(x){x.classList.add(x.classList.contains('pen')?'drawn':'seen')}
   if(calm||!('IntersectionObserver' in window))see.forEach(seen);
   else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){seen(e.target);io.unobserve(e.target)}})},{rootMargin:'-70px 0px -6% 0px',threshold:.25});see.forEach(function(x){io.observe(x)})}
-  /* the sample happens at the visitor's own time */
-  var now=new Date(),h=now.getHours(),head=$('#sample .top b'),sub=$('#sample .top span');
-  if(head){head.textContent='A customer texts at '+now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/\s/,'\u00a0');sub.textContent=h>=18||h<7?'You’re off the\u00a0clock':'You’re with a\u00a0customer';if(h<7)document.querySelectorAll('#sample .b').forEach(function(b){b.textContent=b.textContent.replace('booked for tomorrow','booked for today')})}
   /* Los Angeles time in the menu. The temperature comes from our own small file and only shows while it's under two hours old */
   var lt=document.querySelectorAll('.lt,.ltm'),air=null,fm=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit',hourCycle:'h23'}),
     SUN='<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.7 1.7M17.3 17.3 19 19M5 19l1.7-1.7M17.3 6.7 19 5"/>',MOON='<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>';
@@ -71,11 +68,6 @@
     lt.forEach(function(e){e.querySelector('.tm').textContent=((p[0]%12)||12)+':'+p[1]+'\u00a0'+(m<720?'AM':'PM');e.querySelector('.dg').textContent=ok?', '+air.f+'°':'';var s=e.querySelector('svg');if(s)s.innerHTML=m>=390&&m<1020?SUN:MOON;e.hidden=false})}
   if(lt.length){tell();setInterval(tell,15000);
     if(window.fetch&&/^https?:$/.test(location.protocol))fetch('/weather.json').then(function(r){return r.ok?r.json():null}).then(function(w){if(w&&typeof w.f==='number'&&w.f>-20&&w.f<135){air=w;tell()}}).catch(function(){})}
-  /* altimeter: the ground at the top, 35,000 feet when the closing panel is on screen */
-  var al=$('.alt'),en=$('.end'),cur=0,run=0;
-  if(al&&en){var ft=$('footer'),num=al.querySelector('b'),climb=function(){al.classList.toggle('gone',!!ft&&ft.getBoundingClientRect().top<innerHeight-10);var r=en.getBoundingClientRect(),full=r.top+scrollY+Math.min(r.height,innerHeight*.8)-innerHeight,g=35000*Math.max(0,Math.min(1,scrollY/Math.max(full,1)));
-      cur=calm?g:cur+(g-cur)*.12;if(Math.abs(g-cur)<8)cur=g;num.textContent=(Math.round(cur/50)*50).toLocaleString('en-US');run=cur!==g?requestAnimationFrame(climb):0},
-      go=function(){if(!run)run=requestAnimationFrame(climb)};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);go()}
   /* the plane window: the sky by Los Angeles time, and a shade that works the menu's light and dark button */
   var win=$('.win'),sh=$('.shade'),sb=$('.shade button'),th=$('#theme');
   /* minute of the day: sky top, sky bottom, cloud brightness, color, stars, sun glow, night tint */
