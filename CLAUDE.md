@@ -14,7 +14,7 @@ Static site, no framework and no build. `public/index.html` is the home page. `p
 - `/accounting` says no real taxpayer data is used; don't add copy that implies real client tax data goes anywhere (IRC §7216 consent is an open question for real clients).
 - `/terms` is the full version of every promise. If a price, the guarantee or a payment rule changes on a page, change it there too.
 - Prices are typed by hand on every page; `scripts/check-prices.js` holds the one list. Change a price there first, then on every page, and run `node scripts/check-prices.js`.
-- Home has its own `home.css` and `home.js`; both only add to a page that already works. Every page scrolls down normally. The menu is copied by hand into home, About and the four service pages: change it on all six.
+- Home has its own `home.css` and `home.js`; both only add to a page that already works. Every page scrolls down normally. The menu and the footer are copied by hand into every page, demos, terms, privacy and 404 included: change them on all of them.
 - About says Sidd personally does every call, plan, build and test, with no photo. Don’t add facts about Sidd without asking.
 - The $500 care promises (reply within one business day, a short monthly note) and the four AI assistant promises (says it’s an AI, same phone number, details of every conversation, a caller can ask for a person and it takes a message if nobody is free) are Sidd’s decisions. Use the same words everywhere and never say a person is always available.
 - The four service pages share `service.css` and `service.js`, plus the menu and accents in `accents.css` and `accents.js`. A layout change goes on all four. `/digital-presence/#scorecard` is the only full explanation of the free scorecard.
