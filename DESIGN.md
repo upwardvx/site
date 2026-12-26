@@ -114,10 +114,10 @@ Colors used only on it: `#DCE6F1`, `#B9CDE4`, `#8FA3BA`, `#66768A`.
 - **Get a free audit, Get my free audit (home):** both go to `/digital-presence/#audit`.
 - **Get my free audit (on the pass):** checks the three boxes, sends them, and says the audit arrives within 3 business days.
 - **Email links:** open an empty email to siddharth@upwardvx.com.
-- **See what I build:** goes to the services on home. **See what you get:** goes to that service's page.
+- **See what I build:** goes to the services on home. **See Digital Presence, See Workflow Automation, See AI Assistants, See AI Consulting:** each goes to that service's page.
 - **Approve (chat samples):** changes the sample only. Nothing is sent.
 - **Window shade and the sun or moon button:** both switch light and dark.
-- **Link names:** "How it works" only ever means the steps from first call to live. "See what you get" opens a service page. "See a ... example" or "See a sample" opens something made up to look at.
+- **Link names:** "How it works" only ever means the steps from first call to live. A link to a service page names the service ("See AI Assistants"), and the same label never opens two different pages. "See a ... example" or "See a sample" opens something made up to look at.
 
 ## Promises and prices
 `/terms/` is the full version; `scripts/check-prices.js` holds the prices.
