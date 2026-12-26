@@ -4,7 +4,12 @@
   /* light and dark */
   var btn=document.getElementById('theme'),mq=matchMedia('(prefers-color-scheme: dark)');
   function now(){return root.getAttribute('data-theme')||(mq.matches?'dark':'light')}
-  function label(){btn.textContent=now()==='dark'?'Light mode':'Dark mode'}
+  var SUN='<circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M5 19l1.700-1.700M17.300 6.700 19 5"/>',MOON='<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/>';
+  function label(){
+    var dark=now()==='dark',say=dark?'Light mode':'Dark mode';
+    if(!btn.closest('header')){btn.textContent=say;return}
+    btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(dark?SUN:MOON)+'</svg>';btn.title=say;btn.setAttribute('aria-label',say);
+  }
   if(btn){
     btn.hidden=false;label();mq.addEventListener('change',label);
     btn.addEventListener('click',function(){

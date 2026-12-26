@@ -1,0 +1,7 @@
+/* about page only. Loads after site.css and accents.css */
+.about{background:var(--bg);min-height:calc(100vh - 65px)}
+.about .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 72px;padding-top:64px;padding-bottom:48px}.about h1{font-size:60px;text-wrap:balance}.sig{margin-top:34px;font-weight:600;font-size:18px}.sig span{font-weight:400;font-size:16px;color:var(--muted)}
+.about .say p{font-size:18px;line-height:1.55;color:var(--muted);margin-top:16px}.about .say p.big{font-size:23px;line-height:1.42;color:var(--text);margin-top:8px}.about h2{font-size:23px;letter-spacing:-.015em;border-top:1px solid var(--line);margin-top:30px;padding-top:26px}.about h2+p{margin-top:8px!important}
+@media (max-width:760px){.about .w{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:44px;padding-bottom:60px}.about h1{font-size:42px}.sig{margin-top:20px}.about .say p.big{font-size:20px}}
+.about .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.about .acts .sc{padding:4px 0}
+@media (min-width:761px) and (max-width:979px){.about h1{font-size:44px}.about .w{gap:40px}}
