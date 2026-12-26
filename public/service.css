@@ -63,3 +63,11 @@
 /* no line ends on a single word */
 .sp li,.sp summary,.sp h3,.sp dd{text-wrap:balance}.sp p{text-wrap:pretty}
 @media(max-width:385px){.sp h1{font-size:44px!important}}
+/* phones: button label and arrow sit together in the middle, like home */
+@media(max-width:860px){.sp .ac .pb{justify-content:center;gap:14px}}
+/* phones: corner arrow stays whole and clear of the small print */
+@media(max-width:860px){.cl>svg.big{width:96px;height:96px;right:14px;bottom:14px}.cl .sg{max-width:calc(100% - 104px);min-height:60px}}
+.sm b.k{margin:0}
+@media print{.js .wt>svg{visibility:visible!important}.dr *{animation:none!important}.js .cl .arr{transform:none!important}.md{overflow:visible!important;flex-wrap:wrap}}
+/* between phone and laptop: the first two drawings don't fill the whole screen */
+@media(min-width:600px) and (max-width:860px){.sp .hd .sk{width:100%;max-width:524px;margin-inline:auto}.ab .scene{width:100%;max-width:400px;margin-inline:auto}}
