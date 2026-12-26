@@ -9,3 +9,5 @@ header [aria-current],.dd:not(.mm):has([aria-current])>summary{color:var(--accen
 @media (max-width:860px){.ft.w{grid-template-columns:repeat(3,minmax(0,1fr))}.ft .fb{grid-column:1/-1}.ft .fb p{max-width:none}}
 @media (max-width:760px){.ft.w{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;padding-top:40px}.ft .fb{grid-column:1/-1}.ft .fb p{margin-top:0;max-width:none}.ft .fb .logo+p{margin:14px 0 4px}.ft nav a:not(.btn){display:inline-flex}.ft li a{padding:0}.ft h2{margin-bottom:2px}}
 .rt{rotate:-90deg}
+/* short pages: the footer sits at the bottom of the window */
+body.legal{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body.legal main{flex:1 0 auto}

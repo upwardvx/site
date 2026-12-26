@@ -4,27 +4,27 @@ This is the locked style of upwardvx.com, written from what is built. **Any chan
 
 **Still being decided by Sidd (26 December 2026):** the wording inside the pricing boxes. When in doubt, choose the simpler version.
 
-White, plain and quick to read. One modern sans, big medium-weight headings, plenty of room, thin rules, one blue. The drawings and the thick blue marker are what make it ours.
+White, plain and quick to read. One modern sans, big medium-weight headings, plenty of room, thin rules, one deep green. The drawings and the thick green marker are what make it ours.
 
 ## Color
 Variables at the top of `public/site.css`, with a light and a dark set. Pages follow the visitor's system setting; the switch in the menu overrides it. Always use the variable, never a new hex.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| bg | #FFFFFF | #0A121C | page |
-| soft | #F3F7FC | #111C2A | every other section (`.wash`), footer, picture panels |
-| card | #FFFFFF | #111C2A | cards |
-| lift | #FFFFFF | #16263A | cards on a tinted section, so they stay visible in dark |
-| text | #0A1626 | #EFF5FC | headings and body |
-| muted | #4C5B6E | #A3B3C6 | supporting text, small labels |
-| line | #D8E1EC | #26364A | borders and rules |
-| accent | #0062E0 | #5AA9FF | buttons, step line, ticks |
-| hover | #004FB8 | #7CBBFF | accent, pointed at |
-| mark | #C2E1FF | #0B4A94 | the thick marker, picture panels |
-| in / out | #EBF1F8 / #0A1626 | #1B2A3D / #12467F | chat bubbles |
-| panel | #0A1626 | #16263A | closing panels, home's promise band and home's dark section (`.night`), text on them #FFFFFF and #B3C0D0 |
+| bg | #FFFFFF | #141414 | page |
+| soft | #F4F7F5 | #1E1E1E | every other section (`.wash`), footer, picture panels |
+| card | #FFFFFF | #1E1E1E | cards |
+| lift | #FFFFFF | #272727 | cards on a tinted section, so they stay visible in dark |
+| text | #111412 | #F3F3F3 | headings and body |
+| muted | #525B56 | #B0B0B0 | supporting text, small labels |
+| line | #DCE2DE | #353535 | borders and rules |
+| accent | #0A6B47 | #4AC78F | buttons, step line, ticks |
+| hover | #07543A | #6CD6A7 | accent, pointed at |
+| mark | #BDEBD2 | #0E8354 | the thick marker, picture panels |
+| in / out | #EDF2EF / #111412 | #2A2A2A / #3D3D3D | chat bubbles |
+| panel | #111412 | #272727 | closing panels, home's promise band and home's dark section (`.night`), text on them #FFFFFF and #BDBDBD |
 
-Service boxes on home, left to right: light #DCEBFF, #9CCAFF, #0062E0, #0A1626; dark #12263F, #0B3D80, #0062E0, #8CC4FF. White buttons on dark panels turn #E4E9F5 when pointed at. Tool logos show their own brand color only when pointed at.
+Text and arrows on the bright green in dark mode are #0A0A0A. Service boxes on home, left to right: light #DDF3E7, #97D9B8, #0A6B47, #111412; dark #292929, #404040, #0A6B47, #E8E8E8. White buttons on dark panels turn #E8ECE9 when pointed at. Tool logos show their own brand color only when pointed at.
 
 ## Type
 Hanken Grotesk, self-hosted in `public/fonts/`. Nothing else, and never a serif.
@@ -43,14 +43,14 @@ Prices and step numbers are weight 700. No line may end on a single word: headin
 
 ## Accents
 One style, always thick, always an underline behind the words, drawn once when first seen.
-- Underline: a solid band in `mark` over the bottom third of the letters. On dark panels it is #0062E0. One per heading at most, on the words that matter.
+- Underline: a solid band in `mark` over the bottom third of the letters. On dark panels it is #0A6B47. One per heading at most, on the words that matter.
 - Step line: 6px accent on computers, 4px on phones.
 - Never a thin line under or around words. Ordinary links keep a normal underline.
 
 ## Buttons and cards
 - Buttons are pills. The main one is 52px high and carries the logo's arrow in a 38px circle, on every page; the small one in the menu is plain. Pointed at, the arrow leaves up and to the right.
 - Cards and closing panels have 14px corners, demo panels 18px. Steps, questions and lists use rules, not boxes. Home's three prices are boxes.
-- One big blue shape a page at most.
+- One big green shape a page at most.
 
 ## Menu
 Services (opens the four service pages, each with one line), How it works, Pricing, Examples (the three demos and the sample free audit, marked made up), About, the light and dark switch, then Book a free call. One opens at a time and Escape closes it. The page you're on is marked in `accent`. FAQ is in the phone menu and the footer only. Under 980px it's one menu button. Right of the logo, from 1140px wide: a sun or moon, Los Angeles and its time, and the temperature. Under 980px it's the last line in the menu button. The temperature comes from `/weather.json` on our own address (`.github/workflows/weather.yml` and `scripts/weather.js` write it, `render.yaml` serves it); a visitor's browser never contacts a weather company. Older than two hours or missing, the time stands alone. Never type in a number.
@@ -109,11 +109,11 @@ Once each, small, and always upward: headline letters rise near the pointer, hea
 
 ## The plane window
 Home's closing only, and it's the last plane touch on the site: no other window, ticket or airline picture. The one exception is the boarding pass below. The line and "Book a free call" stay clearer than the window. The sky follows Los Angeles time in light and dark. The shade is a second handle on the menu's light and dark button, so both always agree; dark leaves the shade a third down so the sky still shows. Clouds stand still with reduced motion, and without JavaScript it's a plain daytime sky with no shade. On phones it sits under the button, 220px wide. The clouds picture is ours, made by a script.
-Colors used only inside this picture: `#EDF2F8`, `#DDE6F0`, `#8FC7FF`, `#D3DDE9`, `#E9EFF6`, `#2563C4`, `#DCE4ED`, `#F6F9FC`, `#F2F6FA`, `#D5DEE9`, `#B9C6D5`, `#1A2A3F`, `#101C2B`, `#0B1522`, `#33475F`, `#152335`, `#24364B`, `#22344A`, `#344A64`, `#31465F`, `#1D2E42`, `#040C1B`, `#143A72`, `#081630`, `#1D4A86`, `#1B4F96`, `#9CC8F5`, `#1F7BE8`, `#BFE0FF`, `#0A66DA`, `#B5DAFF`, `#134F9F`, `#0A2A5C`, `#4E8FD6`, `#061227`, `#163F7C`.
+Colors used only inside this picture: `#383838`, `#474747`, `#0062E0`, `#C2E1FF`, `#F1F1F1`, `#E5E5E5`, `#8FC7FF`, `#DCDCDC`, `#EEEEEE`, `#2563C4`, `#E3E3E3`, `#F9F9F9`, `#F5F5F5`, `#DDDDDD`, `#C4C4C4`, `#282828`, `#1B1B1B`, `#141414`, `#444444`, `#212121`, `#343434`, `#323232`, `#474747`, `#434343`, `#2C2C2C`, `#040C1B`, `#143A72`, `#081630`, `#1D4A86`, `#1B4F96`, `#9CC8F5`, `#1F7BE8`, `#BFE0FF`, `#0A66DA`, `#B5DAFF`, `#134F9F`, `#0A2A5C`, `#4E8FD6`, `#061227`, `#163F7C`.
 
 ## The boarding pass
 The free audit form on `/digital-presence/#audit`, on the page and never a popup, never on home. It really sends (Sidd, 26 December 2026). It stays light in dark mode, like paper. It sits straight, never tilted. The barcode shows faintly from the start and darkens as the boxes are filled. It asks for a business name, a website (or town and state), and an email, and sends them to siddharth@upwardvx.com through Web3Forms. The logo sits across the top. When the service confirms, the boxes turn into a receipt: a check badge lands once, "Got it. I'll get started.", their own details, and a small link to the free call. Until then it says only "Sending"; if it fails, it says so and shows the email address. The visitor gets no automatic email. A hidden extra box catches spam, with no puzzle. In the private preview it says "Sample, nothing is sent." Without JavaScript a plain email link shows instead. A link beside it opens `/sample-audit/`, the full report for a made-up plumber in the same style.
-Colors used only on it: `#DCE6F1`, `#B9CDE4`, `#8FA3BA`, `#66768A`.
+Colors used only on it: `#E5E5E5`, `#CACACA`, `#A0A0A0`, `#6B706D`.
 
 ## What each button does
 - **Book a free call:** opens Sidd's Google Calendar in a new tab, on every page. It never opens the form.
