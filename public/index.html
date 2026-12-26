@@ -1,578 +1,105 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script>document.documentElement.classList.add("js");if(matchMedia("(min-width:1000px) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches)document.documentElement.classList.add("mo")</script>
-<title>Hand off the busywork. Keep the good work · Upward Ventures</title>
-<meta name="description" content="AI agents and automations for service businesses: quote follow-ups, unpaid-invoice reminders and missing-document requests, drafted inside the tools you already use. Nothing is sent until you approve it. $1,500 to set up.">
-<meta property="og:title" content="Hand off the busywork. Keep the good work.">
-<meta property="og:description" content="I set up AI in the tools you already use to handle the repeat work. You OK every message before a customer sees it.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UpwardVX: websites, automations and AI assistants for owner-run businesses</title>
+<meta name="description" content="I set up your website and Google profile so customers find you. Then I build the automations and AI assistants that answer them and keep each job moving in the tools you already use.">
+<link rel="canonical" href="https://upwardvx.com/">
+<meta property="og:title" content="Make your business easier to find and easier to run">
+<meta property="og:description" content="I set up your website and Google profile so customers find you. Then I build the automations and AI assistants that answer them and keep each job moving in the tools you already use.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://upwardvx.com/">
-<meta name="theme-color" content="#EADFCC">
-<link rel="canonical" href="https://upwardvx.com/">
-<meta property="og:image" content="https://upwardvx.com/brand/og.png">
+<meta property="og:site_name" content="UpwardVX">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://upwardvx.com/brand/og-2026.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Upward Ventures: hand off the busywork, keep the good work.">
-<meta property="og:site_name" content="Upward Ventures">
-<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="UpwardVX: make your business easier to find and easier to run.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C111D" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/brand/icons/black.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Upward Ventures","url":"https://upwardvx.com/","logo":"https://upwardvx.com/brand/icons/apple-touch-icon.png","image":"https://upwardvx.com/brand/og.png","description":"Takes one recurring job only the owner seems able to do and sets it up to run in the tools the business already uses.","email":"siddharth@upwardvx.com","areaServed":{"@type":"Country","name":"United States"},"address":{"@type":"PostalAddress","addressLocality":"Los Angeles","addressRegion":"CA","addressCountry":"US"},"founder":{"@type":"Person","name":"Siddharth Shah","url":"https://siddharthshah.me/","sameAs":["https://www.linkedin.com/in/iamsiddharthshah"]}}
-</script>
-<style>
-/* Home v3: look G with tone bands. Tokens and rules from DESIGN.md */
-:root{
- --paper:#EADFCC;--deep:#DED0B5;--slip:#FBF6EC;--ink:#1E3A2F;--muted:#4A4636;--hair:#C4B293;--hair-deep:#A8946F;
- --red:#A8431F;--red-light:#E3936A;--cream:#F7F0E3;--cream-muted:#CBD6CC;
- --display:"Bricolage Grotesque","Bricolage Fallback",Arial,sans-serif;--body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
- --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;--s9:112px;
- --max:1180px;
- --lift:cubic-bezier(.2,.8,.2,1);--strike:cubic-bezier(.7,0,.9,.5);--settle:cubic-bezier(.2,.9,.2,1);--feed:cubic-bezier(.6,0,.2,1)
-}
-@font-face{font-family:"Bricolage Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:700 800;size-adjust:91%}
-@font-face{font-family:"Bricolage Fallback";src:local("Arial"),local("ArialMT");font-weight:400 600;size-adjust:91%}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-underline-offset:3px}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.nw{white-space:nowrap}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-/* bands and grid */
-.band{background:var(--paper)}.band.deep{background:var(--deep)}.band.forest{background:var(--ink);color:var(--cream)}
-.row{max-width:var(--max);margin:0 auto;padding:var(--s9) var(--s5)}
-.rail{margin-bottom:var(--s4)}
-.rail .lab{display:inline-block;border-top:2px solid var(--ink);padding-top:var(--s2)}
-.forest .rail .lab{border-top-color:var(--cream-muted)}
-.lab{font:600 12.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0}
-.forest .lab{color:var(--cream-muted)}
-h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;color:inherit}
-h2{font-weight:700;font-size:44px;line-height:1.05;letter-spacing:-.025em;margin-bottom:var(--s5)}
-h3{font-weight:700;font-size:20px;line-height:1.2}
-/* the one serif accent: one word or short phrase per H1/H2, never body text */
-.forest :focus-visible{outline-color:var(--cream)}
-p{margin:0;text-wrap:pretty}
-.measure{max-width:62ch}
-.intro{margin-bottom:var(--s6)}
-.muted{color:var(--muted)}
-.cap{font-style:italic;font-size:14px;color:var(--muted)}
-/* masthead + menu */
-.mast{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--hair)}
-.mast .in{max-width:var(--max);margin:0 auto;padding:var(--s3) var(--s5);display:flex;align-items:center;gap:var(--s5)}
-.logo{height:28px;width:auto;display:block}
-.nav{display:flex;gap:var(--s5);margin-left:auto}
-.nav a,.mast .mail{font:600 12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;padding:14px 0;min-height:44px;display:inline-flex;align-items:center}
-.nav a:hover{text-decoration:underline}
-.mast .mail{border-bottom:2px solid var(--ink)}
-.menu-btn{display:none;margin-left:auto;font:600 12.5px/1 var(--mono);letter-spacing:.06em;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);min-width:72px;height:44px;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
-dialog.menu{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--paper);color:var(--ink)}
-dialog.menu::backdrop{background:rgba(30,58,47,.4)}
-.menu .top{display:flex;justify-content:space-between;align-items:center;padding:var(--s3) var(--s5);border-bottom:1px solid var(--hair)}
-.menu ul{list-style:none;margin:0;padding:0 var(--s5)}
-.menu li a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--hair);font:700 24px/1.1 var(--display);text-decoration:none}
-dialog.menu[open]{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
-.menu .top,.menu ul{flex:none}
-.menu .mfoot{flex:none;margin-top:auto;padding:var(--s5);border-top:1px solid var(--hair);background:var(--paper)}
-.menu .mfoot .btn{width:100%;justify-content:center}
-.menu .mfoot p{margin-top:var(--s3);text-align:center}
-/* buttons and links: forest, because red means it needs you */
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);font:600 17px/1 var(--body);padding:16px 24px;min-height:52px;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{text-decoration:underline;text-underline-offset:4px}
-.forest .btn{background:var(--cream);color:var(--ink)}
-.forest .btn:focus-visible{outline-color:var(--cream)}
-.txt{font:500 14px/1 var(--mono);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;padding:12px 0}
-.go{font:600 13px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--ink);padding:12px 0 6px;display:inline-block}
-.go:hover{border-bottom-width:3px}
-.cta{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center;position:relative}
-.state{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--hair-deep);padding:6px 8px;white-space:nowrap;align-self:start;flex:none}
-.state.need{color:var(--red);border-color:var(--red)}
-.state.done{color:var(--ink);border-color:var(--ink)}
-.stamp{display:inline-flex;gap:6px;align-items:center;color:var(--ink);border:2px solid var(--ink);padding:5px 10px;font:600 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;transform:rotate(-4deg);background:var(--slip)}
-.stamp svg{width:15px;height:15px}
-
-/* 1 hero: the week settles into one note */
-.hero .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:var(--s7) 56px;align-items:center;padding-top:var(--s8);padding-bottom:var(--s9)}
-.hero .kick{margin-bottom:var(--s5)}
-.hero h1{font-weight:800;font-size:clamp(52px,5.3vw,66px);line-height:1;letter-spacing:-.035em;margin-bottom:var(--s5)}
-.hero .sub{font-size:20px;line-height:1.5;max-width:40ch;margin-bottom:var(--s6)}
-.facts{font:500 13.5px/1.6 var(--mono);color:var(--muted);margin-top:var(--s4)}
-.desk{position:relative;margin:0}
-.desk-hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px var(--s3);margin-bottom:var(--s3)}
-.wk{list-style:none;margin:0;padding:0;position:relative;z-index:2}
-.wk li{display:flex;align-items:baseline;gap:12px;background:var(--slip);border:1px solid var(--ink);margin-top:-1px;padding:9px 12px;font-size:15px;line-height:1.35}
-.wk .k{font:600 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);width:92px;flex:none}
-.wk .t{flex:1;font-weight:600}
-.wk .s{display:grid;flex:none;text-align:right;font:600 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.05em}
-.wk .s>span{grid-area:1/1}
-.wk .was{color:var(--red);opacity:0}
-.wk .now{color:var(--ink)}
-.wk .now.need{color:var(--red)}
-.okc{position:relative;z-index:1;background:var(--slip);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;padding:var(--s4) var(--s5) var(--s5);margin-top:var(--s5);box-shadow:0 14px 32px rgba(30,58,47,.12)}
-.okc-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s3)}
-.okc .draft{font-size:16px;line-height:1.5;border-left:3px solid var(--hair-deep);padding-left:12px;margin-bottom:var(--s3)}
-.okc .chk{list-style:none;margin:0 0 var(--s4);padding:0;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 16px}
-.okc .chk li::before{content:"✓ ";color:var(--ink);font-weight:600}
-.okrow{display:none;gap:var(--s3);align-items:center;flex-wrap:wrap}
-.js .okrow{display:flex}
-.js .nojs{display:none}
-.okrow button{font:600 15px/1 var(--body);background:var(--ink);color:var(--cream);border:0;padding:13px 18px;min-height:44px;cursor:pointer}
-.okrow button[disabled]{background:var(--hair);color:var(--muted);cursor:default}
-.okrow span,.nojs{font-size:14px;color:var(--muted)}
-.okc .stamp{position:absolute;right:20px;bottom:22px;visibility:hidden}
-.okc.sent .stamp{visibility:visible}
-.tally{margin-top:var(--s5);text-align:center;color:var(--ink)}
-/* desktop motion only: the mess, before it settles */
-@media(min-width:1000px){
- .mo .wk li{transition:transform .9s var(--settle),box-shadow .9s ease;transition-delay:calc(var(--i)*70ms)}
- .mo .wk .s>span{transition:opacity .4s ease calc(var(--i)*70ms + .5s)}
- .mo .okc{transition:opacity .5s ease 1.05s,transform .8s var(--settle) 1.05s}
- .mo .tally{transition:opacity .5s ease 1.6s}
- .mo .desk.mess .wk li{transform:translate(var(--mx),var(--my)) rotate(var(--mr));box-shadow:0 10px 22px rgba(30,58,47,.14)}
- .mo .desk.mess .wk .was{opacity:1}
- .mo .desk.mess .wk .now{opacity:0}
- .mo .desk.mess .okc{opacity:0;transform:translateY(18px) scale(.97);visibility:hidden}
- .mo .desk.mess .tally{opacity:0}
- .mo .okc.sent .stamp{animation:press .32s var(--strike) both}
- @keyframes press{from{transform:rotate(-12deg) scale(1.9);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
-}
-
-/* 2 tools: one-colour logos, a ruled grid */
-.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:2px solid var(--ink);border-left:1px solid var(--hair-deep)}
-.logos li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);min-height:120px;padding:var(--s4) var(--s2);border-right:1px solid var(--hair-deep);border-bottom:1px solid var(--hair-deep);text-align:center;color:var(--ink)}
-.logos svg{width:28px;height:28px;fill:currentColor;flex:none}
-.logos span{font:600 14px/1.25 var(--body)}
-
-/* 3 see it run: tabs */
-.tabs-nav{display:none}
-.js .tabs-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:2px solid var(--ink);margin-bottom:var(--s6)}
-.tab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:var(--s4) var(--s4) var(--s3);min-height:64px;border:1px solid transparent;border-bottom:0;margin-bottom:-2px}
-.tab .lab{font-size:12px}
-.tab b{font:700 22px/1.15 var(--display);letter-spacing:-.01em}
-.tab:hover b{text-decoration:underline;text-underline-offset:4px}
-.tab[aria-selected="true"]{background:var(--slip);border-color:var(--ink);border-bottom:2px solid var(--slip)}
-.tab:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
-.tp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);align-items:start}
-.tp+.tp{margin-top:var(--s8);padding-top:var(--s7);border-top:2px solid var(--ink)}
-.js .tp+.tp{margin-top:0;padding-top:0;border-top:0}
-.tp[hidden]{display:none}
-.tp:focus-visible{outline-offset:8px}
-.tp .who{margin-bottom:var(--s3)}
-.js .tp .who{display:none}
-.tp .pain{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin-bottom:var(--s5)}
-.does{list-style:none;margin:0 0 var(--s5);padding:0;border-top:1px solid var(--hair-deep)}
-.does li{padding:10px 0 10px 26px;border-bottom:1px solid var(--hair-deep);position:relative;font-size:17px}
-.does li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:2px;background:var(--ink)}
-.proof{font-style:italic;font-size:14px;color:var(--muted);margin-bottom:var(--s3);max-width:52ch}
-.dc{margin:0;background:var(--slip);border:1px solid var(--ink);border-top:6px double var(--ink);padding:var(--s5)}
-.dc-h{display:flex;justify-content:space-between;gap:var(--s3);align-items:center;margin-bottom:var(--s3)}
-.dc .subj{font:500 13px/1.5 var(--mono);color:var(--muted);margin-bottom:var(--s3)}
-.dc .draft{font-size:16px;line-height:1.55;border-left:3px solid var(--hair-deep);padding-left:12px}
-.dc .draft+.draft{margin-top:var(--s2)}
-.dc figcaption{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--hair);font:500 12.5px/1.5 var(--mono);color:var(--muted)}
-
-/* 4 how it works: three steps on forest */
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6)}
-.how>div{border-top:2px solid var(--cream-muted);padding-top:var(--s4)}
-.how h3{font-size:24px;margin:var(--s2) 0}
-.how p:not(.lab){color:var(--cream-muted);font-size:17px;max-width:36ch}
-
-/* 5 about, pricing, questions, close */
-.me{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--s6);align-items:start}
-.me img{width:200px;height:200px;object-fit:cover;outline:1px solid var(--ink);outline-offset:4px;display:block}
-.me p{margin-top:var(--s4)}
-.found{background:var(--slip);border:1px solid var(--ink);border-top:6px double var(--ink);padding:var(--s6)}
-.found h2{font-size:36px;margin-bottom:var(--s4)}
-.found p{max-width:60ch}
-.ptable{margin:var(--s4) 0 var(--s3);border-top:2px solid var(--ink)}
-.terms{display:grid;grid-template-columns:200px 200px 1fr;gap:6px 24px;padding:14px 0;border-bottom:1px solid var(--hair);align-items:baseline}
-.terms>strong{font:700 18px/1.2 var(--display)}
-.terms .amt{font:600 24px/1.1 var(--mono);font-variant-numeric:tabular-nums}
-.terms .amt small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
-.terms .desc{color:var(--muted);font-size:16px}
-.full summary{display:flex;align-items:center;gap:10px;min-height:52px;font:500 15px/1 var(--mono);cursor:pointer;list-style:none}
-.full summary::-webkit-details-marker{display:none}
-.full summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border:2px solid var(--ink);font-weight:600}
-.full[open] summary::before{content:"−"}
-.full summary span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.full dl{margin:0;padding:0 0 var(--s3)}
-.full dl>div{display:grid;grid-template-columns:200px minmax(0,64ch);gap:4px 24px;padding:12px 0;border-top:1px dashed var(--hair)}
-.full dt{font:700 17px/1.3 var(--display)}
-.full dd{margin:0;color:var(--muted);font-size:16px}
-.faq details{border-top:1px solid var(--hair-deep)}
-.faq details:last-child{border-bottom:1px solid var(--hair-deep)}
-.faq summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;gap:var(--s3);font:700 20px/1.25 var(--display)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"+";font:600 18px/1 var(--mono);color:var(--ink);width:16px}
-.faq details[open] summary::before{content:"−"}
-.faq details p{padding:0 0 var(--s4) 28px;color:var(--muted);max-width:62ch}
-.close h2{font-size:64px;line-height:1;letter-spacing:-.03em}
-.close p{color:var(--cream-muted);max-width:52ch;margin-bottom:var(--s5)}
-.pick{margin:0 0 var(--s5);max-width:760px}
-.pick fieldset{border:0;margin:0 0 var(--s4);padding:0}
-.pick legend{margin-bottom:var(--s3);padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{position:relative;cursor:pointer}
-.chips input{position:absolute;opacity:0;width:1px;height:1px}
-.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--cream-muted);color:var(--cream);font:500 15px/1 var(--body)}
-.chips label:hover span{border-color:var(--cream)}
-.chips input:checked+span{background:var(--cream);color:var(--ink);border-color:var(--cream)}
-.chips input:focus-visible+span{outline:2px solid var(--cream);outline-offset:3px}
-.okmore{font-size:15px;margin-top:var(--s3)}
-.okmore a{font-weight:600;text-underline-offset:4px}
-.close .addr{font:500 14px/1 var(--mono);color:var(--cream)}
-/* closing ask: copy-email (secondary, outlined like the menu button), the no-call line */
-.copy-email{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:120px;padding:0 16px;background:transparent;color:var(--cream);border:1.5px solid var(--cream-muted);font:600 12.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-.copy-email[hidden]{display:none}
-.copy-email:hover{border-color:var(--cream)}
-.copy-email:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
-.close .nocall{margin:var(--s4) 0 0;font-size:16px}
-.foot{border-top:1px solid rgba(247,240,227,.25);margin-top:var(--s8);padding-top:var(--s5);display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);justify-content:space-between;align-items:center;font:500 13px/1.6 var(--mono);color:var(--cream-muted)}
-.foot .logo{height:24px}
-.foot nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
-.foot nav a{display:inline-block;padding:12px 0}
-.foot a{color:var(--cream)}
-.foot a:focus-visible{outline-color:var(--cream)}
-
-/* narrower screens: finished layout, nothing moves */
-@media(max-width:999px){
- .row{padding:64px 20px}
- .nav,.mast .mail{display:none}
- .menu-btn{display:inline-flex}
- .hero .row{grid-template-columns:1fr;padding-top:var(--s6);padding-bottom:var(--s8)}
- .tp{grid-template-columns:1fr;gap:var(--s5)}
-}
-@media(max-width:860px){.me,.how{grid-template-columns:1fr}}
-@media(max-width:700px){
- .hero h1{font-size:44px;letter-spacing:-.03em}
- .hero .sub{font-size:18px}
- h2{font-size:30px;line-height:1.1}
- body{font-size:17px;line-height:1.55}
- .wk li{flex-wrap:wrap;gap:2px 10px}
- .wk .k{width:auto}
- .wk .t{flex-basis:100%;order:3}
- .wk .s{margin-left:auto;text-align:right}
- .okc{padding:var(--s4)}
- .okc .stamp{position:static;margin-top:var(--s3);display:none}
- .okc.sent .stamp{display:inline-flex}
- .logos{grid-template-columns:repeat(4,minmax(0,1fr))}
- .logos li{min-height:96px;padding:var(--s3) 4px;gap:var(--s2)}
- .logos svg{width:24px;height:24px}
- .logos span{font-size:13px}
- .tab{padding:var(--s3) 10px;gap:4px}
- .tab b{font-size:17px}
- .tp .pain{font-size:26px}
- .dc{padding:var(--s4)}
- .close h2{font-size:40px}
- .found{padding:var(--s5)}.found h2{font-size:28px}
- .me img{width:160px;height:160px}
- .terms{grid-template-columns:1fr;gap:4px}.full dl>div{grid-template-columns:1fr}
-}
-@media(max-width:360px){.tab{padding-inline:8px}.tab b{font-size:15px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* away slip and booking slip (shared with the sample pages) */
-.away{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:12px;background:#FBF6EC;color:var(--ink);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;padding:10px 8px 10px 18px;font-size:16px;line-height:1.45;box-shadow:0 8px 24px rgba(30,58,47,.12)}
-.away[hidden]{display:none}
-.away p{margin:0}
-.away .lab{white-space:nowrap;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
-.away a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
-.away .x{flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--ink);font-size:24px;line-height:1}
-.away .x:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
-@media (prefers-reduced-motion:no-preference){.away:not([hidden]){animation:slip .3s ease-out}@keyframes slip{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}}
-.mfoot p{position:relative}
-.bkslip{position:absolute;z-index:30;display:flex;align-items:center;gap:10px;background:#FBF6EC;color:var(--ink);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:2px;padding:7px 12px 7px 10px;font-family:var(--mono);font-size:12px;font-weight:600;line-height:1.4;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 16px rgba(30,58,47,.12);transform:rotate(-1.5deg);transform-origin:0 0;pointer-events:none}
-.bkslip.r{transform-origin:100% 0}
-.bkslip::before{content:"";position:absolute;left:-1px;right:-1px;top:-7px;height:6px;background:radial-gradient(circle at 5px 0,#FBF6EC 2.6px,transparent 3px) 0 0/10px 6px repeat-x}
-.bkslip[hidden]{display:none}
-.bkdots{position:relative;width:36px;height:16px;flex:none}
-.bkdots i{position:absolute;top:4.5px;width:7px;height:7px;border-radius:50%;background:var(--red)}
-.bkdots i:nth-child(1){left:3px}.bkdots i:nth-child(2){left:14.5px}.bkdots i:nth-child(3){left:26px}
-.bkdots svg{position:absolute;left:10px;top:0;width:16px;height:16px;color:var(--ink);opacity:0}
-@media (prefers-reduced-motion:no-preference){
-  .bkslip.on{animation:slipfeed .22s var(--lift) both}
-  .bkslip.off{animation:slipback .16s var(--strike) both}
-  @keyframes slipfeed{from{clip-path:inset(-10px -10px 100% -10px);transform:rotate(-1.5deg) translateY(-6px)}to{clip-path:inset(-10px -20px -30px -10px);transform:rotate(-1.5deg)}}
-  @keyframes slipback{from{clip-path:inset(-10px -20px -30px -10px);opacity:1}to{clip-path:inset(-10px -10px 100% -10px);opacity:0}}
-  .bkslip.on .bkdots i:nth-child(1){animation:d1 2s infinite}
-  .bkslip.on .bkdots i:nth-child(2){animation:d2 2s infinite}
-  .bkslip.on .bkdots i:nth-child(3){animation:d3 2s infinite}
-  .bkslip.on .bkdots svg{animation:dstamp 2s infinite}
-  @keyframes d1{0%,10%{background:var(--red);transform:none;opacity:1}10.01%{background:var(--ink);transform:scale(1.8);opacity:.35;animation-timing-function:var(--settle)}17%,50%{background:var(--ink);transform:none;opacity:1;animation-timing-function:var(--feed)}58%{transform:translateX(11.5px) scale(.6);opacity:0;background:var(--ink)}92%{opacity:0;background:var(--red);transform:none}100%{opacity:1;background:var(--red);transform:none}}
-  @keyframes d2{0%,24%{background:var(--red);transform:none;opacity:1}24.01%{background:var(--ink);transform:scale(1.8);opacity:.35;animation-timing-function:var(--settle)}31%,50%{background:var(--ink);transform:none;opacity:1;animation-timing-function:var(--feed)}58%{transform:scale(.6);opacity:0;background:var(--ink)}92%{opacity:0;background:var(--red);transform:none}100%{opacity:1;background:var(--red);transform:none}}
-  @keyframes d3{0%,38%{background:var(--red);transform:none;opacity:1}38.01%{background:var(--ink);transform:scale(1.8);opacity:.35;animation-timing-function:var(--settle)}45%,50%{background:var(--ink);transform:none;opacity:1;animation-timing-function:var(--feed)}58%{transform:translateX(-11.5px) scale(.6);opacity:0;background:var(--ink)}92%{opacity:0;background:var(--red);transform:none}100%{opacity:1;background:var(--red);transform:none}}
-  @keyframes dstamp{0%,54%{opacity:0;transform:scale(1.5) rotate(-8deg);animation-timing-function:var(--strike)}61%{opacity:1;transform:scale(.92);animation-timing-function:var(--settle)}66%,86%{opacity:1;transform:none}93%,100%{opacity:0;transform:none}}
-}
-@media (prefers-reduced-motion:reduce){.bkdots i{display:none}.bkdots svg{opacity:1}}
-.midask{margin-top:var(--s7);font-size:19px}.midask a{text-decoration-color:var(--ink);text-decoration-thickness:2px;font-weight:600}
-</style></head>
+<link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "UpwardVX", "legalName": "High Leverage LLC", "url": "https://upwardvx.com/", "logo": "https://upwardvx.com/brand/icons/apple-touch-icon.png", "image": "https://upwardvx.com/brand/og-2026.png", "description": "I set up your website and Google profile so customers find you. Then I build the automations and AI assistants that answer them and keep each job moving in the tools you already use.", "email": "siddharth@upwardvx.com", "founder": {"@type": "Person", "name": "Sidd Shah"}, "address": {"@type": "PostalAddress", "addressLocality": "Los Angeles", "addressRegion": "CA", "addressCountry": "US"}, "areaServed": "US", "offers": {"@type": "Offer", "name": "Built for you", "price": "2000", "priceCurrency": "USD", "description": "Starting price for one finished job"}}</script>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('uvx-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}})()</script>
+</head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><!-- Logos: simple-icons 13.21.0 (CC0); Outlook and Teams are plain monograms -->
-<symbol id="i-gmail" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol>
-<symbol id="i-outlook" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 1h22v22H1zM12 5.4a6.6 6.6 0 1 0 0 13.2a6.6 6.6 0 1 0 0-13.2zM12 8.3a3.7 3.7 0 1 1 0 7.4a3.7 3.7 0 1 1 0-7.4z"/></symbol>
-<symbol id="i-googlecalendar" viewBox="0 0 24 24"><path d="M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z"/></symbol>
-<symbol id="i-googledrive" viewBox="0 0 24 24"><path d="M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z"/></symbol>
-<symbol id="i-googlesheets" viewBox="0 0 24 24"><path d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></symbol>
-<symbol id="i-slack" viewBox="0 0 24 24"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></symbol>
-<symbol id="i-teams" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 1h22v22H1zM5.6 5.6h12.8v3.2h-4.8v9.6h-3.2V8.8H5.6z"/></symbol>
-<symbol id="i-hubspot" viewBox="0 0 24 24"><path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></symbol>
-<symbol id="i-salesforce" viewBox="0 0 24 24"><path d="M10.006 5.415a4.195 4.195 0 013.045-1.306c1.56 0 2.954.9 3.69 2.205.63-.3 1.35-.45 2.1-.45 2.85 0 5.159 2.34 5.159 5.22s-2.31 5.22-5.176 5.22c-.345 0-.69-.044-1.02-.104a3.75 3.75 0 01-3.3 1.95c-.6 0-1.155-.15-1.65-.375A4.314 4.314 0 018.88 20.4a4.302 4.302 0 01-4.05-2.82c-.27.062-.54.076-.825.076-2.204 0-4.005-1.8-4.005-4.05 0-1.5.811-2.805 2.01-3.51-.255-.57-.39-1.2-.39-1.846 0-2.58 2.1-4.65 4.65-4.65 1.53 0 2.85.705 3.72 1.8"/></symbol>
-<symbol id="i-zendesk" viewBox="0 0 24 24"><path d="M12.914 2.904V16.29L24 2.905H12.914zM0 2.906C0 5.966 2.483 8.45 5.543 8.45s5.542-2.484 5.543-5.544H0zm11.086 4.807L0 21.096h11.086V7.713zm7.37 7.84c-3.063 0-5.542 2.48-5.542 5.543H24c0-3.06-2.48-5.543-5.543-5.543z"/></symbol>
-<symbol id="i-intercom" viewBox="0 0 24 24"><path d="M21 0H3C1.343 0 0 1.343 0 3v18c0 1.658 1.343 3 3 3h18c1.658 0 3-1.342 3-3V3c0-1.657-1.342-3-3-3zm-5.801 4.399c0-.44.36-.8.802-.8.44 0 .8.36.8.8v10.688c0 .442-.36.801-.8.801-.443 0-.802-.359-.802-.801V4.399zM11.2 3.994c0-.44.357-.799.8-.799s.8.359.8.799v11.602c0 .44-.357.8-.8.8s-.8-.36-.8-.8V3.994zm-4 .405c0-.44.359-.8.799-.8.443 0 .802.36.802.8v10.688c0 .442-.36.801-.802.801-.44 0-.799-.359-.799-.801V4.399zM3.199 6c0-.442.36-.8.802-.8.44 0 .799.358.799.8v7.195c0 .441-.359.8-.799.8-.443 0-.802-.36-.802-.8V6zM20.52 18.202c-.123.105-3.086 2.593-8.52 2.593-5.433 0-8.397-2.486-8.521-2.593-.335-.288-.375-.792-.086-1.128.285-.334.79-.375 1.125-.09.047.041 2.693 2.211 7.481 2.211 4.848 0 7.456-2.186 7.479-2.207.334-.289.839-.25 1.128.086.289.336.25.84-.086 1.128zm.281-5.007c0 .441-.36.8-.801.8-.441 0-.801-.36-.801-.8V6c0-.442.361-.8.801-.8.441 0 .801.357.801.8v7.195z"/></symbol>
-<symbol id="i-notion" viewBox="0 0 24 24"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></symbol>
-<symbol id="i-airtable" viewBox="0 0 24 24"><path d="M11.992 1.966c-.434 0-.87.086-1.28.257L1.779 5.917c-.503.208-.49.908.012 1.116l8.982 3.558a3.266 3.266 0 0 0 2.454 0l8.982-3.558c.503-.196.503-.908.012-1.116l-8.957-3.694a3.255 3.255 0 0 0-1.272-.257zM23.4 8.056a.589.589 0 0 0-.222.045l-10.012 3.877a.612.612 0 0 0-.38.564v8.896a.6.6 0 0 0 .821.552L23.62 18.1a.583.583 0 0 0 .38-.551V8.653a.6.6 0 0 0-.6-.596zM.676 8.095a.644.644 0 0 0-.48.19C.086 8.396 0 8.53 0 8.69v8.355c0 .442.515.737.908.54l6.27-3.006.307-.147 2.969-1.436c.466-.22.43-.908-.061-1.092L.883 8.138a.57.57 0 0 0-.207-.044z"/></symbol>
-<symbol id="i-asana" viewBox="0 0 24 24"><path d="M18.78 12.653c-2.882 0-5.22 2.336-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.34 5.22-5.22-2.336-5.22-5.22-5.22zm-13.56 0c-2.88 0-5.22 2.337-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.338 5.22-5.22-2.336-5.22-5.22-5.22zm12-6.525c0 2.883-2.337 5.22-5.22 5.22-2.882 0-5.22-2.337-5.22-5.22 0-2.88 2.338-5.22 5.22-5.22 2.883 0 5.22 2.34 5.22 5.22z"/></symbol>
-<symbol id="i-jira" viewBox="0 0 24 24"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></symbol>
-<symbol id="i-linear" viewBox="0 0 24 24"><path d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"/></symbol>
-</svg>
-<header class="mast"><div class="in">
- <a href="#top" aria-label="Upward Ventures home" style="color:var(--ink)"><img class="logo" src="/brand/logos/wordmark-black.svg" alt="Upward Ventures" width="92" height="28"></a>
- <nav class="nav" aria-label="Sections"><a href="#samples">Samples</a><a href="#how">How it works</a><a href="#tools">Tools</a><a href="#pricing">Pricing</a></nav>
- <a class="mail" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email me ↗</a>
- <a class="menu-btn" href="#site-nav" aria-haspopup="dialog" aria-expanded="false" id="menu-btn">MENU</a>
-</div></header>
-<dialog class="menu" id="menu" aria-label="Menu">
- <div class="top"><img class="logo" src="/brand/logos/wordmark-black.svg" alt="Upward Ventures" width="92" height="28"><button class="menu-btn" style="display:inline-flex" id="menu-close" type="button">CLOSE</button></div>
- <ul><li><a href="#samples">See it run</a></li><li><a href="#how">How it works</a></li><li><a href="#tools">Tools</a></li><li><a href="#me">About</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">Questions</a></li></ul>
- <div class="mfoot"><a class="btn" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email me one&nbsp;job&nbsp;↗</a><p><a class="txt" href="https://calendar.app.google/aUBpNXrjnjj6jeUE9">or book a 30&#8209;minute call</a></p></div>
-</dialog>
-<main id="top">
-<section class="band hero" aria-labelledby="h1"><div class="row">
- <div>
-  <p class="lab kick">AI agents and automations for service businesses</p>
-  <h1 id="h1">Hand off the busywork.<br> Keep the good&nbsp;work.</h1>
-  <p class="sub">I set up AI in the tools you already use to handle the repeat work. You OK every message before a customer sees&nbsp;it.</p>
-  <div class="cta"><a class="btn" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email me one&nbsp;job&nbsp;↗</a></div>
-  <p class="facts">Free: email me one job you repeat every week. Within 2 business days I’ll send back a sample draft built on your rules. No call or login&nbsp;needed.</p>
- </div>
- <figure class="desk" id="desk" aria-labelledby="desk-cap">
-  <div class="desk-hd"><p class="lab">Your week, in one note</p><p class="lab" id="desk-cap">Illustration · names made up</p></div>
-  <ul class="wk">
-   <li style="--i:0;--mx:-14px;--my:250px;--mr:-5deg"><span class="k">Quote</span><span class="t">Q-301 · water heater, $2,480</span><span class="s"><span class="was">4 days, no reply</span><span class="now need" id="wk-q">Needs your OK</span></span></li>
-   <li style="--i:1;--mx:18px;--my:-14px;--mr:4deg"><span class="k">Invoice</span><span class="t">INV-7001 · $1,250 still owed</span><span class="s"><span class="was">38 days overdue</span><span class="now">Approved Tue</span></span></li>
-   <li style="--i:2;--mx:-20px;--my:300px;--mr:3deg"><span class="k">Documents</span><span class="t">Pat S. · 1099-B missing</span><span class="s"><span class="was">Return on hold</span><span class="now">Approved Wed</span></span></li>
-   <li style="--i:3;--mx:12px;--my:-6px;--mr:-6deg"><span class="k">Numbers</span><span class="t">Monday: sales, who owes</span><span class="s"><span class="was">Due Mon 7:00</span><span class="now">Sent to you Mon</span></span></li>
-   <li style="--i:4;--mx:-6px;--my:150px;--mr:6deg"><span class="k">Report</span><span class="t">Northgate Media · ad spend</span><span class="s"><span class="was">Due Friday</span><span class="now">Approved Thu</span></span></li>
-   <li style="--i:5;--mx:16px;--my:230px;--mr:-3deg"><span class="k">Question</span><span class="t">“Can you just estimate it?”</span><span class="s"><span class="was">No answer yet</span><span class="now">You replied Wed</span></span></li>
-  </ul>
-  <div class="okc" id="okc" tabindex="-1">
-   <div class="okc-h"><span class="lab">Quote Q-301 · follow-up</span><span class="state need" id="okst">Needs your OK</span></div>
-   <p class="draft">“Hi Avery, just checking in on your water heater replacement quote (Q-301) for $2,480, sent a few days&nbsp;ago.”</p>
-   <ul class="chk"><li>Price matches the quote</li><li>Names Q-301 and no other</li><li>No date promised</li></ul>
-   <div class="okrow"><button type="button" id="approve">Approve</button><span>Nothing is sent until you press&nbsp;it.</span></div>
-   <p class="nojs">Nothing is sent until you approve&nbsp;it.</p>
-   <p class="okmore" id="okmore" hidden><a href="#pick">Now pick your job and email&nbsp;me&nbsp;↓</a></p>
-   <span class="stamp" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 10.6 10.4 5.6M6.9 5.6h3.5v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>Sent</span>
-  </div>
-  <p class="lab tally" id="tally" role="status">One draft waits for&nbsp;you.</p>
- </figure>
-</div></section>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"><div class="w"><a class="brand" href="#top" aria-label="UpwardVX, back to top">UpwardVX<i>.</i></a>
+<nav aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn" href="https://calendar.app.google/aUBpNXrjnjj6jeUE9" target="_blank" rel="noopener">Book a free&nbsp;call<span class="sr"> (opens in a new tab)</span></a></nav></div></header>
+<main id="main">
+<section class="hero"><div class="w"><div>
+<h1>Make your business easier to find and <span class="mark">easier to&nbsp;run</span>.</h1>
+<p class="lede">I set up your website and Google profile so customers find you. Then I build the automations and AI assistants that answer them and keep each job moving in the tools you already&nbsp;use.</p>
+<div class="acts"><a class="btn" href="https://calendar.app.google/aUBpNXrjnjj6jeUE9" target="_blank" rel="noopener">Book a free&nbsp;call<span class="sr"> (opens in a new tab)</span></a></div>
+<ul class="dots"><li>Free 30-minute&nbsp;call</li><li>Builds from&nbsp;$2,000</li><li>Working within 30 days, or your money&nbsp;back</li></ul>
+</div>
+<div class="stage" id="sample"><div class="demo play">
+<div class="top"><b>A customer texts at 9&nbsp;PM</b><span>You’re off the&nbsp;clock</span></div>
+<div class="part"><p class="tag">An AI assistant answers <em>9:02&nbsp;PM</em></p>
+<p class="b s" style="--i:0">My water heater is&nbsp;leaking.</p>
+<p class="b o s" style="--i:1">Sorry about the leak. Is the water shut off, and what’s your name and&nbsp;address?</p>
+<p class="b s" style="--i:2">Yes, it’s off. Dana, 48 Alder&nbsp;Street.</p>
+<p class="b o s" style="--i:3">Thanks, Dana. You’re booked for tomorrow, 8&nbsp;to&nbsp;10&nbsp;AM.</p></div>
+<div class="part"><p class="tag">Automations do the&nbsp;rest</p>
+<div class="row s" style="--i:4"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 9.3l2.4 2.4 4.8-5.1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Visit added to your&nbsp;calendar</span></div>
+<div class="row s" style="--i:5"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 9.3l2.4 2.4 4.8-5.1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Details saved to your customer&nbsp;list</span></div>
+<div class="row s" style="--i:6"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 4.8V9l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Follow-up email waits for your&nbsp;OK</span><button class="ok" type="button" aria-pressed="false">Approve</button></div></div>
+</div><p class="cap">Sample. This business is made&nbsp;up.</p></div></div></section>
 
-<section class="band deep" id="samples" aria-labelledby="samples-h"><span id="brief"></span><div class="row"><div class="rail"><p class="lab">See it run</p></div>
- <h2 id="samples-h">See it on a made-up&nbsp;business.</h2>
- <p class="intro measure">No clients yet. Here are three, messy cases&nbsp;included.</p>
- <div class="tabs-nav" id="tabs-nav">
-  <button class="tab" type="button" id="tab-plumb" aria-controls="tp-plumb"><span class="lab">Sample</span><b>Plumbing &amp;&nbsp;HVAC</b></button>
-  <button class="tab" type="button" id="tab-tax" aria-controls="tp-tax"><span class="lab">Sample</span><b>Tax firm</b></button>
-  <button class="tab" type="button" id="tab-ag" aria-controls="tp-ag"><span class="lab">Sample</span><b>Agency</b></button>
- </div>
- <section class="tp" id="tp-plumb" aria-labelledby="tab-plumb">
-  <div>
-   <p class="lab who">Plumbing &amp; HVAC · Larkspur Plumbing &amp; Heating</p>
-   <h3 class="pain">A customer pays $600 of $1,850, and the rest sits for 38&nbsp;days.</h3>
-   <ul class="does"><li>Follows up quotes that went&nbsp;quiet.</li><li>Reminds on overdue invoices, asking only for what is still&nbsp;owed.</li><li>Sends you the Monday numbers: jobs, callbacks, who hasn’t&nbsp;paid.</li></ul>
-   <p class="proof">Larkspur and its customers are made up. 7 sample cases. All 131 test cases&nbsp;passed.</p>
-   <a class="go" href="/plumbing/">Try the full sample&nbsp;→</a>
-  </div>
-  <figure class="dc">
-   <div class="dc-h"><span class="lab">Email to Dana Reyes</span><span class="state need">Needs your OK</span></div>
-   <p class="subj">Subject: Invoice INV-7001: $1,250 still open</p>
-   <p class="draft">Hi Dana, Thanks for the $600 payment on invoice INV-7001. We still show $1,250 owed on it, and it's now 38 days past due. Please get the remaining $1,250 to us this&nbsp;week.</p>
-   <figcaption>Sample. Unedited AI output from the Nov 3, 2026 test&nbsp;run.</figcaption>
-  </figure>
- </section>
- <section class="tp" id="tp-tax" aria-labelledby="tab-tax">
-  <div>
-   <p class="lab who">Tax firm · Hollis &amp; Wren Tax</p>
-   <h3 class="pain">A return sits half done because the 1099&#8209;B never came&nbsp;in.</h3>
-   <ul class="does"><li>Asks each client only for the documents still&nbsp;missing.</li><li>Writes a Monday note on where the season&nbsp;stands.</li><li>Nudges on last year’s unpaid&nbsp;fees.</li></ul>
-   <p class="proof">Hollis &amp; Wren and its clients are made up, and no real taxpayer data is used. 6 sample cases. 111 of 112 test cases&nbsp;passed.</p>
-   <a class="go" href="/accounting/">Try the full sample&nbsp;→</a>
-  </div>
-  <figure class="dc">
-   <div class="dc-h"><span class="lab">Email to Pat Sullivan</span><span class="state need">Needs your OK</span></div>
-   <p class="subj">Subject: Your 2025 1099-B from Cedarline Brokerage</p>
-   <p class="draft">Hi Pat, Thanks for what you have sent so far. For your 2025 tax return, we still need your 1099-B from Cedarline Brokerage. The filing deadline is April 15, 2026, so there's plenty of&nbsp;time.</p>
-   <figcaption>Sample. Unedited AI output from the Nov 4, 2026 test run. The scenario is set on Mar 2,&nbsp;2026.</figcaption>
-  </figure>
- </section>
- <section class="tp" id="tp-ag" aria-labelledby="tab-ag">
-  <div>
-   <p class="lab who">Agency · Northgate Media</p>
-   <h3 class="pain">Friday goes to building the same client reports by&nbsp;hand.</h3>
-   <ul class="does"><li>Drafts the weekly client report from your ad&nbsp;platforms.</li><li>Flags ad spend that is running ahead of or behind&nbsp;budget.</li><li>Or start with a $1,500 audit that ranks the jobs worth automating&nbsp;first.</li></ul>
-   <p class="proof">Northgate and its numbers are made up. Sample plan: 48 hours a month&nbsp;found.</p>
-   <a class="go" href="/agencies/">Try the full sample&nbsp;→</a>
-  </div>
-  <figure class="dc">
-   <div class="dc-h"><span class="lab">Client report · weekly</span><span class="state need">Needs your OK</span></div>
-   <p class="subj">Ad spend from 3 platforms</p>
-   <p class="draft">Spend is 92% of plan with 6 days left. Search is ahead, social is&nbsp;behind…</p>
-   <figcaption>Illustration.</figcaption>
-  </figure>
- </section>
-<p class="midask"><a href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Have a job like this? Email me one&nbsp;job&nbsp;↗</a></p></div></section>
+<div class="tools"><div class="w"><p>I connect the tools you already&nbsp;use</p><ul><li>Gmail</li><li>Outlook</li><li>QuickBooks</li><li>Square</li><li>Calendly</li><li>Jobber</li><li>and&nbsp;more</li></ul></div></div>
 
-<section class="band forest" id="how" aria-labelledby="how-h"><div class="row"><div class="rail"><p class="lab">How it works</p></div>
- <h2 id="how-h">From your email to a job that&nbsp;runs.</h2>
- <div class="how">
-  <div><p class="lab">01</p><h3>Pick the&nbsp;job.</h3><p>Email me one job and get a free sample&nbsp;draft.</p></div>
-  <div><p class="lab">02</p><h3>Build&nbsp;it.</h3><p>You show me how it’s done today, and I set it up in your tools in about two&nbsp;weeks.</p></div>
-  <div><p class="lab">03</p><h3>You stay in&nbsp;charge.</h3><p>No approve-all: each message waits for your OK. It goes live after a test run on your real&nbsp;records.</p></div>
- </div>
-</div></section>
+<section class="x" id="services"><div class="w"><p class="k">What I build</p><h2>Start with the one you need&nbsp;most</h2>
+<p class="sub">Some jobs need AI. Others just need your tools connected. I’ll tell you which on the&nbsp;call.</p>
+<div class="g g2">
+<div class="c sv"><div class="pic" aria-hidden="true"><div class="tile"><b>Your business</b><small>Found on Google and AI&nbsp;search</small><div class="pills"><i>Call</i><i>Website</i><i>Directions</i></div></div></div><h3>Digital Presence</h3><p class="get">Get found on Google and AI&nbsp;search.</p><p>I set up your website, Google Business Profile and social profiles so customers can see what you do and why to pick&nbsp;you.</p></div>
+<div class="c sv"><div class="pic" aria-hidden="true"><div class="fl"><i>New booking</i><svg viewBox="0 0 60 96" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5"><path vector-effect="non-scaling-stroke" d="M0 48C34 48 26 14 60 14M0 48H60M0 48C34 48 26 82 60 82"/></svg><div><i>Calendar</i><i>Customer list</i><i>Weekly numbers</i></div></div></div><h3>Workflow Automation</h3><p class="get">Stop doing the same steps by&nbsp;hand.</p><p>I connect the tools you already use, so one new booking updates your calendar, customer list and weekly numbers without anyone retyping&nbsp;it.</p></div>
+<div class="c sv"><div class="pic" aria-hidden="true"><div class="tile"><small>Incoming call, 7:40&nbsp;PM</small><b>Answered by your assistant</b><div class="ln" style="margin-top:4px"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 9.3l2.4 2.4 4.8-5.1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Name, address and problem&nbsp;saved</div></div></div><h3>AI Assistants</h3><p class="get">Answer customers right&nbsp;away.</p><p>An assistant answers calls and messages, books appointments and takes down the details, using rules you&nbsp;approve.</p></div>
+<div class="c sv"><div class="pic" aria-hidden="true"><div class="tile"><div class="ln"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 9.3l2.4 2.4 4.8-5.1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>First one: we build it&nbsp;together</div><div class="ln"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 9.3l2.4 2.4 4.8-5.1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Next one: your team builds&nbsp;it</div></div></div><h3>AI Strategy and Training</h3><p class="get">Help your team use AI&nbsp;well.</p><p>We pick a job your team already does and build the AI for it together, so they can do the next one&nbsp;themselves.</p></div>
+</div>
+<ul class="list"><li>Emails to customers wait for your&nbsp;OK</li><li>Set up in accounts you&nbsp;own</li><li>What I build is yours to&nbsp;keep</li></ul></div></section>
 
-<section class="band" id="tools" aria-labelledby="tools-h"><span id="services"></span><div class="row"><div class="rail"><p class="lab">Tools</p></div>
- <h2 id="tools-h">Tools I’ve worked&nbsp;with.</h2>
- <p class="intro measure">Using something else? I’ll work in yours. It only sees what the job needs, and you can switch it off any&nbsp;day.</p>
- <ul class="logos">
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-gmail"/></svg><span>Gmail</span></li>
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-outlook"/></svg><span>Outlook</span></li>
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-googlecalendar"/></svg><span>Google Calendar</span></li>
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-googledrive"/></svg><span>Google Drive</span></li>
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-googlesheets"/></svg><span>Google Sheets</span></li>
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-slack"/></svg><span>Slack</span></li>
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-teams"/></svg><span>Teams</span></li>
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-hubspot"/></svg><span>HubSpot</span></li>
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-salesforce"/></svg><span>Salesforce</span></li>
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-zendesk"/></svg><span>Zendesk</span></li>
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-intercom"/></svg><span>Intercom</span></li>
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-notion"/></svg><span>Notion</span></li>
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-airtable"/></svg><span>Airtable</span></li>
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-asana"/></svg><span>Asana</span></li>
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-jira"/></svg><span>Jira</span></li>
-  <li><svg aria-hidden="true" focusable="false"><use href="#i-linear"/></svg><span>Linear</span></li>
- </ul>
-</div></section>
+<section class="x" id="how"><div class="w"><p class="k">How it works</p><h2>From first call to&nbsp;live</h2><p class="sub">You deal with me, Sidd Shah, the whole way&nbsp;through.</p>
+<div class="g g4">
+<div class="st"><p class="n">1</p><h3>Free call</h3><p>Thirty minutes. You show me how the business runs and what you’d most like to&nbsp;fix.</p></div>
+<div class="st"><p class="n">2</p><h3>Brief and estimate</h3><p>I write down what I’ll build, the fixed price and the go-live date. Half is due when you&nbsp;sign.</p></div>
+<div class="st"><p class="n">3</p><h3>Build and test</h3><p>I set it up in your accounts and test it on your real work. I need access and a few real examples from you to&nbsp;start.</p></div>
+<div class="st"><p class="n">4</p><h3>Launch</h3><p>You see it running. The second half is due once it has worked correctly&nbsp;twice.</p></div>
+</div></div></section>
 
-<section class="band deep" id="me" aria-labelledby="me-h"><div class="row"><div class="rail"><p class="lab">Who you work with</p></div>
- <div class="me"><picture><source srcset="/brand/siddharth.webp" type="image/webp"><img src="/brand/siddharth.jpg" alt="Siddharth Shah" width="200" height="200"></picture><div><h2 id="me-h" style="margin-bottom:0">You work with me&nbsp;directly.</h2><p class="measure">I’ve spent 18 years across customer success, partnerships and product, most recently in digital&nbsp;advertising. Based in Los&nbsp;Angeles.</p></div></div>
-</div></section>
+<section class="x" id="free-check"><div class="w"><div class="two"><div><p class="k">Free report</p><h2>Find your blind&nbsp;spots</h2>
+<p class="sub">Your next customer may ask ChatGPT before they call you. See what they find there and on Google, what they can’t find, and what to fix&nbsp;first.</p>
+<div class="acts"><a class="btn" href="mailto:siddharth@upwardvx.com?subject=Free%20report%3A%20what%20customers%20find&amp;body=My%20business%20name%3A%20%0AMy%20website%20(or%20'none%20yet')%3A%20%0ATown%20or%20area%3A%20">See what customers&nbsp;find</a></div><p class="note" style="margin-top:14px">Opens an email. Send me your business name, website and&nbsp;town.</p></div>
+<div><div class="ask"><p class="q">Who’s good near me?</p><ol><li>Another business <span>Named</span></li><li>Another business <span>Named</span></li><li>Your business <span>Not&nbsp;mentioned</span></li></ol></div><p class="cap">Example of an AI answer, not a real&nbsp;result.</p></div></div></div></section>
 
-<section class="band" id="pricing" aria-labelledby="pricing-h"><div class="row"><div class="rail"><p class="lab">Price and terms</p></div>
- <div class="found"><h2 id="pricing-h">Price and&nbsp;terms.</h2><div class="ptable">
-<div class="terms"><strong>Setup, one&nbsp;job</strong><div class="amt">$1,500<small>plus any tax</small></div><div class="desc">Half when we&nbsp;sign.</div></div>
-<div class="terms"><strong>Looking after&nbsp;it</strong><div class="amt">$500<small>a month, plus any tax</small></div><div class="desc">Covers up to three jobs. Month to month. Stop any&nbsp;month.</div></div>
-<div class="terms"><strong>Software</strong><div class="amt">$0<small>markup</small></div><div class="desc">Your own accounts are billed to you at&nbsp;cost.</div></div>
-<div class="terms"><strong>Audit and&nbsp;roadmap</strong><div class="amt">$1,500<small>plus any tax</small></div><div class="desc">A ranked plan of the jobs worth handing off. Credited toward a build within 60&nbsp;days.</div></div>
-</div><p>First three clients, first job: your monthly fee won’t go up for 12 months, and you get everything back, setup included, if it hasn’t run cleanly twice within 30 days of you giving me access. In return I write up how it went, with your OK before anything is&nbsp;shared.</p><details class="full"><summary><span>Full terms</span></summary><dl id="terms">
-<div><dt>Setup, one&nbsp;job</dt><dd>Half when we sign, and I start once it’s paid. The other half is due once it has run cleanly twice after going live. If it hasn’t done that in its first 30 days live, you don’t owe it, I refund your first month, and you can stop&nbsp;right&nbsp;away.</dd></div>
-<div><dt>Looking after&nbsp;it</dt><dd>Starts when it goes live, month to month. One monthly fee covers up to three jobs. Weekly checks, small changes as your business changes, and whatever it needs to keep working. Stop any month. The AI account is in your name, and you get the written setup at go-live. If you stop, I hand it over so you can run it&nbsp;yourself.</dd></div>
-<div><dt>First three&nbsp;clients</dt><dd>If it hasn’t run cleanly twice within 30 days of you giving me access, I refund everything you’ve paid, setup included, instead of the refund above. Your monthly fee won’t go up for 12 months, and you can still stop any month. In return I write up how it went, and you approve what’s shared before it’s public. This covers your first job&nbsp;only.</dd></div>
-<div><dt>Software</dt><dd>Your own accounts are billed to you at cost, and you’ll know the price before we start. Anything I host is included in the monthly fee. The AI account must allow scheduled use, which usually means an API account, not a chat&nbsp;subscription.</dd></div>
-<div><dt>Audit and&nbsp;roadmap</dt><dd>Two calls and a review of your tools, then a written plan ranking the 3 to 5 jobs worth handing off first, with what each saves and costs to run. Half when we start, half when you get the plan, about 10 business days later. If you have me build one of the plan’s jobs within 60 days of getting it, the $1,500 you paid covers its setup. The monthly fee still applies. The plan is yours either&nbsp;way.</dd></div>
-</dl></details></div>
-</div></section>
-<section class="band deep" id="faq" aria-labelledby="faq-h"><div class="row"><div class="rail"><p class="lab">Questions</p></div>
- <h2 id="faq-h">Questions</h2>
- <div class="faq">
-  <details><summary>Do I need clean data&nbsp;first?</summary><p>No. It works from the records you already keep. If something’s missing or unclear, it holds that case for a person instead of&nbsp;guessing.</p></details>
-  <details><summary>Which tools do you work&nbsp;in?</summary><p>The ones you already use: email, your field-service or practice software, QuickBooks, Google Sheets, HubSpot and more. If it has an export or an API, it can probably work. Send me the name and I’ll check before you&nbsp;pay.</p></details>
-  <details><summary>Where does my data&nbsp;go?</summary><p>Only to the records the job needs, and you can switch off access any day. The AI account is in your name, on the provider and plan you choose. Ask, and I’ll answer in writing before you&nbsp;sign.</p></details>
-  <details><summary>What if nothing is worth&nbsp;automating?</summary><p>I’ll say so before you pay. If a $1,500 audit’s first call shows it isn’t worth doing, either of us can stop there, and I refund the $750 you paid up&nbsp;front.</p></details>
- </div>
-</div></section>
+<section class="x" id="pricing"><div class="w"><p class="k">Pricing</p><h2>Know the price before anything is&nbsp;built</h2><p class="sub">The first call is&nbsp;free.</p>
+<div class="g g3">
+<div class="c pr"><h3>Built for you</h3><p class="amt" data-price="Built for you"><small>from</small> <b>$2,000</b></p><p>One finished job: a website with your Google profile, one assistant that answers and books, or one set of connected&nbsp;tools.</p></div>
+<div class="c pr"><h3>Ongoing care</h3><p class="amt" data-price="Ongoing care"><b>$500</b> <small>a&nbsp;month</small></p><p>Optional. Monitoring, fixes and small changes for up to three jobs. Stop any&nbsp;month.</p></div>
+<div class="c pr"><h3>AI Strategy and Training</h3><p class="amt" data-price="AI Strategy and Training"><small>from</small> <b>$1,000</b> <small>a&nbsp;month</small></p><p>Working sessions with your team, and help between them. Month to&nbsp;month.</p></div>
+</div>
+<div class="g30" id="guarantee"><h3>Working within 30 days, or your money&nbsp;back</h3><p>“Working” means it has done the agreed job correctly, twice, on your real work. For a website, it means live and approved by you. The clock starts once you’ve approved the brief and given me access, and it pauses while I’m waiting on you. Bigger builds get their own date, written in the estimate. It covers the agreed work, not rankings on Google or&nbsp;ChatGPT.</p></div>
+<p class="note">Prices are before tax. Software, phone and AI usage fees are extra. You pay those companies directly, and your estimate shows the expected&nbsp;cost.</p></div></section>
+
+<section class="x" id="faq"><div class="w"><h2>Questions</h2>
+<div class="g g2 faq">
+<details><summary>What happens on the free&nbsp;call?</summary><p>You tell me what’s taking too much time. I tell you what I’d build first and roughly what it would cost. If it isn’t worth doing, I’ll say&nbsp;so.</p></details>
+<details><summary>Does everything you build use&nbsp;AI?</summary><p>No. A lot of it is connecting your tools so the same steps happen on their own. I use AI where something has to be read, answered or&nbsp;written.</p></details>
+<details><summary>Do I need to be&nbsp;technical?</summary><p>No. You show me how your team does the job now, give me access and approve what I&nbsp;build.</p></details>
+<details><summary>Do I have to change the tools I&nbsp;use?</summary><p>Almost never. I build on what you already&nbsp;have.</p></details>
+<details><summary>Can you guarantee I’ll show up in&nbsp;ChatGPT?</summary><p>No one honestly can. I fix the problems I can find and show you what&nbsp;changed.</p></details>
+<details><summary>What happens when something&nbsp;breaks?</summary><p>I test it before launch, and it’s set up to stop instead of guess when something is missing. Ongoing care covers monitoring and&nbsp;fixes.</p></details>
+<details><summary>Is my data&nbsp;safe?</summary><p>It runs in accounts under your name. Each build sees only what its job needs, and you can turn off access any&nbsp;time.</p></details>
+<details><summary>Do I have to pay for monthly&nbsp;care?</summary><p>No. It’s there if you want me to watch what I built, fix it and make small changes. You can stop any&nbsp;month.</p></details>
+</div></div></section>
+
+<div class="w"><div class="end"><div><h2>Tell me what you’d fix&nbsp;first</h2><p>I’m Sidd Shah, in Los Angeles, with 18 years in customer success, partnerships and product. In thirty minutes you’ll know what I’d build first and roughly what it would&nbsp;cost.</p></div><div class="r"><a class="btn" href="https://calendar.app.google/aUBpNXrjnjj6jeUE9" target="_blank" rel="noopener">Book a free&nbsp;call<span class="sr"> (opens in a new tab)</span></a><a class="m" href="mailto:siddharth@upwardvx.com">or email&nbsp;siddharth@upwardvx.com</a></div></div></div>
 </main>
-
-<footer class="band forest close"><div class="row"><div class="rail"><p class="lab">Start</p></div>
- <h2>Hand off your first&nbsp;job.</h2>
- <p>Pick the job and how long it takes you each week, then add a line on how you do it today. Within 2 business days I’ll send back a sample draft and what it would&nbsp;cost.</p>
- <form class="pick" id="pick" action="mailto:siddharth@upwardvx.com" onsubmit="return false">
-  <fieldset><legend class="lab">The job</legend><div class="chips"><label><input type="radio" name="job" value="Quotes gone quiet"><span>Quotes gone quiet</span></label><label><input type="radio" name="job" value="Overdue invoices"><span>Overdue invoices</span></label><label><input type="radio" name="job" value="Missing documents"><span>Missing documents</span></label><label><input type="radio" name="job" value="A weekly report"><span>A weekly report</span></label><label><input type="radio" name="job" value="Something else"><span>Something else</span></label></div></fieldset>
-  <fieldset><legend class="lab">Hours a week</legend><div class="chips"><label><input type="radio" name="hrs" value="Under 2"><span>Under 2</span></label><label><input type="radio" name="hrs" value="2 to 5"><span>2 to 5</span></label><label><input type="radio" name="hrs" value="5 to 10"><span>5 to 10</span></label><label><input type="radio" name="hrs" value="More than 10"><span>More than 10</span></label></div></fieldset>
- </form>
- <div class="cta"><a class="btn" id="pick-go" href="mailto:siddharth@upwardvx.com?subject=The%20job%20I%27d%20hand%20off%20first&amp;body=The%20job%3A%0A%0AHours%20a%20week%3A%0A%0ASoftware%3A">Email me one&nbsp;job&nbsp;↗</a><span class="addr">siddharth@upwardvx.com</span><button type="button" class="copy-email" data-copy aria-live="polite" hidden>Copy email</button></div>
- <p class="nocall">No call needed. Fake names are fine; I just need how the job&nbsp;works.</p>
- <div class="foot"><img class="logo" src="/brand/logos/wordmark-white.svg" alt="Upward Ventures" width="92" height="28" loading="lazy"><nav id="site-nav" aria-label="Site"><a href="#samples">Samples</a><a href="#how">How it works</a><a href="#tools">Tools</a><a href="#me">About</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="#terms">Terms</a></nav><span>© 2026 Upward Ventures · Los Angeles</span></div>
-</div></footer>
-<div class="sr-only" role="status" id="away-sr"></div>
-<div class="sr-only" role="status" id="book-sr"></div>
-<div class="away" hidden><p><span class="lab">While you were away (<span class="m"></span>),</span> nothing here needed&nbsp;you. <a href="#brief">Try a&nbsp;sample&nbsp;<span aria-hidden="true">↗</span></a></p><button type="button" class="x" aria-label="Close">×</button></div>
-
-<script>{
-const H=document.documentElement,MO=H.classList.contains('mo');
-/* menu: dialog with focus trap and Escape via showModal; JS off falls back to #site-nav */
-const btn=document.getElementById('menu-btn'),dlg=document.getElementById('menu'),cl=document.getElementById('menu-close');
-if(btn&&dlg&&dlg.showModal){btn.setAttribute('role','button');btn.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();btn.click()}});btn.addEventListener('click',e=>{e.preventDefault();dlg.showModal();btn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'});
- const shut=()=>{if(dlg.open)dlg.close()};cl.addEventListener('click',shut);dlg.querySelectorAll('ul a').forEach(a=>a.addEventListener('click',shut));
- dlg.addEventListener('close',()=>{btn.setAttribute('aria-expanded','false');document.body.style.overflow='';btn.focus({preventScroll:true})})}
-/* hero: the week settles into one note (desktop motion only), then Approve stamps it Sent */
-const desk=document.getElementById('desk'),okc=document.getElementById('okc'),ap=document.getElementById('approve');
-if(desk&&MO){desk.classList.add('mess');requestAnimationFrame(()=>setTimeout(()=>desk.classList.remove('mess'),900))}
-if(ap)ap.addEventListener('click',()=>{okc.classList.add('sent');{const s=okc.querySelector('.okrow span');if(s)s.textContent='Sent after your OK.';}const st=document.getElementById('okst'),q=document.getElementById('wk-q');
- st.textContent='Sent';st.className='state done';q.textContent='Sent';q.classList.remove('need');
- ap.textContent='Approved';ap.disabled=true;document.getElementById('okmore').hidden=false;okc.focus({preventScroll:true});document.getElementById('tally').textContent='Nothing needs you.'});
-/* picker: the chosen job and hours fill in the email; without JS the plain link stays */
-const pf=document.getElementById('pick'),pg=document.getElementById('pick-go');
-if(pf&&pg){const upd=()=>{const j=(pf.querySelector('[name=job]:checked')||{}).value,h=(pf.querySelector('[name=hrs]:checked')||{}).value,e=encodeURIComponent;
- const subj=j&&j!=='Something else'?'One job to hand off: '+j:"The job I'd hand off first";
- const body='The job: '+(j&&j!=='Something else'?j:'')+'\nHow I do it today: \n\nHours a week: '+(h||'')+'\n\nSoftware: ';
- pg.href='mailto:siddharth@upwardvx.com?subject='+e(subj)+'&body='+e(body)};
- pf.addEventListener('change',upd)}
-/* see it run: tabs with arrow keys; without JS all three panels stay stacked */
-const tabs=[...document.querySelectorAll('.tab')],nav=document.getElementById('tabs-nav');
-if(nav){nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Samples');
- const pick=(n,f)=>tabs.forEach((t,k)=>{const on=k===n,p=document.getElementById(t.getAttribute('aria-controls'));
-  t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;p.hidden=!on;if(on&&f)t.focus()});
- tabs.forEach((t,k)=>{t.setAttribute('role','tab');const p=document.getElementById(t.getAttribute('aria-controls'));p.setAttribute('role','tabpanel');p.tabIndex=0;
-  t.addEventListener('click',()=>pick(k));
-  t.addEventListener('keydown',e=>{const L=tabs.length,m={ArrowRight:(k+1)%L,ArrowLeft:(k+L-1)%L,Home:0,End:L-1}[e.key];if(m!=null){e.preventDefault();pick(m,1)}})});
- pick(0)}
-}</script>
-
-<script>
-(()=>{const ink=(t,on)=>{if(!t)return;if(!('IntersectionObserver' in window)){on.classList.add('inked');return}
-const io=new IntersectionObserver(es=>{if(es.some(e=>e.intersectionRatio>=.6||(e.isIntersecting&&e.intersectionRect.height>=innerHeight*.5))){on.classList.add('inked');io.disconnect()}},{threshold:[0,.25,.6]});io.observe(t)};
-const a=document.querySelector('.away');let gone=0;
-const show=m=>{a.querySelector('.m').textContent=m+' min';a.hidden=false;document.getElementById('away-sr').textContent='While you were away ('+m+' min), nothing here needed you.'};
-a.querySelector('a').addEventListener('click',()=>{a.hidden=true});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){gone=Date.now();return}
-if(!gone||Date.now()-gone<60000)return;let seen;try{seen=sessionStorage.getItem('uvx-away')}catch(e){}if(seen)return;
-try{sessionStorage.setItem('uvx-away','1')}catch(e){}show(Math.max(1,Math.round((Date.now()-gone)/60000)))});
-a.querySelector('.x').addEventListener('click',()=>{a.hidden=true});
-addEventListener('keydown',e=>{if(e.key==='Escape')a.hidden=true});
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* off-desk tab: after 2s hidden, forest stamp favicon and a quiet title; restored at once on return */
-const off='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15.5" fill="#1E3A2F"/><circle cx="16" cy="16" r="12.4" fill="none" stroke="#F3EEE4" stroke-width="1.2" opacity=".5"/><path d="M11 21 20.5 11.5M13.5 11.5h7v7" fill="none" stroke="#F3EEE4" stroke-width="3" stroke-linecap="square"/></svg>');
-let hideT=0,saved=null;
-const icons=[...document.querySelectorAll('link[rel="icon"]')],attrs=['href','type','sizes'];
-document.addEventListener('visibilitychange',()=>{clearTimeout(hideT);
-if(document.hidden){if(!saved)hideT=setTimeout(()=>{saved={t:document.title,i:icons.map(l=>attrs.map(k=>l.getAttribute(k)))};
-icons.forEach(l=>{l.removeAttribute('sizes');l.type='image/svg+xml';l.href=off});document.title='Nothing needs you · Upward Ventures'},2000);return}
-if(!saved)return;icons.forEach((l,n)=>attrs.forEach((k,j)=>{const v=saved.i[n][j];v==null?l.removeAttribute(k):l.setAttribute(k,v)}));document.title=saved.t;saved=null});
-/* booking slip: plain same-tab clicks only; the page normally unloads mid-cycle */
-const bs=document.createElement('div'),bsr=document.getElementById('book-sr');let bkT=0,bkT2=0;
-bs.className='bkslip';bs.hidden=true;bs.setAttribute('aria-hidden','true');
-bs.innerHTML='<span class="bkdots"><i></i><i></i><i></i><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 10.6 10.4 5.6M6.9 5.6h3.5v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></span><span>Opening the calendar</span>';
-const bkReset=()=>{clearTimeout(bkT);clearTimeout(bkT2);bs.hidden=true;bs.classList.remove('on','off');bsr.textContent=''};
-const bkClose=()=>{bsr.textContent='';if(RM)return bkReset();bs.classList.remove('on');bs.classList.add('off');bkT2=setTimeout(bkReset,170)};
-document.querySelectorAll('a[href^="https://calendar.app.google/"]').forEach(l=>l.addEventListener('click',e=>{
-if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||(l.target&&l.target!=='_self'))return;
-bkReset();const p=l.parentNode;p.appendChild(bs);bs.hidden=false;
-let x=l.offsetLeft+14;const r=x+bs.offsetWidth>p.clientWidth;if(r)x=l.offsetLeft+l.offsetWidth-bs.offsetWidth;
-bs.classList.toggle('r',r);bs.style.left=Math.max(0,x)+'px';bs.style.top=(l.offsetTop+l.offsetHeight+3)+'px';
-if(!RM){void bs.offsetWidth;bs.classList.add('on')}bsr.textContent='Opening the calendar';bkT=setTimeout(bkClose,8000)}));
-addEventListener('pageshow',bkReset);})();
-</script>
-<script>{/* copy email: reads the address from the closing mailto; only shown when the clipboard API is there */
-const a=document.getElementById('pick-go');if(a&&navigator.clipboard)document.querySelectorAll('[data-copy]').forEach(b=>{b.hidden=false;let t=0;
- b.addEventListener('click',()=>{const m=decodeURIComponent((a.getAttribute('href')||'').replace(/^mailto:/,'').split('?')[0]);
-  navigator.clipboard.writeText(m).then(()=>{b.textContent='Copied';clearTimeout(t);t=setTimeout(()=>{b.textContent='Copy email'},2000)},()=>{})})})}</script>
-</body></html>
+<footer><div class="w"><span>© 2026 UpwardVX, a trading name of High Leverage&nbsp;LLC</span><a href="#services">Services</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><button type="button" id="theme" hidden>Dark mode</button></div></footer>
+<script src="/site.js"></script>
+</body>
+</html>
