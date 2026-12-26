@@ -54,7 +54,7 @@
 .hero{overflow-x:clip}
 /* a real example in the open box */
 .opn .art{display:none}.opn .on .bdg{opacity:0}
-.opn .pic{position:absolute;right:22px;top:22px;bottom:22px;width:min(330px,48%);display:grid;place-items:center;border-radius:10px;background:var(--bg) radial-gradient(var(--line) 1.1px,transparent 1.2px) 0 0/22px 22px;opacity:0;transform:translateY(26px);transition:opacity .15s,transform .15s}
+.opn .pic{position:absolute;right:22px;top:22px;bottom:22px;width:min(330px,48%);display:grid;place-items:center;border-radius:10px;background:var(--bg);opacity:0;transform:translateY(26px);transition:opacity .15s,transform .15s}
 .opn .on .pic{opacity:1;transform:none;transition:opacity .35s .15s,transform .5s .12s cubic-bezier(.2,.8,.2,1)}
 .opn .pic svg{display:block;width:108%;margin:0 -4%;height:auto}
 .opn .in{width:calc(100% - min(330px,48%) - 74px)}.opn h3{font-size:34px}
