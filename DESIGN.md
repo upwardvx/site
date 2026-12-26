@@ -41,9 +41,8 @@ Hanken Grotesk, self-hosted in `public/fonts/`. Nothing else, and never a serif.
 Prices and step numbers are weight 700. No line may end on a single word: headings and short lines use `text-wrap:balance`, paragraphs `pretty`, and `&nbsp;` goes before the last word where that isn't enough.
 
 ## Accents
-One style, always thick, always behind the words, drawn once when first seen.
+One style, always thick, always an underline behind the words, drawn once when first seen.
 - Underline: a solid band in `mark` over the bottom third of the letters. On dark panels it is #0062E0. One per heading at most, on the words that matter.
-- Circle: the same color, a marker stroke about an eighth of the text size. One a page, on the promise that matters most.
 - Step line: 6px accent on computers, 4px on phones.
 - Never a thin line under or around words. Ordinary links keep a normal underline.
 
@@ -88,4 +87,4 @@ Once each, small, and always upward: headline letters rise near the pointer, hea
 - The free scorecard arrives within 3 business days.
 
 ## Ruled out
-Tried or rejected by Sidd, so don't bring them back: scrolling upward or section by section, thin underlines and circles, serif fonts, cream or yellowish backgrounds, yellow or lime, navy with coral, purple-leaning blue, big pictures with text under them, before and after cards, scattered logos, plain service rows, "pick your trade" tabs, a photo or long story about Sidd, "for you / not for you" lists, live weather.
+Tried or rejected by Sidd, so don't bring them back: scrolling upward or section by section, thin underlines, hand-drawn circles around words, serif fonts, cream or yellowish backgrounds, yellow or lime, navy with coral, purple-leaning blue, big pictures with text under them, before and after cards, scattered logos, plain service rows, "pick your trade" tabs, a photo or long story about Sidd, "for you / not for you" lists.
