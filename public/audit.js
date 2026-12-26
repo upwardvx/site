@@ -28,7 +28,7 @@
   function mail(v){var u=site(v[1]),o={access_key:key,from_name:'UpwardVX Free audit',subject:'Free audit for '+v[0],replyto:v[2],'Business':v[0]};
     o[u?'Website':'Town']=u||v[1];o.email=v[2];o['Send the audit by']=due();o['See them on Google']='https://www.google.com/search?q='+encodeURIComponent(v[0]+' '+v[1]);return o}
   if(sample)note.textContent='Sample, nothing is\u00a0sent.';
-  f.addEventListener('input',function(e){if(e.target===trap)return;f.style.setProperty('--p',8+Math.min(92,ins.filter(good).length*28)+'%');clear(e.target)});
+  f.addEventListener('input',function(e){if(e.target===trap)return;f.style.setProperty('--p',Math.min(100,ins.filter(good).length*34)+'%');clear(e.target)});
   f.addEventListener('submit',function(e){e.preventDefault();
     if(busy||f.classList.contains('done'))return;
     var bad=ins.filter(function(i){return!good(i)});

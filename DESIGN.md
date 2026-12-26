@@ -85,7 +85,7 @@ Home's closing only, and with the altimeter it's the last plane touch on the sit
 Colors used only inside this picture: `#EDF2F8`, `#DDE6F0`, `#8FC7FF`, `#D3DDE9`, `#E9EFF6`, `#2563C4`, `#DCE4ED`, `#F6F9FC`, `#F2F6FA`, `#D5DEE9`, `#B9C6D5`, `#1A2A3F`, `#101C2B`, `#0B1522`, `#33475F`, `#152335`, `#24364B`, `#22344A`, `#344A64`, `#31465F`, `#1D2E42`, `#040C1B`, `#143A72`, `#081630`, `#1D4A86`, `#1B4F96`, `#9CC8F5`, `#1F7BE8`, `#BFE0FF`, `#0A66DA`, `#B5DAFF`, `#134F9F`, `#0A2A5C`, `#4E8FD6`, `#061227`, `#163F7C`.
 
 ## The boarding pass
-The free audit form on `/digital-presence/#audit`, on the page and never a popup, never on home. It really sends (Sidd, 26 December 2026). It stays light in dark mode, like paper. It asks for a business name, a website (or town and state), and an email, and sends them to siddharth@upwardvx.com through Web3Forms. The logo sits across the top. When the service confirms, the boxes turn into a receipt: a check badge lands once, "Got it. I'll get started.", their own details, and a small link to the free call. Until then it says only "Sending"; if it fails, it says so and shows the email address. The visitor gets no automatic email. A hidden extra box catches spam, with no puzzle. In the private preview it says "Sample, nothing is sent." Without JavaScript a plain email link shows instead.
+The free audit form on `/digital-presence/#audit`, on the page and never a popup, never on home. It really sends (Sidd, 26 December 2026). It stays light in dark mode, like paper. It sits straight, never tilted. The barcode shows faintly from the start and darkens as the boxes are filled. It asks for a business name, a website (or town and state), and an email, and sends them to siddharth@upwardvx.com through Web3Forms. The logo sits across the top. When the service confirms, the boxes turn into a receipt: a check badge lands once, "Got it. I'll get started.", their own details, and a small link to the free call. Until then it says only "Sending"; if it fails, it says so and shows the email address. The visitor gets no automatic email. A hidden extra box catches spam, with no puzzle. In the private preview it says "Sample, nothing is sent." Without JavaScript a plain email link shows instead. A link beside it opens `/sample-audit/`, the full report for a made-up plumber in the same style.
 Colors used only on it: `#DCE6F1`, `#B9CDE4`, `#8FA3BA`, `#66768A`.
 
 ## What each button does
@@ -99,7 +99,7 @@ Colors used only on it: `#DCE6F1`, `#B9CDE4`, `#8FA3BA`, `#66768A`.
 
 ## Promises and prices
 `/terms/` is the full version; `scripts/check-prices.js` holds the prices.
-- Built for you from $2,000. Ongoing care $500 a month, optional, stop any month, up to three builds. AI Consulting $1,000 a month flat, stop any month.
+- Built for you from $2,000. Monthly care $500 a month, optional, stop any month, up to three builds. AI Consulting $1,000 a month flat, stop any month.
 - Working within 30 days, or your money back. Fixes are free for 30 days after launch.
 - Care: a reply within one business day, and a short monthly note of what was checked, fixed and changed.
 - Every AI assistant says it's an AI, keeps the same phone number, sends the owner the details of every conversation, and lets a caller ask for a person. If nobody is free, it takes a message. Never say a person is always available.

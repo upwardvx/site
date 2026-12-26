@@ -73,7 +73,7 @@
     if(window.fetch&&/^https?:$/.test(location.protocol))fetch('/weather.json').then(function(r){return r.ok?r.json():null}).then(function(w){if(w&&typeof w.f==='number'&&w.f>-20&&w.f<135){air=w;tell()}}).catch(function(){})}
   /* altimeter: the ground at the top, 35,000 feet when the closing panel is on screen */
   var al=$('.alt'),en=$('.end'),cur=0,run=0;
-  if(al&&en){var num=al.querySelector('b'),climb=function(){var r=en.getBoundingClientRect(),full=r.top+scrollY+Math.min(r.height,innerHeight*.8)-innerHeight,g=35000*Math.max(0,Math.min(1,scrollY/Math.max(full,1)));
+  if(al&&en){var ft=$('footer'),num=al.querySelector('b'),climb=function(){al.classList.toggle('gone',!!ft&&ft.getBoundingClientRect().top<innerHeight-10);var r=en.getBoundingClientRect(),full=r.top+scrollY+Math.min(r.height,innerHeight*.8)-innerHeight,g=35000*Math.max(0,Math.min(1,scrollY/Math.max(full,1)));
       cur=calm?g:cur+(g-cur)*.12;if(Math.abs(g-cur)<8)cur=g;num.textContent=(Math.round(cur/50)*50).toLocaleString('en-US');run=cur!==g?requestAnimationFrame(climb):0},
       go=function(){if(!run)run=requestAnimationFrame(climb)};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);go()}
   /* the plane window: the sky by Los Angeles time, and a shade that works the menu's light and dark button */
