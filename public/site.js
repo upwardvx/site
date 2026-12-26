@@ -33,6 +33,18 @@
     for(var i=0;i<3;i++){var copy=ul.cloneNode(true);copy.setAttribute('aria-hidden','true');run.appendChild(copy)}
   });
 
+  /* tool logos: the name shows above the one you point at */
+  var wall=document.querySelector('.works .lgs');
+  if(wall&&matchMedia('(hover:hover)').matches){
+    var tip=document.createElement('div');tip.className='tip';tip.setAttribute('aria-hidden','true');document.body.appendChild(tip);
+    wall.querySelectorAll('li').forEach(function(li){
+      var name=li.title;li.removeAttribute('title');
+      li.addEventListener('pointerenter',function(){var r=li.getBoundingClientRect();tip.textContent=name;tip.style.left=Math.min(innerWidth-70,Math.max(70,r.left+r.width/2))+'px';tip.style.top=r.top-4+'px';tip.classList.add('on')});
+      li.addEventListener('pointerleave',function(){tip.classList.remove('on')});
+    });
+    addEventListener('scroll',function(){tip.classList.remove('on')},{passive:true});
+  }
+
   /* demo tabs: without this script every example shows, one after another */
   document.querySelectorAll('.lab').forEach(function(lab){
     var tabs=[].slice.call(lab.querySelectorAll('.tabs button')),panes=[].slice.call(lab.querySelectorAll('.pane'));
