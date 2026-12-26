@@ -4,7 +4,7 @@
   var f=document.getElementById('pass');if(!f)return;
   var note=f.querySelector('.pn'),btn=f.querySelector('button'),trap=f.querySelector('.pt input'),label=btn.innerHTML,busy=false,
     ins=[].slice.call(f.querySelectorAll('label:not(.pt) input')),sample=f.hasAttribute('data-sample'),key=f.getAttribute('data-key'),
-    ASK={biz:'Add your business\u00a0name.',web:'Add your website, or your\u00a0town.',mail:'Add an email I can send it\u00a0to.'};
+    ASK={biz:'Add your business\u00a0name.',web:'Add your website, or your town and\u00a0state.',mail:'Add an email I can send it\u00a0to.'};
   function clear(i){i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby');var e=document.getElementById('e-'+i.name);if(e)e.remove()}
   function ask(i){var p=document.createElement('p');p.className='pe';p.id='e-'+i.name;p.textContent=ASK[i.name];i.parentNode.after(p);i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',p.id)}
   function good(i){var v=i.value.trim();return i.type==='email'?/^\S+@\S+\.\S+$/.test(v):!!v}
