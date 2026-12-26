@@ -69,7 +69,7 @@
 
 .boxes .opn{height:470px}h1:focus,h2:focus{outline:none}
 /* home keeps the service pages' pace: big section headings, room between sections, no rules */
-@media (min-width:980px){main h2{font-size:52px;line-height:1.04;letter-spacing:-.038em}.works h2{max-width:900px}section.x .w{padding-top:84px;padding-bottom:0}section.x .w::before{display:none}section.x+section.x .w{padding-top:104px}.end{margin-top:104px;padding:72px 60px;margin-bottom:84px}.works{padding:84px 0 76px}}
+@media (min-width:980px){main h2{font-size:52px;line-height:1.04;letter-spacing:-.038em}.works h2{max-width:900px}.end{padding:72px 60px}}
 @media print{.boxes .opn{height:auto}}
 /* thick underlines for the key words. Drawn once, when seen */
 .pen{--ink:var(--mark);position:relative;display:inline-block;white-space:nowrap}
@@ -136,3 +136,6 @@ details.dd{border:0;align-self:center}.mm summary::after{content:none!important}
 
 /* the opening example's morning message: a label over each line */
 .rr{align-items:flex-start;padding:9px 0}.rr svg{margin-top:3px}.rr span{text-wrap:pretty;line-height:1.4}.rr b{display:block;font-weight:600}.rr .ok{align-self:center}.tag.day{font-size:15px;color:var(--text)}
+/* services on the tint: the palest box keeps an edge */
+.wash .opn li:first-child a{box-shadow:inset 0 0 0 1px var(--line)}
+.night .w{padding-top:calc(var(--room) + 20px);padding-bottom:calc(var(--room) + 20px)}
