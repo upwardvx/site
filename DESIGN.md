@@ -19,7 +19,7 @@ Variables at the top of `public/site.css`, with a light and a dark set. Pages fo
 | hover | #004FB8 | #7CBBFF | accent, pointed at |
 | mark | #C2E1FF | #0B4A94 | the thick marker, picture panels |
 | in / out | #EBF1F8 / #0A1626 | #1B2A3D / #12467F | chat bubbles |
-| panel | #0A1626 | #16263A | closing and promise panels, text on them #FFFFFF and #B3C0D0 |
+| panel | #0A1626 | #16263A | closing panels and home's promise band, text on them #FFFFFF and #B3C0D0 |
 
 Service boxes on home, left to right: light #DCEBFF, #9CCAFF, #0062E0, #0A1626; dark #12263F, #0B3D80, #0062E0, #8CC4FF. White buttons on dark panels turn #E4E9F5 when pointed at. Tool logos show their own brand color only when pointed at.
 
@@ -30,7 +30,8 @@ Hanken Grotesk, self-hosted in `public/fonts/`. Nothing else, and never a serif.
 |---|---|---|---|
 | h1, service pages | 80px | 46px | weight 600, tight |
 | h1, every other page | 58 to 60px | about 37 to 42px | weight 600, tight |
-| h2, home and service pages | 52px | 30px | weight 600 |
+| h2, home | 52px | 30px | weight 600 |
+| h2, service pages | 52px, smaller ones 30px | up to 36px, smaller ones 26px | weight 600 |
 | h2, demo pages | 42px | 30px | weight 600 |
 | body | 16 to 18px | 16px | weight 400 |
 | label above a heading | 14px | 14px | muted, weight 400 |
@@ -46,7 +47,7 @@ One style, always thick, always behind the words, drawn once when first seen.
 
 ## Buttons and cards
 - Buttons are pills. The main one carries the logo's arrow in a circle; pointed at, the arrow leaves up and to the right.
-- Cards have 14px corners, demo and closing panels 18px. Prices, steps, questions and lists use rules, not boxes.
+- Cards and closing panels have 14px corners, demo panels 18px. Prices, steps, questions and lists use rules, not boxes.
 - One big blue shape a page at most.
 
 ## Menu
@@ -56,7 +57,7 @@ Services, How it works, Pricing, Examples, About, FAQ, the light and dark switch
 Two stacked words in `text`, arrow badge in `accent`, from `public/brand/logos/logo.svg#uv`, 36px high. The arrow alone is the browser icon and profile picture. In text it's "Upward Ventures"; the address is upwardvx.com.
 
 ## Pages
-- **Scrolling: every page scrolls down, the normal way.** Sidd decided this on 26 December 2026 after trying an upward version. No page takes over the wheel, snaps, or scrolls sideways as a whole. "Upward" lives in the logo, the arrows and home's closing line.
+- **Scrolling: every page scrolls down, the normal way.** Sidd decided this on 26 December 2026 after trying an upward version. No page takes over the wheel, or snaps or scrolls sideways as a whole. "Upward" lives in the logo, the arrows and home's closing line.
 - **Home:** opening with a chat sample, tools, services, how it works, pricing, questions, closing. Services are a line of four boxes; pointing at one opens it, and on phones, tablets and with reduced motion all four are open. Tools are two rows of six-sided shapes, grey until pointed at, named above the top row and below the bottom row. The section says "works with", never "partner" or "client". The closing is "We've reached cruising altitude."
 - **Service pages:** one layout for four pages. Name, one line, four facts and small print beside a small drawing; what it does beside one big sample, with the promise card overlapping it; three cards; how it works in four steps; questions; tools (Digital Presence: the free scorecard); free call; next service. About 4,000px long at 1280 and 5,500px at 375. One paragraph after the lead, 3 to 5 questions, 4 steps, 3 cards. A fact appears once. To add something, take something out. On phones the three cards slide sideways with the next one showing.
 - **About:** short, no photo.
@@ -79,7 +80,7 @@ Once each, small, and always upward: headline letters rise near the pointer, hea
 ## Promises and prices
 `/terms/` is the full version; `scripts/check-prices.js` holds the prices.
 - Built for you from $2,000. Ongoing care $500 a month, optional, stop any month, up to three builds. AI Strategy and Training from $1,000 a month.
-- Working within 30 days, or your money back. Fixes are free for the first 30 days after launch.
+- Working within 30 days, or your money back. Fixes are free for 30 days after launch.
 - Care: a reply within one business day, and a short monthly note of what was checked, fixed and changed.
 - Every AI assistant says it's an AI, keeps the same phone number, sends the owner the details of every conversation, and lets a caller ask for a person. If nobody is free, it takes a message. Never say a person is always available.
 - The free scorecard arrives within 3 business days.
