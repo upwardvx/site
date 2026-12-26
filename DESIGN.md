@@ -103,7 +103,7 @@ Colors used only on it: `#F1F6FC`, `#B9CDE4`, `#8FA3BA`, `#66768A`.
 - Working within 30 days, or your money back. Fixes are free for 30 days after launch.
 - Care: a reply within one business day, and a short monthly note of what was checked, fixed and changed.
 - Every AI assistant says it's an AI, keeps the same phone number, sends the owner the details of every conversation, and lets a caller ask for a person. If nobody is free, it takes a message. Never say a person is always available.
-- The free audit arrives within 3 business days.
+- The name is "Free audit", everywhere, with no other name for it (locked 26 December 2026 unless Sidd objects). It arrives within 3 business days.
 
 ## Ruled out
 Tried or rejected by Sidd, so don't bring them back: scrolling upward or section by section, thin underlines, hand-drawn circles around words, serif fonts, cream or yellowish backgrounds, yellow or lime, navy with coral, purple-leaning blue, big pictures with text under them, before and after cards, scattered logos, plain service rows, "pick your trade" tabs, a photo of Sidd anywhere but About, a long story about Sidd, dots around the mouse, "for you / not for you" lists.
