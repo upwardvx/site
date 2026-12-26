@@ -1,0 +1,11 @@
+/* menu and footer, on every page. Load last. */
+.sv>div{width:348px}.sv strong{display:block;font-weight:600}.sv a span{display:block;font-size:14px;line-height:1.4;font-weight:400;color:var(--muted)}
+header [aria-current],.dd:not(.mm):has([aria-current])>summary{color:var(--accent)}.dd [aria-current]{background:var(--in)}
+.mm>div>b:first-child{border-top:0;margin-top:0}
+.ft.w{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:36px 32px;padding-top:52px;padding-bottom:28px}
+.ft .fb{line-height:1.5;margin:0}.ft .fb p{margin-top:10px;max-width:270px}.ft .fb .logo+p{margin-top:18px}.ft .fb a{color:var(--text);font-weight:500}.ft .fb a:hover{color:var(--accent)}
+.ft nav{display:block;font-weight:400}.ft h2{font-size:15px;line-height:1.4;letter-spacing:0;font-weight:600;color:var(--text);margin-bottom:8px}.ft li a{display:inline-block;padding:5px 0}.ft [aria-current]{color:var(--accent)}
+.ft .fl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 24px;border-top:1px solid var(--line);padding-top:22px;font-size:14px}
+@media (max-width:860px){.ft.w{grid-template-columns:repeat(3,minmax(0,1fr))}.ft .fb{grid-column:1/-1}.ft .fb p{max-width:none}}
+@media (max-width:760px){.ft.w{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;padding-top:40px}.ft .fb{grid-column:1/-1}.ft .fb p{margin-top:0;max-width:none}.ft .fb .logo+p{margin:14px 0 4px}.ft nav a:not(.btn){display:inline-flex}.ft li a{padding:0}.ft h2{margin-bottom:2px}}
+.rt{rotate:-90deg}
