@@ -1,68 +1,49 @@
 #!/usr/bin/env node
 // Prices are written by hand on every page. This is the one place they're defined:
-// it fails if any page's price rows, FAQ prices or schema.org offers drift from it.
+// it fails if a price card, a sentence or the schema.org offer drifts from it.
 // Usage: node scripts/check-prices.js   (no dependencies)
 const fs = require('fs');
 const path = require('path');
 
 const PRICES = {
-  'Setup, one job': '$1,500',
-  'Looking after it': '$500',
-  'Software': '$0',
-  'Audit': '$1,500',
-  'Audit and roadmap': '$1,500',
+  'Built for you': '$2,000',
+  'Ongoing care': '$500',
+  'AI Strategy and Training': '$1,000',
 };
-const SETUP = 1500, MONTHLY = 500, AUDIT = 1500;
+const MONTHLY = ['$500', '$1,000'];
 
 const pub = path.join(__dirname, '..', 'public');
-const pages = [];
-(function walk(dir) {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) walk(p);
-    else if (e.name === 'index.html') pages.push(p);
-  }
-})(pub);
-
-const norm = s => s.replace(/&nbsp;| /g, ' ').replace(/\s+/g, ' ').trim();
-const money = s => Number(s.replace(/[$,]/g, ''));
+const pages = fs.readdirSync(pub, { recursive: true })
+  .filter(f => f.endsWith('.html')).map(f => path.join(pub, f));
 const errors = [];
-let rows = 0;
+let cards = 0;
 
 for (const file of pages) {
   const rel = path.relative(pub, file);
   const html = fs.readFileSync(file, 'utf8');
 
-  // Price table rows: <strong>Label</strong><div class="amt">$X<small>
-  for (const m of html.matchAll(/<strong>([^<]+)<\/strong><div class="amt">([^<]+)<small>/g)) {
-    const label = norm(m[1]), amt = m[2].trim();
-    if (!(label in PRICES)) continue;
-    rows++;
-    if (amt !== PRICES[label]) errors.push(`${rel}: "${label}" shows ${amt}, expected ${PRICES[label]}`);
+  for (const m of html.matchAll(/data-price="([^"]+)">(?:<small>from<\/small> )?<b>([^<]+)<\/b>/g)) {
+    cards++;
+    if (m[2] !== PRICES[m[1]]) errors.push(`${rel}: "${m[1]}" shows ${m[2]}, expected ${PRICES[m[1]]}`);
   }
 
-  // Prose prices: "$N to set up" and "$N a month" anywhere in visible copy.
-  const text = norm(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' '));
-  for (const m of text.matchAll(/\$([\d,]+) to set up/g))
-    if (money(m[1]) !== SETUP) errors.push(`${rel}: "$${m[1]} to set up", expected $${SETUP}`);
-  for (const m of text.matchAll(/\$([\d,]+) a month/g))
-    if (money(m[1]) !== MONTHLY) errors.push(`${rel}: "$${m[1]} a month", expected $${MONTHLY}`);
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+  for (const m of text.matchAll(/[Bb]uilds (?:from|start at) (\$[\d,]+)/g))
+    if (m[1] !== PRICES['Built for you']) errors.push(`${rel}: "${m[0]}", expected ${PRICES['Built for you']}`);
+  for (const m of text.matchAll(/(\$[\d,]+) a month/g))
+    if (!MONTHLY.includes(m[1])) errors.push(`${rel}: "${m[0]}" is not a price we charge`);
 
-  // schema.org offers
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
-    let data;
-    try { data = JSON.parse(m[1]); } catch (e) { errors.push(`${rel}: ld+json does not parse (${e.message})`); continue; }
-    const offers = [].concat(data.offers || []);
-    for (const o of offers) {
-      const want = /audit/i.test(data.name || '') ? AUDIT : SETUP;
-      if (Number(o.price) !== want) errors.push(`${rel}: schema offer price ${o.price}, expected ${want}`);
-    }
+    const offer = JSON.parse(m[1]).offers;
+    if (offer && '$' + Number(offer.price).toLocaleString('en-US') !== PRICES[offer.name])
+      errors.push(`${rel}: schema offer "${offer.name}" is ${offer.price}, expected ${PRICES[offer.name]}`);
   }
 }
 
-if (!rows) errors.push('no price rows found: the page markup changed, so update this script');
+if (cards < 9) errors.push(`found ${cards} price cards, expected at least 9: did the markup change?`);
 if (errors.length) {
   console.error(`check-prices: ${errors.length} problem(s)\n  ` + errors.join('\n  '));
   process.exit(1);
 }
-console.log(`check-prices: ${rows} price rows across ${pages.length} pages match`);
+console.log(`check-prices: ${cards} price cards across ${pages.length} pages match`);
