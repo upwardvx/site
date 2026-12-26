@@ -20,6 +20,11 @@
     });
   }
 
+  /* the logo's arrow on the main buttons */
+  document.querySelectorAll('main .btn[href*="calendar"]').forEach(function(b){
+    var s=document.createElement('span');s.className='go';s.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>';b.appendChild(s);
+  });
+
   /* sample approve buttons: nothing is sent, the label just changes */
   document.querySelectorAll('.ok').forEach(function(b){
     var note=b.parentNode.querySelector('[data-after]'),before=note&&note.textContent;
