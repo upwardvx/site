@@ -12,8 +12,9 @@ Variables at the top of `public/site.css`, with a light and a dark set. Pages fo
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | bg | #FFFFFF | #0A121C | page |
-| soft | #F3F7FC | #111C2A | tools section, footer, picture panels |
+| soft | #F3F7FC | #111C2A | every other section (`.wash`), footer, picture panels |
 | card | #FFFFFF | #111C2A | cards |
+| lift | #FFFFFF | #16263A | cards on a tinted section, so they stay visible in dark |
 | text | #0A1626 | #EFF5FC | headings and body |
 | muted | #4C5B6E | #A3B3C6 | supporting text, small labels |
 | line | #D8E1EC | #26364A | borders and rules |
@@ -21,7 +22,7 @@ Variables at the top of `public/site.css`, with a light and a dark set. Pages fo
 | hover | #004FB8 | #7CBBFF | accent, pointed at |
 | mark | #C2E1FF | #0B4A94 | the thick marker, picture panels |
 | in / out | #EBF1F8 / #0A1626 | #1B2A3D / #12467F | chat bubbles |
-| panel | #0A1626 | #16263A | closing panels and home's promise band, text on them #FFFFFF and #B3C0D0 |
+| panel | #0A1626 | #16263A | closing panels, home's promise band and home's dark section (`.night`), text on them #FFFFFF and #B3C0D0 |
 
 Service boxes on home, left to right: light #DCEBFF, #9CCAFF, #0062E0, #0A1626; dark #12263F, #0B3D80, #0062E0, #8CC4FF. White buttons on dark panels turn #E4E9F5 when pointed at. Tool logos show their own brand color only when pointed at.
 
@@ -61,11 +62,31 @@ Two stacked words in `text`, arrow badge in `accent`, from `public/brand/logos/l
 
 ## Pages
 - **Scrolling: every page scrolls down, the normal way.** Sidd decided this on 26 December 2026 after trying an upward version. No page takes over the wheel, or snaps or scrolls sideways as a whole. "Upward" lives in the logo, the arrows and home's closing line.
-- **Home:** opening with one sample: a website request at 9:02 PM with an automatic reply, then one 7:30 AM message to the owner (approved by Sidd, 26 December 2026; keep it this simple, and keep the calls example on `/plumbing`), tools, services, how it works, pricing, questions, closing. Services are a line of four boxes; pointing at one opens it, and on phones, tablets and with reduced motion all four are open. Tools are two rows of six-sided shapes, grey until pointed at, named above the top row and below the bottom row. The section says "works with", never "partner" or "client". Pricing is three equal boxes: Free audit (the only one with a strong 2px border), I build it, AI Consulting. The closing is "We've reached cruising altitude." beside a plane window.
+- **Home:** opening with one sample: a website request at 9:02 PM with an automatic reply, then one 7:30 AM message to the owner (approved by Sidd, 26 December 2026; keep it this simple, and keep the calls example on `/plumbing`), services, how it works, tools, pricing, questions, closing. Services are a line of four boxes; pointing at one opens it, and on phones, tablets and with reduced motion all four are open. Tools are two rows of six-sided shapes, grey until pointed at, named above the top row and below the bottom row. The heading is "Keep the tools you already use", never "partner", "client" or "integrations". Pricing is three equal boxes: Free audit (the only one with a strong 2px border), I build it, AI Consulting. The closing is "We've reached cruising altitude." beside a plane window.
 - **Service pages:** one layout for four pages. Name, one line, four facts and small print beside a small drawing; what it does beside one big sample, with the promise card overlapping it; three cards; how it works in four steps; questions; tools (Digital Presence: the free audit); free call; next service. About 4,000px long at 1280 and 5,500px at 375. One paragraph after the lead, 3 to 5 questions, 4 steps, 3 cards. A fact appears once. To add something, take something out. On phones the three cards slide sideways with the next one showing.
 - **About:** Sidd's photo on the left (the one from the personal site, our own copy, `/brand/sidd.jpg`; approved 26 December 2026), name and short text on the right, one number, one free-call button, then two questions. It never links to the personal site, which names the current employer.
 - **Demo pages:** one tabbed panel each: what came in, what it did, what's left for you.
-- Space between sections: about 100px on home and service pages, 68px on demos, 52 to 64px on phones.
+- Space above and below every section is one variable, `--room`: 92px, 56px on phones. Home's dark section gets 20px more.
+
+## Page templates
+Sidd asked for these on 26 December 2026. **A new page starts as a copy of the page named here**, keeps the order, and changes only words and drawings.
+
+Backgrounds change edge to edge when the subject changes. White is the default; `class="wash"` is the pale tint; `class="night"` is the dark one. Rules:
+- Two tinted sections never touch, and the last section before the footer is white, because the footer is tinted.
+- Dark is one section on home and nowhere else. Other pages get their dark moment from the closing box.
+- A tinted section has a 1px `line` at its top and bottom, and there are no other lines between sections.
+- `mark` and `accent` are never a section background, and backgrounds never change as you scroll.
+- Cards on a tint use `card`, which becomes `lift` there by itself.
+
+| Page type | Copy this | Sections, top to bottom |
+|---|---|---|
+| Home | `index.html` | opening: white; services: tint; how it works: dark; tools: tint; pricing: white; questions: tint; closing box: white |
+| Service | `ai-assistants/index.html` | opening and main story: white; what you get plus how it works: one tint; questions: white; tools or free audit: tint; closing box and next service: white |
+| Demo | `plumbing/index.html` | opening and demo panel: white; what to build: tint; pricing: white; questions: tint; closing box: white |
+| About | `about/index.html` | all white |
+| Reading (terms, privacy, sample audit, 404) | `terms/index.html` | all white, one 760px column |
+
+`scripts/check-design.js` fails if a page of the first three types drifts from its order.
 
 ## Drawings
 2px outlines, flat fills from the color variables, one round check badge. They draw themselves once when seen and again when pointed at. No photos, stock pictures, gradients over text or generated art.

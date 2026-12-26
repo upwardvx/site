@@ -24,7 +24,7 @@
 .pass .px{margin:16px 0 0;font-size:15px;color:#4C5B6E}.pass .px a{color:#0062E0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .pass .pn b{display:block;font-size:17px;color:#0A1626}.pass .pe{color:#0A1626!important;font-size:14px!important;line-height:1.4!important}.pass .pn a{color:#0062E0;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:860px){.pass{justify-self:stretch;max-width:460px}}
-@media (max-width:760px){#audit{padding:30px 16px 20px}#audit>div{padding:0 6px}.pass .pm,.pass .ps{padding-left:18px;padding-right:18px}.pass .ph{margin:0 -18px;padding:12px 18px}.pass .pj b{font-size:32px}.pass u{width:110px}}
+@media (max-width:760px){.pass .pm,.pass .ps{padding-left:18px;padding-right:18px}.pass .ph{margin:0 -18px;padding:12px 18px}.pass .pj b{font-size:32px}.pass u{width:110px}}
 @media (prefers-reduced-motion:reduce){.pass,.pass *{transition:none!important;animation:none!important}}
 /* on phones the form comes straight after the text, and the sample lines go under it */
 @media (max-width:860px){#audit{display:flex;flex-direction:column;align-items:stretch;gap:0}#audit>div{display:contents}#audit .pass{order:1;margin:22px auto 0}#audit .sm{order:2;margin-top:30px}#audit .sn{order:3}}

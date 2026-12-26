@@ -37,5 +37,23 @@ for (const f of files) {
   }
 }
 
+// backgrounds, top to bottom, as DESIGN.md's "Page templates" lists them (0 white, 1 tint, 2 dark)
+const TEMPLATES = {
+  home: [['index.html'], '0121010'],
+  service: [['digital-presence', 'workflow-automation', 'ai-assistants', 'ai-consulting'], '001010'],
+  demo: [['plumbing', 'accounting', 'agencies'], '001010'],
+};
+const order = {
+  home: /<section class="hero|<section class="x[^"]*"|<section class="works[^"]*"|<div class="end\b/g,
+  service: /<div class="w hd"|<div class="w ab"|<section class="[^"]*"|<div class="w rm"><div class="qs"|<div class="cl"/g,
+  demo: /<div class="th"|id="demo"|<section class="x[^"]*"|<div class="end\b/g,
+};
+for (const [type, [list, want]] of Object.entries(TEMPLATES)) for (const p of list) {
+  const f = p.endsWith('.html') ? p : p + '/index.html';
+  const src = fs.readFileSync(path.join(pub, f), 'utf8');
+  const got = (src.match(order[type]) || []).map(m => (/\bnight\b/.test(m) ? 2 : /\bwash\b/.test(m) ? 1 : 0)).join('');
+  if (got !== want) errors.push(`${f}: section backgrounds are ${got}, the ${type} template is ${want}`);
+}
+
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`check-design: ${files.length} files match DESIGN.md`);
