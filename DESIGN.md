@@ -2,7 +2,7 @@
 
 This is the locked style of upwardvx.com, written from what is built. **Any change to it needs Sidd's yes first**: colors, type, accents, buttons, cards, menu, motion, scrolling, or a new section. Fixing a mistake or adding words in the existing style doesn't. `node scripts/check-design.js` fails if a color, font or thin accent outside this file appears.
 
-**Still being decided by Sidd (26 December 2026):** the boarding pass form, the photo on About, and the wording inside the pricing boxes. When in doubt, choose the simpler version.
+**Still being decided by Sidd (26 December 2026):** the wording inside the pricing boxes. When in doubt, choose the simpler version.
 
 White, plain and quick to read. One modern sans, big medium-weight headings, plenty of room, thin rules, one blue. The drawings and the thick blue marker are what make it ours.
 
@@ -63,7 +63,7 @@ Two stacked words in `text`, arrow badge in `accent`, from `public/brand/logos/l
 - **Scrolling: every page scrolls down, the normal way.** Sidd decided this on 26 December 2026 after trying an upward version. No page takes over the wheel, or snaps or scrolls sideways as a whole. "Upward" lives in the logo, the arrows and home's closing line.
 - **Home:** opening with a chat sample (**settled by Sidd, 26 December 2026: "don't rejigger it to be more complicated"**), tools, services, how it works, pricing, questions, closing. Services are a line of four boxes; pointing at one opens it, and on phones, tablets and with reduced motion all four are open. Tools are two rows of six-sided shapes, grey until pointed at, named above the top row and below the bottom row. The section says "works with", never "partner" or "client". Pricing is three equal boxes: Free audit (the only one with a strong 2px border), I build it, AI Consulting. The closing is "We've reached cruising altitude." beside a plane window.
 - **Service pages:** one layout for four pages. Name, one line, four facts and small print beside a small drawing; what it does beside one big sample, with the promise card overlapping it; three cards; how it works in four steps; questions; tools (Digital Presence: the free audit); free call; next service. About 4,000px long at 1280 and 5,500px at 375. One paragraph after the lead, 3 to 5 questions, 4 steps, 3 cards. A fact appears once. To add something, take something out. On phones the three cards slide sideways with the next one showing.
-- **About:** photo on the left (a marked blank until Sidd picks one), name and short text on the right, one number, one free-call button, then two questions. It never links to the personal site, which names the current employer.
+- **About:** Sidd's photo on the left (the one from the personal site, our own copy, `/brand/sidd.jpg`; approved 26 December 2026), name and short text on the right, one number, one free-call button, then two questions. It never links to the personal site, which names the current employer.
 - **Demo pages:** one tabbed panel each: what came in, what it did, what's left for you.
 - Space between sections: about 100px on home and service pages, 68px on demos, 52 to 64px on phones.
 
@@ -85,13 +85,13 @@ Home's closing only, and with the altimeter it's the last plane touch on the sit
 Colors used only inside this picture: `#EDF2F8`, `#DDE6F0`, `#8FC7FF`, `#D3DDE9`, `#E9EFF6`, `#2563C4`, `#DCE4ED`, `#F6F9FC`, `#F2F6FA`, `#D5DEE9`, `#B9C6D5`, `#1A2A3F`, `#101C2B`, `#0B1522`, `#33475F`, `#152335`, `#24364B`, `#22344A`, `#344A64`, `#31465F`, `#1D2E42`, `#040C1B`, `#143A72`, `#081630`, `#1D4A86`, `#1B4F96`, `#9CC8F5`, `#1F7BE8`, `#BFE0FF`, `#0A66DA`, `#B5DAFF`, `#134F9F`, `#0A2A5C`, `#4E8FD6`, `#061227`, `#163F7C`.
 
 ## The boarding pass
-**Waiting for Sidd.** The free audit form on `/digital-presence/#audit`, on the page and never a popup, never on home. It stays light in dark mode, like paper. It asks for a business name, a website or town, and an email. Nothing receives it yet, so it fills in an email for the visitor to send and says "One step left: press send." It must never say a request was sent. In the private preview it says "Sample, nothing is sent." Without JavaScript a plain email link shows instead.
-Colors used only on it: `#B9CDE4`, `#8FA3BA`, `#66768A`.
+The free audit form on `/digital-presence/#audit`, on the page and never a popup, never on home. It really sends (Sidd, 26 December 2026). It stays light in dark mode, like paper. It asks for a business name, a website or town, and an email, and sends them to siddharth@upwardvx.com through Web3Forms. It says "Got it" only when the service confirms, and otherwise says it didn't send and shows the email address. The visitor gets no automatic email. A hidden extra box catches spam, with no puzzle. In the private preview it says "Sample, nothing is sent." Without JavaScript a plain email link shows instead.
+Colors used only on it: `#F1F6FC`, `#B9CDE4`, `#8FA3BA`, `#66768A`.
 
 ## What each button does
 - **Book a free call:** opens Sidd's Google Calendar in a new tab, on every page. It never opens the form.
 - **Get a free audit, Get my free audit (home):** both go to `/digital-presence/#audit`.
-- **Get my free audit (on the pass):** checks the three boxes, then opens a filled-in email to siddharth@upwardvx.com.
+- **Get my free audit (on the pass):** checks the three boxes, sends them, and says the audit arrives within 3 business days.
 - **Email links:** open an empty email to siddharth@upwardvx.com.
 - **See what I build:** goes to the services on home. **See how consulting works:** goes to `/ai-consulting/`.
 - **Approve (chat samples):** changes the sample only. Nothing is sent.
@@ -106,4 +106,4 @@ Colors used only on it: `#B9CDE4`, `#8FA3BA`, `#66768A`.
 - The free audit arrives within 3 business days.
 
 ## Ruled out
-Tried or rejected by Sidd, so don't bring them back: scrolling upward or section by section, thin underlines, hand-drawn circles around words, serif fonts, cream or yellowish backgrounds, yellow or lime, navy with coral, purple-leaning blue, big pictures with text under them, before and after cards, scattered logos, plain service rows, "pick your trade" tabs, a photo or long story about Sidd, dots around the mouse, "for you / not for you" lists.
+Tried or rejected by Sidd, so don't bring them back: scrolling upward or section by section, thin underlines, hand-drawn circles around words, serif fonts, cream or yellowish backgrounds, yellow or lime, navy with coral, purple-leaning blue, big pictures with text under them, before and after cards, scattered logos, plain service rows, "pick your trade" tabs, a photo of Sidd anywhere but About, a long story about Sidd, dots around the mouse, "for you / not for you" lists.

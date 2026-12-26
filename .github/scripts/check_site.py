@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Fail when a page in public/ links to a local file or anchor that doesn't exist."""
+import os
+import re
 import pathlib
 import sys
 from html.parser import HTMLParser
@@ -72,6 +74,14 @@ def main():
                 ids = parsed[found].ids if found in parsed else set()
                 if unquote(parts.fragment) not in ids and parts.fragment != "top":
                     problems.append(f"{where}: {link} has no matching anchor")
+    # the free audit form must be connected before it goes live
+    if os.environ.get("CI"):
+        for page in pages:
+            text = page.read_text(encoding="utf-8")
+            if 'id="pass"' in text and not re.search(r'data-key="[0-9a-f-]{36}"', text):
+                problems.append(f"{page.relative_to(ROOT)}: the audit form has no form id, so it can't send")
+            if "Your photo goes" in text:
+                problems.append(f"{page.relative_to(ROOT)}: the photo is still a blank")
     for problem in problems:
         print(problem)
     print(f"Checked {len(pages)} pages, {len(problems)} problems")
