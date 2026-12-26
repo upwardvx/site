@@ -8,7 +8,7 @@ All colours are variables at the top of `public/site.css`, with a light and a da
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | bg | #FFFFFF | #0A121C | page |
-| soft | #F3F7FC | #111C2A | tools section, service cards, footer |
+| soft | #F3F7FC | #111C2A | tools section, footer |
 | text | #0A1626 | #EFF5FC | headings and body |
 | muted | #4C5B6E | #A3B3C6 | supporting text |
 | line | #D8E1EC | #26364A | borders and rules |
@@ -26,13 +26,13 @@ The Upward Ventures logo: two stacked words in `--text`, arrow badge in `--accen
 ## Shape and layout
 - Corners: 7px buttons, 12px cards, 18px demo panels.
 - Sections are split by a hairline, 68px of space each side.
-- Services are four wide cards: name, headline, before and after in words, and a made-up piece of the work on the right. Never put invented numbers in the "after".
-- Tools: logos in white tiles scattered round the headline, files in `public/brand/tools/`. Only tools Sidd has used get a logo; others are named in the line below.
-- Boxes only where things are compared (services, prices). Steps, questions and lists use rules, not boxes.
+- Services are four plain rows: name, what it does, one line, arrow. No pictures; each row opens that service's own page.
+- Tools: two rows of six-sided shapes, grey until hovered, then the brand's color. On touch screens they light up in turn. Logos live in one file, `public/brand/tools.svg`. The section says "works with", never "partner" or "client".
+- Boxes only where things are compared (prices). Steps, questions and lists use rules, not boxes.
 - The one big object on each page is the demo: a chat on home, a tabbed panel on the demo pages (what came in, what it did, what's left for you).
 
 ## Motion
-The demo's steps appear in order, once, on load or when a tab is picked. On home, the tool logos and the right side of each service card play once when they come into view (`data-play`). Nothing else moves on scroll. Under `prefers-reduced-motion`, or without JavaScript, everything is simply there.
+The demo's steps appear in order, once, on load or when a tab is picked. On home, the two rows of tool logos drift slowly in opposite directions and stop when hovered. Nothing moves on scroll. Under `prefers-reduced-motion`, or without JavaScript, everything is simply there.
 
 ## The ask
 "Book a free call" is the one main button. The free report opens an email.
