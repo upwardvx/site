@@ -57,7 +57,7 @@ Services, How it works, Pricing, Examples, About, FAQ, the light and dark switch
 The same menu and footer are on every page, demos and legal pages included, copied by hand: change them everywhere.
 
 ## Logo
-Two stacked words in `text`, arrow badge in `accent`, from `public/brand/logos/logo.svg#uv`, 36px high. The arrow alone is the browser icon and profile picture. In text it's "Upward Ventures"; the address is upwardvx.com.
+Two stacked words in `text`, arrow badge in `accent`, from `public/brand/logos/logo.svg#uv`, 36px high. The arrow alone is the browser icon and profile picture. In all writing it's "UpwardVX", spelled exactly that way (Sidd, 26 December 2026). The footer, terms and privacy each say once that it's short for Upward Ventures, so the logo and the name read as one company. The logo's own label says what the logo says.
 
 ## Pages
 - **Scrolling: every page scrolls down, the normal way.** Sidd decided this on 26 December 2026 after trying an upward version. No page takes over the wheel, or snaps or scrolls sideways as a whole. "Upward" lives in the logo, the arrows and home's closing line.

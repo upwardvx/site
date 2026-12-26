@@ -25,7 +25,7 @@
   function off(d){var m=d.getMonth()+1,n=d.getDate(),w=d.getDay(),k=Math.ceil(n/7);
     return w%6===0||/^(1-1|6-19|7-4|11-11|12-25)$/.test(m+'-'+n)||(w===1&&((m===1||m===2)&&k===3||m===5&&n>24||m===9&&k===1||m===10&&k===2))||(m===11&&w===4&&k===4)}
   function due(){var d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'})),n=3;while(n){d.setDate(d.getDate()+1);if(!off(d))n--}return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}
-  function mail(v){var u=site(v[1]),o={access_key:key,from_name:'Upward Ventures website',subject:'Free audit for '+v[0],replyto:v[2],'Business':v[0]};
+  function mail(v){var u=site(v[1]),o={access_key:key,from_name:'UpwardVX website',subject:'Free audit for '+v[0],replyto:v[2],'Business':v[0]};
     o[u?'Website':'Town']=u||v[1];o.email=v[2];o['Send the audit by']=due();o['See them on Google']='https://www.google.com/search?q='+encodeURIComponent(v[0]+' '+v[1]);return o}
   if(sample)note.textContent='Sample, nothing is\u00a0sent.';
   f.addEventListener('input',function(e){if(e.target===trap)return;f.style.setProperty('--p',8+Math.min(92,ins.filter(good).length*28)+'%');clear(e.target)});
