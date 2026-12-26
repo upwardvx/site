@@ -2,7 +2,7 @@
 
 This is the locked style of upwardvx.com, written from what is built. **Any change to it needs Sidd's yes first**: colors, type, accents, buttons, cards, menu, motion, scrolling, or a new section. Fixing a mistake or adding words in the existing style doesn't. `node scripts/check-design.js` fails if a color, font or thin accent outside this file appears.
 
-**Still being decided by Sidd (26 December 2026):** the pricing section, including training and where time saved is mentioned. Treat what this file says about it as temporary.
+**Still being decided by Sidd (26 December 2026):** the opening, the audit request form, and the wording inside the pricing boxes. The pricing layout and the names are settled in the draft.
 
 White, plain and quick to read. One modern sans, big medium-weight headings, plenty of room, thin rules, one blue. The drawings and the thick blue marker are what make it ours.
 
@@ -48,7 +48,7 @@ One style, always thick, always an underline behind the words, drawn once when f
 
 ## Buttons and cards
 - Buttons are pills. The main one is 52px high and carries the logo's arrow in a 38px circle, on every page; the small one in the menu is plain. Pointed at, the arrow leaves up and to the right.
-- Cards and closing panels have 14px corners, demo panels 18px. Prices, steps, questions and lists use rules, not boxes.
+- Cards and closing panels have 14px corners, demo panels 18px. Steps, questions and lists use rules, not boxes. Home's three prices are boxes.
 - One big blue shape a page at most.
 
 ## Menu
@@ -61,9 +61,9 @@ Two stacked words in `text`, arrow badge in `accent`, from `public/brand/logos/l
 
 ## Pages
 - **Scrolling: every page scrolls down, the normal way.** Sidd decided this on 26 December 2026 after trying an upward version. No page takes over the wheel, or snaps or scrolls sideways as a whole. "Upward" lives in the logo, the arrows and home's closing line.
-- **Home:** opening with a chat sample, tools, services, how it works, pricing, questions, closing. Services are a line of four boxes; pointing at one opens it, and on phones, tablets and with reduced motion all four are open. Tools are two rows of six-sided shapes, grey until pointed at, named above the top row and below the bottom row. The section says "works with", never "partner" or "client". The closing is "We've reached cruising altitude."
-- **Service pages:** one layout for four pages. Name, one line, four facts and small print beside a small drawing; what it does beside one big sample, with the promise card overlapping it; three cards; how it works in four steps; questions; tools (Digital Presence: the free scorecard); free call; next service. About 4,000px long at 1280 and 5,500px at 375. One paragraph after the lead, 3 to 5 questions, 4 steps, 3 cards. A fact appears once. To add something, take something out. On phones the three cards slide sideways with the next one showing.
-- **About:** short, no photo.
+- **Home:** opening with a chat sample, tools, services, how it works, pricing, questions, closing. Services are a line of four boxes; pointing at one opens it, and on phones, tablets and with reduced motion all four are open. Tools are two rows of six-sided shapes, grey until pointed at, named above the top row and below the bottom row. The section says "works with", never "partner" or "client". Pricing is three equal boxes: Free audit (the only one with a strong 2px border), I build it, AI Consulting. The closing is "We've reached cruising altitude." beside a plane window.
+- **Service pages:** one layout for four pages. Name, one line, four facts and small print beside a small drawing; what it does beside one big sample, with the promise card overlapping it; three cards; how it works in four steps; questions; tools (Digital Presence: the free audit); free call; next service. About 4,000px long at 1280 and 5,500px at 375. One paragraph after the lead, 3 to 5 questions, 4 steps, 3 cards. A fact appears once. To add something, take something out. On phones the three cards slide sideways with the next one showing.
+- **About:** photo on the left (a marked blank until Sidd picks one), name and short text on the right, one number, one free-call button, then two questions. It never links to the personal site, which names the current employer.
 - **Demo pages:** one tabbed panel each: what came in, what it did, what's left for you.
 - Space between sections: about 100px on home and service pages, 68px on demos, 52 to 64px on phones.
 
@@ -78,15 +78,19 @@ Once each, small, and always upward: headline letters rise near the pointer, hea
 - The offer is wider than AI. Name AI only where it does something specific.
 - Not used: busywork, office work, chores, hand off, evenings back, chasing, quote, invoice, paperwork, agent. Say "estimate". No em dashes.
 - Every sample is labelled made up. No client claims, results or testimonials until they're real.
-- "Book a free call" is the one main ask. "Get a free scorecard" is the second, smaller one and goes to `/digital-presence/#scorecard`.
+- "Book a free call" is the one main ask. "Get a free audit" is the second, smaller one and goes to `/digital-presence/#audit`.
+
+## The plane window
+Home's closing only, and with the altimeter it's the last plane touch on the site: no other window, ticket or airline picture unless Sidd asks. The line and "Book a free call" stay clearer than the window. The sky follows Los Angeles time in light and dark. The shade is a second handle on the menu's light and dark button, so both always agree; dark leaves the shade a third down so the sky still shows. Clouds stand still with reduced motion, and without JavaScript it's a plain daytime sky with no shade. On phones it sits under the button, 220px wide. The clouds picture is ours, made by a script.
+Colors used only inside this picture: `#EDF2F8`, `#DDE6F0`, `#8FC7FF`, `#D3DDE9`, `#E9EFF6`, `#2563C4`, `#DCE4ED`, `#F6F9FC`, `#F2F6FA`, `#D5DEE9`, `#B9C6D5`, `#1A2A3F`, `#101C2B`, `#0B1522`, `#33475F`, `#152335`, `#24364B`, `#22344A`, `#344A64`, `#31465F`, `#1D2E42`, `#040C1B`, `#143A72`, `#081630`, `#1D4A86`, `#1B4F96`, `#9CC8F5`, `#1F7BE8`, `#BFE0FF`, `#0A66DA`, `#B5DAFF`, `#134F9F`, `#0A2A5C`, `#4E8FD6`, `#061227`, `#163F7C`.
 
 ## Promises and prices
 `/terms/` is the full version; `scripts/check-prices.js` holds the prices.
-- Built for you from $2,000. Ongoing care $500 a month, optional, stop any month, up to three builds. AI consulting $1,000 a month flat, stop any month.
+- Built for you from $2,000. Ongoing care $500 a month, optional, stop any month, up to three builds. AI Consulting $1,000 a month flat, stop any month.
 - Working within 30 days, or your money back. Fixes are free for 30 days after launch.
 - Care: a reply within one business day, and a short monthly note of what was checked, fixed and changed.
 - Every AI assistant says it's an AI, keeps the same phone number, sends the owner the details of every conversation, and lets a caller ask for a person. If nobody is free, it takes a message. Never say a person is always available.
-- The free scorecard arrives within 3 business days.
+- The free audit arrives within 3 business days.
 
 ## Ruled out
 Tried or rejected by Sidd, so don't bring them back: scrolling upward or section by section, thin underlines, hand-drawn circles around words, serif fonts, cream or yellowish backgrounds, yellow or lime, navy with coral, purple-leaning blue, big pictures with text under them, before and after cards, scattered logos, plain service rows, "pick your trade" tabs, a photo or long story about Sidd, dots around the mouse, "for you / not for you" lists.

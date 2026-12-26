@@ -8,7 +8,7 @@ const path = require('path');
 const PRICES = {
   'Built for you': '$2,000',
   'Ongoing care': '$500',
-  'AI consulting': '$1,000',
+  'AI Consulting': '$1,000',
 };
 const MONTHLY = ['$500', '$1,000'];
 
@@ -41,7 +41,7 @@ for (const file of pages) {
   }
 }
 
-if (cards < 9) errors.push(`found ${cards} price cards, expected at least 9: did the markup change?`);
+if (cards < 8) errors.push(`found ${cards} price cards, expected at least 8: did the markup change?`);
 if (errors.length) {
   console.error(`check-prices: ${errors.length} problem(s)\n  ` + errors.join('\n  '));
   process.exit(1);
