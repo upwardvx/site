@@ -5,11 +5,7 @@ services:
     buildCommand: ""
     staticPublishPath: ./public
     pullRequestPreviewsEnabled: true
-    routes:
-      # the temperature in the menu; see .github/workflows/weather.yml
-      - type: rewrite
-        source: /weather.json
-        destination: https://raw.githubusercontent.com/upwardvx/site/weather/weather.json
+    # /weather.json (the city, time zone and temperature in the menu) is a rewrite set in the Render dashboard
     headers:
       - path: /*
         name: X-Content-Type-Options
