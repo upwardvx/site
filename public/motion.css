@@ -1,0 +1,91 @@
+/* motion Sidd approved on 27 December 2026. Loaded last on every page; DESIGN.md's Motion section says what each part does.
+   With reduced motion, or without motion.js, everything is simply there */
+/* buttons press down */
+.btn:has(.go),.pb,.ok{transition:background .15s,border-color .15s,transform .2s cubic-bezier(.3,.7,.3,1.5)}.btn:has(.go):active,.pb:active,.ok:active{transform:scale(.96);transition-duration:.15s,.15s,.07s}.btn .go{transition:transform .25s cubic-bezier(.3,.7,.3,1.5)}.btn:hover .go{transform:scale(1.08)}.btn:active .go{transform:scale(1)}
+/* the menu rises as it opens; on phones its two lines cross into an X */
+@media (prefers-reduced-motion:no-preference){.dd[open]>div{animation:ddin .24s cubic-bezier(.2,.8,.2,1) both}.dd[open]>div>*{animation:ddit .32s cubic-bezier(.2,.8,.2,1) both}.dd[open]>div>:nth-child(2){animation-delay:30ms}.dd[open]>div>:nth-child(3){animation-delay:60ms}.dd[open]>div>:nth-child(4){animation-delay:90ms}.dd[open]>div>:nth-child(n+5){animation-delay:120ms}}@keyframes ddin{from{opacity:0;transform:translateY(10px)}}@keyframes ddit{from{opacity:0;transform:translateY(8px)}}
+.mm summary svg path{transform-origin:12px 12px;transition:transform .3s cubic-bezier(.3,.9,.3,1)}
+.mm[open] summary svg path:first-child{transform:rotate(45deg) translateY(4px)}
+.mm[open] summary svg path:last-child{transform:rotate(-45deg) translateY(-4px)}
+@media(prefers-reduced-motion:reduce){.mm summary svg path{transition:none}}
+/* questions: one plus on every page, turning into a minus */
+main details:not(.dd)>summary::after{content:""!important;flex:none;align-self:center;width:15px;height:15px;background:linear-gradient(var(--accent),var(--accent)) 50%/100% 2px no-repeat,linear-gradient(var(--accent),var(--accent)) 50%/2px 100% no-repeat!important;transition:rotate .35s cubic-bezier(.3,.9,.3,1),background-size .35s}
+main details[open]:not(.dd,[data-o="0"])>summary::after{rotate:180deg;background-size:100% 2px,2px 0!important}
+@media(prefers-reduced-motion:reduce){main details:not(.dd)>summary::after{transition:none}}
+/* home: the sample waits until it's seen; the marker slides between the four businesses */
+.js .demo.wait .s{animation-play-state:paused}
+.kinds.glide [aria-pressed=true]::after{content:none}.kinds .kg{position:absolute;left:0;bottom:7px;width:0;height:4px;border-radius:2px;background:var(--mark);pointer-events:none}.kinds.glide.mv .kg{transition:transform .42s cubic-bezier(.3,1.25,.4,1),width .42s cubic-bezier(.3,1.25,.4,1)}
+/* the steps fill in as you scroll: the stairs on home, the line on service pages */
+@property --p{syntax:"<number>";inherits:true;initial-value:1}
+@keyframes sc-p{from{--p:0}to{--p:1}}
+@media screen and (prefers-reduced-motion:no-preference){
+html.js.calm-off #how .g4 .st{clip-path:none;transition:none;position:relative;border-top-color:var(--line);--t:var(--p)}
+html.js.calm-off #how .st::after{content:"";position:absolute;left:0;right:0;top:-4px;height:4px;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--t))}
+@media (min-width:980px){
+html.js.calm-off #how .g4 .st{--q:clamp(0,var(--p)*4 - var(--s),1);--r:clamp(0,var(--q)*4,1);--t:clamp(0,(var(--q) - .25)/.75,1)}
+html.js.calm-off #how .g4 .st:first-child{--t:var(--q)}
+html.js.calm-off #how .st::after{top:-6px;height:6px}
+html.js.calm-off #how .st+.st::before{background:linear-gradient(to top,var(--accent) calc(var(--r)*100%),var(--line) 0)}
+}
+@supports (animation-timeline:view()){
+@media (min-width:980px){html.js.calm-off #how .g4{animation:sc-p linear both;animation-timeline:view();animation-range:cover 200px cover 58vh}}
+@media (max-width:979px){html.js.calm-off #how .st{animation:sc-p linear both;animation-timeline:view();animation-range:cover 40px cover 32vh}}
+}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+.js .hw li{--q:clamp(0,var(--p)*3.15 - var(--i),1);--d:clamp(0,var(--q)/.15,1);--t:clamp(0,(var(--q) - .15)/.85,1)}
+.js .hw li:nth-child(1){--i:0}.js .hw li:nth-child(2){--i:1}.js .hw li:nth-child(3){--i:2}.js .hw li:nth-child(4){--i:3}
+.js .hw li::before{background:radial-gradient(circle,var(--accent) calc(var(--d)*73% - 1px),var(--line) calc(var(--d)*73%))}
+.js .hw li:not(:last-child)::after{background:linear-gradient(to right,var(--accent) calc(var(--t)*100%),var(--line) 0)}
+@media (max-width:860px){.js .hw li:not(:last-child)::after{background:linear-gradient(to bottom,var(--accent) calc(var(--t)*100%),var(--line) 0)}}
+@supports (animation-timeline:view()){
+.js .hw{animation:sc-p linear both;animation-timeline:view();animation-range:cover 60px cover 45vh}
+@media (max-width:860px){.js .hw{animation-range:cover 25vh cover calc(100% - 70vh)}}
+}
+}
+/* service drawings: a bead runs the green route, what it reaches lands, then the ticks are drawn */
+.uvr{fill:var(--accent);stroke:var(--card,var(--bg));stroke-width:2.5;opacity:0;pointer-events:none}
+.pic.uvs :is(.uvb,.uvh),.sk.uvs :is(.uvb,.uvh){transform-box:fill-box;transform-origin:center;animation:uvs-pop .42s var(--d) both cubic-bezier(.3,1.5,.5,1)}
+.pic.uvs .uvb+.on,.sk.uvs .uvb+.on{animation:uvs-tick .28s calc(var(--d) + .2s) both ease-out}
+.pic.uvs .uvp,.sk.uvs .uvp{animation:uvs-hop .5s var(--d) both cubic-bezier(.3,.9,.3,1)}
+@keyframes uvs-pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.18)}100%{transform:none}}
+@keyframes uvs-tick{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes uvs-hop{0%{opacity:0;translate:0 -26px}55%{opacity:1;translate:0 0}75%{translate:0 -6px}100%{translate:0 0}}
+@media(prefers-reduced-motion:reduce){.uvr{display:none}.uvs *{animation:none!important}}
+/* home: one order travels through the tools */
+.works .lgs{position:relative}
+.works .lg{position:relative;z-index:1}
+.lgs.hold .run{animation-play-state:paused}
+.lgs.hold .lg li{animation:none}
+.lg li.jon{background:var(--c);color:#fff;transform:scale(1.08)}
+.jl{position:absolute;z-index:0;height:6px;margin-top:-3px;border-radius:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s cubic-bezier(.3,.9,.3,1),opacity .3s;pointer-events:none}
+.jt{position:absolute;z-index:2;left:0;top:0;background:var(--text);color:var(--bg);font-size:15px;font-weight:600;line-height:1;padding:10px 13px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;transition:transform .45s cubic-bezier(.3,.9,.3,1),opacity .25s}
+.jt::after{content:"";position:absolute;left:calc(50% + var(--ax,0px));top:100%;margin:-5px 0 0 -5px;width:10px;height:10px;background:inherit;rotate:45deg;transition:left .45s cubic-bezier(.3,.9,.3,1)}
+.lgs.jgo .jt{opacity:1}
+.lgs.jend .jt,.lgs.jend .jl{opacity:0}
+@media (max-width:760px){.jl{height:4px;margin-top:-2px}.jt{font-size:14px;padding:9px 11px}}
+/* from a service box to its page: the title and the drawing carry over */
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+header{view-transition-name:uv-hdr}
+.sp .hd .sk{view-transition-name:uv-pic}
+.sp h1{view-transition-name:uv-h;width:fit-content}
+::view-transition-group(uv-pic),::view-transition-group(uv-h){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
+::view-transition-old(root){animation-duration:.16s}
+::view-transition-new(root){animation-duration:.28s;animation-delay:.08s}
+::view-transition-old(uv-h),::view-transition-new(uv-h){height:100%;object-fit:contain;object-position:left center}
+::view-transition-old(uv-pic){animation-duration:.2s}
+::view-transition-group(uv-hdr){z-index:2}
+}
+::view-transition-old(uv-h){display:none}
+::view-transition-new(uv-h){animation:none;opacity:1;mix-blend-mode:normal}
+/* the free audit's receipt prints */
+@media (prefers-reduced-motion:no-preference){
+.pass.busy:not(.done) u::after{animation:uv-scan .9s ease-in-out infinite alternate}
+@keyframes uv-scan{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.pass.done .pr h3,.pass.done .pr>p,.pass.done dl div,.pass.done .px{animation:uv-line .45s cubic-bezier(.2,.8,.2,1) both}
+.pass.done .pr h3{animation-delay:.18s}.pass.done .pr>p{animation-delay:.26s}
+.pass.done dl div:nth-child(1){animation-delay:.36s}.pass.done dl div:nth-child(2){animation-delay:.43s}.pass.done dl div:nth-child(3){animation-delay:.5s}
+.pass.done .px{animation-delay:.62s}
+@keyframes uv-line{from{opacity:0;transform:translateY(10px)}}
+}

@@ -95,10 +95,42 @@ Backgrounds change edge to edge when the subject changes. White is the default; 
 `scripts/check-design.js` fails if a page of the first three types drifts from its order.
 
 ## Drawings
-2px outlines, flat fills from the color variables, one round check badge. They draw themselves once when seen and again when pointed at. No photos, stock pictures, gradients over text or generated art.
+2px outlines, flat fills from the color variables, one round check badge. They draw themselves once when seen and again when pointed at; Motion says how. No photos, stock pictures, gradients over text or generated art.
 
 ## Motion
-Once each, small, and always upward: headline letters rise near the pointer, headings come up from their own line, marks and drawings draw themselves. There is no scroll marker (Sidd took the altitude counter off, 26 December 2026). Tool logos drift slowly and stop when pointed at. With reduced motion or without JavaScript everything is simply there.
+Updated 27 December 2026, when Sidd approved eleven new pieces. Motion explains something or answers a tap; it's never decoration alone. The shared code is `motion.css` and `motion.js`, loaded last on every page.
+
+**Rules for anything that moves**
+- It plays once, when it's seen, and settles within about six seconds. Only the tool logos drift on, and they stop when pointed at.
+- Things rise or fill from left to right and bottom to top. Nothing spins, bounces around or slides in from the side.
+- Words are readable from the start. Motion never hides text while it waits to play.
+- The page scrolls the normal way. Only two things follow the scroll: home's stairs and the step line.
+- It works by touch and keyboard too, never by pointing alone.
+- With reduced motion, or without JavaScript, everything is simply there, finished.
+- Speeds: a press .07s down and .2s back, menus .24s, questions .34s open and .24s closed, a marker or label .4 to .45s, page changes .55s. Easing `cubic-bezier(.2,.8,.2,1)`; `cubic-bezier(.3,.9,.3,1)` for things that travel.
+- Use the color variables, thick marks and round check badges. A new piece of motion needs Sidd's yes and a line here.
+
+**What a page gets, and what it needs in its HTML.** A new page copies these pieces from the page named, and the motion comes with them.
+
+| Piece | What it does | Where it works | HTML it needs |
+|---|---|---|---|
+| Headline letters | rise near the pointer, one wave on opening | home, service pages | the page's `h1`, with `home.js` or `service.js` |
+| Thick marker | draws under the key words once | any page | `<span class="pen u">` around the words |
+| Section headings | come up from their own line | home | `h2` in `main`, with `home.js` |
+| Main buttons | press down | every page | `.btn` that opens the calendar, `.pb` or `.ok` |
+| Menu | rises as it opens; on phones its two lines cross into an X | every page | the shared menu |
+| Questions | the answer slides open and one plus turns into a minus | every page | `<details><summary>` in `main`, no `name` |
+| Step line | fills from Free call to Launch as you scroll | service pages, and any page with the list | `<ol class="hw">` with four `li` and `service.css` |
+| Stairs | the green climbs as you scroll, the words are already there | home only | `#how .g4` with four `.st` |
+| Drawings | draw themselves, then a bead runs the green route, what it reaches lands and the ticks come last | home's boxes, top of service pages | `.sk` in `.sp .hd`; the route is `path.an`, a tick is `circle.a` followed by `path.on` |
+| Box to page | the clicked box's title and drawing carry over to its page; the title then skips its wave | home to a service page, and Next service | `.opn a` or `.nx`, arriving at `.sp h1` |
+| One order | the tool row holds still and one example order travels from Shopify to Slack, HubSpot and QuickBooks, about six seconds, once | home only | the tool row |
+| Opening sample | waits until it's seen on phones; the marker slides between the four businesses | home only | `#sample` |
+| Audit receipt | the barcode is scanned while it sends, then the lines come up one by one | the audit form | `#pass` |
+
+Demo, example and reading pages get the marker, menu, buttons and questions. They get the step line only if they show the four steps. The stairs, the tool order and the opening sample stay on home, so home keeps its own moments.
+
+There is no scroll marker (Sidd took the altitude counter off, 26 December 2026). `scripts/check-design.js` fails if a page doesn't load the two motion files last.
 
 ## Words
 - Write what the reader gets, in plain English. Refine, don't overhaul. No over-explaining, and no line that gives the customer homework.
@@ -128,9 +160,10 @@ Colors used only on it: `#E5E5E5`, `#CACACA`, `#A0A0A0`, `#6B706D`.
 ## Promises and prices
 `/terms/` is the full version; `scripts/check-prices.js` holds the prices.
 - Built for you from $2,000. Monthly care $500 a month, optional, stop any month, up to three builds. AI Consulting $1,000 a month flat, stop any month.
-- Working within 30 days, or your money back. Fixes are free for 30 days after launch.
+- Working within 30 days, or your money back. For Digital Presence, working means the website is live, the Google and social profiles are set up, and the owner has approved all three; waiting on Google's own check doesn't count (Sidd, 27 December 2026). Team training is monthly, so this doesn't cover it. Fixes are free for 30 days after launch.
 - Care: a reply within one business day, and a short monthly note of what was checked, fixed and changed.
-- Every AI assistant says it's an AI, keeps the same phone number, sends the owner the details of every conversation, and lets a caller ask for a person. If nobody is free, it takes a message. Never say a person is always available.
+- Every AI assistant says it's an AI, sends the owner the details of every conversation, and lets people ask for a person. If nobody is free, it takes a message; never say a person is always available. Phone assistants keep the same phone number. Each assistant is its own build. Emails to customers wait for an OK, apart from set replies the owner has approved.
+- Costs from other companies are named the same way everywhere: hosting, software, phone and AI usage fees.
 - The name is "Free audit", everywhere, with no other name for it (locked 26 December 2026 unless Sidd objects). It arrives within 3 business days.
 
 ## Ruled out
