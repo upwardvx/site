@@ -20,7 +20,10 @@
           var s=document.createElement('span');s.className='ch';s.textContent=c;s.style.setProperty('--n',chars.length);chars.push(s);w.appendChild(s)});
         f.appendChild(w)});
       t.parentNode.replaceChild(f,t)});
-    h.appendChild(said);h.appendChild(show);h.classList.add('lift','hello');
+    h.appendChild(said);h.appendChild(show);h.classList.add('lift');
+    /* the title just travelled here from the box you clicked (motion.css), so it doesn't wave as well */
+    var came=0;try{came=navigation.activation.navigationType==='push'&&navigation.activation.from.getState().carry}catch(e){}
+    if(!(came&&'onpagereveal' in window))h.classList.add('hello');
     setTimeout(function(){h.classList.remove('hello')},1200+chars.length*22);
     var spots=null,ask=0,mx,my;
     function measure(){var a=h.getBoundingClientRect();spots=chars.map(function(c){var r=c.getBoundingClientRect(),k=parseFloat(c.style.getPropertyValue('--k'))||0;return[r.left-a.left+r.width/2,r.top-a.top+r.height/2,k]})}

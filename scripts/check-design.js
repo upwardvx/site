@@ -31,6 +31,9 @@ for (const f of files) {
   if (/\bpen o\b|\.pen\.o\b/.test(code)) errors.push(`${f}: hand-drawn circles around words were removed; use the thick underline`);
   if (/scroll-snap-type:\s*y|addEventListener\('wheel'/.test(code)) errors.push(`${f}: pages scroll normally; nothing may take over the wheel`);
   if (f.endsWith('.html')) {
+    // shared motion comes last, after the menu's styles and every other script
+    const css = [...src.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].pop(), js = [...src.matchAll(/<script src="([^"]+)"/g)].pop();
+    if (!css || css[1] !== '/motion.css' || !js || js[1] !== '/motion.js') errors.push(`${f}: motion.css and motion.js must be loaded last`);
     const text = src.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
     const w = text.replace(SAMPLES[f.split(path.sep).join('/')] || /$^/, '').match(WORDS);
     if (w) errors.push(`${f}: "${w[0]}" is a ruled-out word`);
