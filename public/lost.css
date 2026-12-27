@@ -1,0 +1,12 @@
+/* the missing page, 27 December 2026: the page fell through, and its links are still links */
+.lost{padding-top:56px;padding-bottom:72px}.lost h1{font-size:58px}.lost-say{font-size:19px;color:var(--muted);margin-top:14px;max-width:640px;text-wrap:balance}.lost-say b{color:var(--text);font-weight:600;overflow-wrap:anywhere}
+.lost .acts{margin-top:24px;align-items:center;gap:10px 22px}.lost-home{font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px;min-height:44px;display:inline-flex;align-items:center}.lost [hidden]{display:none!important}
+.toy{position:relative}
+html:not(.js) .toy{display:none}
+@media(max-width:760px){.lost{padding-top:34px;padding-bottom:48px}.lost h1{font-size:44px}.lost-say{font-size:17px}}
+.lost{padding-bottom:20px}
+.pit{border-bottom:3px solid var(--text);overflow:hidden}.pit .w{position:relative;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding-top:30px;padding-bottom:20px}
+.pit b,.pit a{display:grid;place-items:center;font-weight:600;user-select:none;-webkit-user-select:none}.pit a{height:58px;padding:0 26px;border-radius:29px;border:2px solid var(--text);background:var(--bg);font-size:20px;line-height:1}.pit a.au{background:var(--accent);border-color:var(--accent);color:var(--on)}.pit a:hover{background:var(--mark)}.pit a.au:hover{background:var(--hover);color:var(--on)}
+.pit b{width:190px;height:190px;font-size:150px;line-height:1;letter-spacing:-.04em;background:var(--text);color:var(--bg);border-radius:26px}.pit .p0{border-radius:50%;background:var(--accent);color:var(--on)}.pit .m{background:var(--mark);color:var(--text)}
+.pit.live{height:380px;touch-action:pan-y}.pit.live .w{max-width:none;padding:0;height:100%;display:block}.pit.live b,.pit.live a{position:absolute;left:0;top:0;cursor:grab;will-change:transform;white-space:nowrap}.pit.live a{touch-action:none}.pit.live b{touch-action:none}.pit.live :active{cursor:grabbing}
+@media(max-width:760px){.pit b{width:112px;height:112px;font-size:86px;border-radius:18px}.pit a{height:48px;padding:0 19px;font-size:17px}.pit.live{height:400px}}

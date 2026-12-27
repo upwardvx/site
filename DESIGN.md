@@ -90,7 +90,7 @@ Backgrounds change edge to edge when the subject changes. White is the default; 
 | Service | `ai-assistants/index.html` | opening and main story: white; what you get plus how it works: one tint; questions: white; tools or free audit: tint; closing box and next service: white |
 | Demo | `plumbing/index.html` | opening and demo panel: white; what to build: tint; pricing: white; questions: tint; closing box: white |
 | About | `about/index.html` | all white |
-| Reading (terms, privacy, sample audit, 404) | `terms/index.html` | all white, one 760px column |
+| Reading (terms, privacy, sample audit) | `terms/index.html` | all white, one 760px column |
 
 `scripts/check-design.js` fails if a page of the first three types drifts from its order.
 
@@ -98,11 +98,11 @@ Backgrounds change edge to edge when the subject changes. White is the default; 
 2px outlines, flat fills from the color variables, one round check badge. They draw themselves once when seen and again when pointed at; Motion says how. No photos, stock pictures, gradients over text or generated art.
 
 ## Motion
-Updated 27 December 2026, when Sidd approved eleven new pieces. Motion explains something or answers a tap; it's never decoration alone. The shared code is `motion.css` and `motion.js`, loaded last on every page.
+Updated 27 December 2026, when Sidd approved eleven new pieces. Motion explains something or answers a tap; it's never decoration alone. The shared code is `motion.css` and `motion.js`, then `details.css` and `details.js` (see Small details), loaded last on every page in that order.
 
 **Rules for anything that moves**
 - It plays once, when it's seen, and settles within about six seconds. Only the tool logos drift on, and they stop when pointed at.
-- Things rise or fill from left to right and bottom to top. Nothing spins, bounces around or slides in from the side.
+- Things rise or fill from left to right and bottom to top. Nothing spins, bounces around or slides in from the side. The missing page is the one exception.
 - Words are readable from the start. Motion never hides text while it waits to play.
 - The page scrolls the normal way. Only two things follow the scroll: home's stairs and the step line.
 - It works by touch and keyboard too, never by pointing alone.
@@ -130,7 +130,29 @@ Updated 27 December 2026, when Sidd approved eleven new pieces. Motion explains 
 
 Demo, example and reading pages get the marker, menu, buttons and questions. They get the step line only if they show the four steps. The stairs, the tool order and the opening sample stay on home, so home keeps its own moments.
 
-There is no scroll marker (Sidd took the altitude counter off, 26 December 2026). `scripts/check-design.js` fails if a page doesn't load the two motion files last.
+There is no scroll marker (Sidd took the altitude counter off, 26 December 2026). `scripts/check-design.js` fails if a page doesn't load the four shared files last.
+
+## Small details
+Approved by Sidd, 27 December 2026. They live in `details.css` and `details.js`. Each looks for its own piece of the page, so a new page gets one by using the same HTML. Without the script the page is still complete.
+
+| Detail | What it does | HTML it needs |
+|---|---|---|
+| Window shade | the menu's light and dark button brings the new color down the page like the plane window's shade, and lifts it again for light, in .7s with a green edge. With reduced motion, or in a browser that can't, the color changes at once | the shared menu's `#theme` |
+| Contents list | “On this page” beside long reading pages, or a row that opens on smaller screens. A bar follows along, the thick marker draws under the part you were sent to, and each heading has a button that copies its link | `.legal .doc` with three or more `h2`. Type an `id` on every `h2`, so links work without the script |
+| Copy email | a small button beside the address copies it and says “Copied”. The address is still a mail link | home's closing `.fly .r .m`, or `.about .acts .sc` |
+| Audit form help | offers the right address for common slips such as gmial.com, and never blocks sending. The receipt names the day the audit arrives and offers a calendar file, made in the visitor's browser | `#pass` |
+| Printing | dark words on white in either mode, every answer open, no menu, buttons or drawings of buttons, and one line of contact details at the end | nothing. Print a new page once to check it |
+
+A tapped copy button turns into a tick, and its label floats, so nothing moves. The day on the receipt comes from `audit.js`, which skips weekends and holidays; never work it out twice.
+
+## The missing page
+Approved by Sidd, 27 December 2026. The heading is “This page fell through”. The words under it name the address that didn't work and offer the closest real page, worked out in the browser by `lost.js`. Below, the 4, 0 and 4 and seven links fall to the floor and can be picked up and thrown. A tap on a link opens it.
+
+- The words and the main button always come first. The falling part is extra.
+- It stays on this page only. No other page gets falling or thrown pieces, or `vendor/matter.min.js`.
+- Colors are the page's own: text, `accent` and the marker. Links lean back toward level so they can be read.
+- With reduced motion the pieces sit in a row. Without JavaScript there's only the heading, the words and the button.
+- `404.html` is served at any address, so every link and file in it starts with `/`.
 
 ## Words
 - Write what the reader gets, in plain English. Refine, don't overhaul. No over-explaining, and no line that gives the customer homework.
