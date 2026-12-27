@@ -1,7 +1,9 @@
-/* the free audit form on Digital Presence, drawn as a boarding pass. Always light, like paper. Waiting for Sidd */
+/* the free audit form on Digital Presence, drawn as a boarding pass. Always light, like paper. */
 .pass{display:none}.js .pass{display:block}.js .bx a.tlk.nojs{display:none}
 #audit{align-items:center}#audit .sm{margin-top:26px}
-.pass{position:relative;color:#111412;filter:drop-shadow(0 20px 26px rgba(0,0,0,.28));width:100%;max-width:440px;justify-self:end}
+.pass{position:relative;color:#111412;isolation:isolate;width:100%;max-width:440px;justify-self:end}
+/* the shadow is a box of its own: as a filter, WebKit painted a black mark at the top of the page */
+.pass::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:18px;box-shadow:0 20px 52px rgba(0,0,0,.28);pointer-events:none}
 .pass .pm,.pass .ps{background:#fff}.pass .pm{border-radius:18px 18px 12px 12px;padding:0 26px 20px;overflow:hidden}.pass .ps{border-radius:12px 12px 18px 18px;padding:18px 26px 24px;border-top:3px dashed #CACACA}
 .pass .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 -26px;padding:13px 26px;background:#BDEBD2;font-size:15px}.pass .ph span{color:#111412;font-size:14px}.pass .ph b{font-size:17px;font-weight:700}
 .pass i{font-style:normal;font-size:14px;color:#525B56;line-height:1.3}.pass i b{display:block;color:#111412}
