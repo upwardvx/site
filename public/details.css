@@ -1,0 +1,97 @@
+/* five small details, 27 December 2026. Loaded last on every page, with details.js.
+   With reduced motion, or without details.js, everything is simply there */
+
+/* 1. light and dark: the new look comes down like a window shade, and lifts for light.
+   The page-change names from motion.css step aside while it runs, so the page moves as one piece */
+html.uv-sh :is(header,h1,h3,b,.sk,.pic){view-transition-name:none!important}
+.uv-rail{position:fixed;left:0;top:0;width:100%;height:6px;background:var(--accent);view-transition-name:uv-rail;pointer-events:none}
+html.uv-sh::view-transition{pointer-events:none}
+html.uv-sh::view-transition-old(root),html.uv-sh::view-transition-new(root){animation:none;mix-blend-mode:normal;opacity:1}
+html.uv-sh::view-transition-new(uv-rail){animation:none;opacity:1}
+html.uv-sh.uv-dn::view-transition-new(root){animation:uv-down .7s cubic-bezier(.45,.05,.25,1) both}
+html.uv-sh.uv-dn::view-transition-group(uv-rail){animation:uv-rdown .7s cubic-bezier(.45,.05,.25,1) both;z-index:3}
+html.uv-sh.uv-up::view-transition-old(root){z-index:2;animation:uv-lift .7s cubic-bezier(.45,.05,.25,1) both}
+html.uv-sh.uv-up::view-transition-group(uv-rail){animation:uv-rlift .7s cubic-bezier(.45,.05,.25,1) both;z-index:3}
+@keyframes uv-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes uv-lift{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
+/* the green edge moves by margin, not transform, so it is drawn in the same step as the clip and never drifts from it */
+@keyframes uv-rdown{from{margin-top:-6px;transform:none}to{margin-top:calc(100vh - 6px);transform:none}}
+@keyframes uv-rlift{from{margin-top:calc(100vh - 6px);transform:none}to{margin-top:-6px;transform:none}}
+
+/* 4 and 2. the copy button: an icon that turns into a tick, with "Copied" floating above it so nothing moves */
+.cpw{display:inline-flex;align-items:center;gap:4px}
+.cpy{all:unset;box-sizing:border-box;position:relative;flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--muted);cursor:pointer;transition:color .15s,background .15s}
+.cpy::before{content:"";position:absolute;inset:-4px}
+.cpy:hover{color:var(--accent)}.cpy:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.cpy svg{grid-area:1/1;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .15s,scale .25s cubic-bezier(.3,1.5,.5,1)}
+.cpy .t{stroke-width:3;opacity:0;scale:.4}.cpy.ok2{color:var(--accent)}.cpy.ok2 .i{opacity:0;scale:.4}.cpy.ok2 .t{opacity:1;scale:1}
+.cpt{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translate(calc(-50% + var(--dx,0px)),6px);background:var(--text);color:var(--bg);font-size:14px;font-weight:600;line-height:1;letter-spacing:0;padding:9px 11px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s,transform .2s,visibility 0s .2s}
+.cpt::after{content:"";position:absolute;left:calc(50% - var(--dx,0px));top:100%;margin:-5px 0 0 -4px;width:8px;height:8px;background:inherit;rotate:45deg}
+.cpy.dn .cpt{bottom:auto;top:calc(100% + 5px)}.cpy.dn .cpt::after{top:0}
+.cpy.tipd .cpt{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--dx,0px)),0);transition:opacity .15s,transform .2s}
+
+/* 2. terms and privacy: the list, the copy buttons and the marker under the part you were sent to */
+.doc .hh{display:flex;align-items:center;gap:4px;margin-top:40px}.doc .hh h2{margin:0;min-width:0}
+.doc .hh .cpy{margin:-4px 0}
+@media (hover:hover){.doc .hh .cpy:not(:focus-visible,.ok2){opacity:0}.doc .hh:hover .cpy:not(.ok2){opacity:1}}
+.hl{background:linear-gradient(var(--mark),var(--mark)) 0 88%/0 36% no-repeat;padding:0 .06em;margin:0 -.06em;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+.hl.drawn{background-size:100% 36%;transition:background-size .75s .2s cubic-bezier(.5,.1,.2,1)}
+.toc{display:block}.doc .toc ul a:not(.btn){text-decoration:none}
+.toc p{display:none}.doc .toc ul{margin:0}
+.toc button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:52px;font-weight:600;cursor:pointer}
+.toc button::after{content:"";flex:none;width:15px;height:15px;background:linear-gradient(var(--accent),var(--accent)) 50%/100% 2px no-repeat,linear-gradient(var(--accent),var(--accent)) 50%/2px 100% no-repeat;transition:rotate .35s cubic-bezier(.3,.9,.3,1),background-size .35s}
+.toc button[aria-expanded=true]::after{rotate:180deg;background-size:100% 2px,2px 0}
+.toc button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.toc a[aria-current]{color:var(--accent)!important}.toc a:hover{color:var(--accent)}
+@media (max-width:1239px){.toc{margin:24px 0 22px;border:solid var(--line);border-width:1px 0}.toc ul{padding-bottom:12px}.toc:not(.op) ul{display:none}.doc .toc ul a:not(.btn){display:flex;align-items:center;min-height:44px;font-weight:500}.toc .bar{display:none}}
+@media (min-width:1240px){
+.doc:has(.toc){position:relative}.toc{position:absolute;left:100%;top:72px;bottom:20px;width:220px}
+.toc>div{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto;scrollbar-width:none}
+.toc button{display:none}.doc .toc p{display:block;margin:0 0 10px;padding-left:20px;font-size:14px;color:var(--muted)}
+.toc ul{position:relative;border-left:4px solid var(--line)}.toc a{display:block;padding:6px 0 6px 16px;font-size:15px;line-height:1.35;color:var(--muted)}
+.toc .bar{position:absolute;left:-4px;top:0;width:4px;height:0;background:var(--accent);transition:transform .35s cubic-bezier(.3,.9,.3,1),height .35s}
+}
+
+/* 3. the free audit: a kind word about a mistyped address, and the day it arrives */
+.pass .dym:empty{display:none}.pass .dym{margin:10px 0 0!important;max-width:none}
+.pass .dym button{all:unset;box-sizing:border-box;display:block;width:100%;min-height:44px;padding:10px 14px;border-radius:10px;background:#BDEBD2;color:#111412;font-size:15px;line-height:24px;font-weight:500;cursor:pointer;overflow-wrap:anywhere;text-wrap:balance}
+.pass .dym b{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.pass .dym button:hover b{color:#07543A}.pass .dym button:focus-visible{outline:2px solid #0A6B47;outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.pass .dym button{animation:uv-line .3s cubic-bezier(.2,.8,.2,1) both}.pass.done dl div:nth-child(4){animation-delay:.57s}}
+
+/* 5. paper: dark words on white, in light or dark mode */
+@media print{
+@page{margin:17mm 16mm}
+:root:root:root,:root:root:root .night,:root:root:root .wash,:root:root:root .end{--bg:#fff;--soft:#fff;--card:#fff;--lift:#fff;--text:#111412;--muted:#111412;--line:#A0A0A0;--accent:#0A6B47;--hover:#0A6B47;--on:#fff;--mark:#BDEBD2;--in:#fff;--out:#fff;--outt:#111412;--panel:#fff;--panel-t:#111412;--panel-m:#111412;--shadow:none;--room:26px;--ink:#BDEBD2;--glyph:#111412;--hex:transparent;color-scheme:light}
+html,body{background:#fff!important;color:#111412}body{font-size:10.5pt;line-height:1.45}body.legal{display:block;min-height:0}
+header,.skip,.toc,.cpy,.toy,.btn,.ghost,.pb,.ok,.kinds,.win,.tip,.jt,.jl,.go2,.acts,.opn .bdg,.opn .side,.opn u,.cl .big,.nx{display:none!important}
+footer{background:none!important;border:0!important;margin-top:20px}footer>*{display:none!important}
+footer::after{content:"UpwardVX, upwardvx.com, siddharth@upwardvx.com";display:block;border-top:1px solid #A0A0A0;padding-top:10px;font-size:10pt;color:#111412}
+*,*::before,*::after{animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important}
+.w{max-width:none!important;padding-left:0!important;padding-right:0!important}
+h1,h2,h3{color:#111412;break-after:avoid;break-inside:avoid}main h1{font-size:28pt!important;line-height:1.1}main h2{font-size:18pt!important;line-height:1.15}main h3{font-size:13pt!important;line-height:1.25}
+body.legal main{display:block}.dots li::before,.list li::before{background:none!important;width:0;height:0;border:3.5px solid #0A6B47}p,li{orphans:3;widows:3}a{color:inherit}
+.lift .ch{transform:none!important;color:inherit!important}
+.up1,.up1>span,.st{clip-path:none!important;transform:none!important}
+.pen.u,.hl.drawn{background-size:100% 36%!important}
+/* questions: every answer shows */
+main details{break-inside:avoid}main details::details-content{content-visibility:visible!important;height:auto!important;opacity:1!important}main summary::after{display:none!important}main summary{padding:8px 0 3px!important}main details p{padding:0 0 8px!important}
+/* terms, privacy, sample audit */
+.doc{padding-top:0!important;padding-bottom:0!important}.doc h2{font-size:14pt!important;margin-top:16pt}.doc .hh{margin-top:16pt;break-after:avoid;break-inside:avoid}.doc .hh h2{margin:0}.doc p,.doc ul{margin-top:6pt}.doc .list li{margin-top:4pt}
+.sa .paper{max-width:none!important;margin:14px 0 0!important;filter:none!important}.sa .paper>table{max-width:none!important}
+.sa .paper *{color:#111412!important;background-color:transparent!important}.sa .paper td{padding-left:0!important;padding-right:0!important}.sa .paper td td[style*="border-radius"]{padding:10px 14px!important}.sa .paper div[style*="#111412"]{border:1px solid #A0A0A0;padding:12px 16px!important}.sa .paper div[style*="#111412"] p:nth-child(2){margin:0!important}.sa .paper div[style*="#111412"] a{display:none!important}.sa .paper tr{break-inside:avoid}.sa .paper>table>tbody>tr{break-inside:auto}.sa .paper span[style*="99px"]{border-color:#A0A0A0!important}.sa .paper h2{font-size:18pt!important}.sa .paper h3{margin-top:18pt!important}
+.k,.kk{break-after:avoid}.hw li::before,.pl li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* the example pages */
+.do,.ph,.rows li,.hw li{break-inside:avoid}.fs .hd,.ph,h2+.sub{break-after:avoid}.sm b{color:#111412!important}.pass{filter:none!important;border:1px solid #A0A0A0;border-radius:18px;break-inside:avoid}.pass button{display:none!important}
+/* home */
+.opn,.works{break-inside:avoid}.hero .w,.two{display:block!important;padding:0 0 12px!important}.hero .stage{margin:18px 0 0!important;max-width:none}.demo{border-radius:10px;break-inside:avoid}.b{border:1px solid #A0A0A0}.js .play .s{opacity:1!important}.dots{margin-top:14px}
+.wash,.night{border:0!important;background:none!important;color:#111412!important}section.x .w,.night .w,.works{padding-top:var(--room)!important;padding-bottom:0!important}
+html .opn,html:not(.boxes) .opn{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;height:auto!important;margin-top:14px}
+html .opn li:nth-child(n) a,html:not(.boxes) .opn li:nth-child(n) a{--fill:#fff!important;--ink:#111412!important;height:auto!important;padding:14px 16px!important;border:1px solid #A0A0A0}html .opn .pic,html:not(.boxes) .opn .pic{display:none!important}
+html .opn .in,html:not(.boxes) .opn .in{position:static!important;width:auto!important;opacity:1!important;transform:none!important}.opn li{break-inside:avoid}.opn small{opacity:1!important}.opn b{font-size:12pt!important;margin-top:4px!important}
+#how .hdr{margin:0!important;max-width:none!important}#how .g4{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px 24px!important;margin-top:14px!important;padding:0!important}#how .st{margin:0!important;padding:10px 0 0!important;border-top:3px solid #0A6B47!important;break-inside:avoid}#how .st::before,#how .st::after{display:none!important}
+.works{text-align:left!important}.works h2,.works>p{margin:0!important;padding:0!important;max-width:none!important}.lgs{margin:12px 0!important}.lg+.lg{margin:0!important}.lg .run{width:auto!important;display:block!important}.lg .run ul+ul{display:none!important}.lg ul{flex-wrap:wrap!important;justify-content:flex-start!important}.works{--h:46px!important;--g:8px!important}.lg li{background:none!important;color:#111412!important;-webkit-mask:none!important;mask:none!important}
+.pc{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin-top:14px}.pc li{padding:14px!important;break-inside:avoid;border:1px solid #A0A0A0!important}.pc .amt b{font-size:22pt}
+.band{display:block!important;padding:12px 16px!important;border:1px solid #A0A0A0;break-inside:avoid;margin-top:8px}.band a{white-space:normal}.fees{padding:10px 0!important}
+.faq{display:block!important;margin-top:10px!important}
+.end,.fly{display:block!important;border:1px solid #A0A0A0!important;background:none!important;padding:16px!important;margin:var(--room) 0 0!important;break-inside:avoid}.fly .r{display:block!important;margin-top:8px}
+}

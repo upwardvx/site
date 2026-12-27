@@ -17,7 +17,7 @@ const WORDS = /\b(busywork|office work|chores?|hand off|evenings back|chasing|qu
 const SAMPLES = { 'plumbing/index.html': /\bquotes?\b/gi };
 const errors = [];
 
-const files = fs.readdirSync(pub, { recursive: true }).filter(f => /\.(html|css|js)$/.test(f));
+const files = fs.readdirSync(pub, { recursive: true }).filter(f => /\.(html|css|js)$/.test(f) && !f.startsWith('vendor')); // vendor/ is other people's code
 for (const f of files) {
   const src = fs.readFileSync(path.join(pub, f), 'utf8');
   // tool logos carry their own brand color in --c, and "&#8209;" is a hyphen, not a color
@@ -31,9 +31,9 @@ for (const f of files) {
   if (/\bpen o\b|\.pen\.o\b/.test(code)) errors.push(`${f}: hand-drawn circles around words were removed; use the thick underline`);
   if (/scroll-snap-type:\s*y|addEventListener\('wheel'/.test(code)) errors.push(`${f}: pages scroll normally; nothing may take over the wheel`);
   if (f.endsWith('.html')) {
-    // shared motion comes last, after the menu's styles and every other script
-    const css = [...src.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].pop(), js = [...src.matchAll(/<script src="([^"]+)"/g)].pop();
-    if (!css || css[1] !== '/motion.css' || !js || js[1] !== '/motion.js') errors.push(`${f}: motion.css and motion.js must be loaded last`);
+    // shared motion, then the small details, come last, after the menu's styles and every other script
+    const css = [...src.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]).slice(-2).join(), js = [...src.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]).slice(-2).join();
+    if (css !== '/motion.css,/details.css' || js !== '/motion.js,/details.js') errors.push(`${f}: motion.css, details.css, motion.js and details.js must be loaded last, in that order`);
     const text = src.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
     const w = text.replace(SAMPLES[f.split(path.sep).join('/')] || /$^/, '').match(WORDS);
     if (w) errors.push(`${f}: "${w[0]}" is a ruled-out word`);
