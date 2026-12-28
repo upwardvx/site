@@ -44,11 +44,13 @@ for (const f of files) {
 const TEMPLATES = {
   home: [['index.html'], '0121010'],
   service: [['digital-presence', 'workflow-automation', 'ai-assistants', 'ai-consulting'], '001010'],
+  caseStudy: [['case-studies/sales-demos'], '010100'],
   demo: [['plumbing', 'accounting', 'agencies'], '001010'],
 };
 const order = {
   home: /<section class="hero|<section class="x[^"]*"|<section class="works[^"]*"|<div class="end\b/g,
   service: /<div class="w hd"|<div class="w ab"|<section class="[^"]*"|<div class="w rm"><div class="qs"|<div class="cl"/g,
+  caseStudy: /<div class="w hd"|<section class="[^"]*"|(?<!<section class="wash">)<div class="w sec"|<div class="cl"/g,
   demo: /<div class="th"|id="demo"|<section class="x[^"]*"|<div class="end\b/g,
 };
 for (const [type, [list, want]] of Object.entries(TEMPLATES)) for (const p of list) {

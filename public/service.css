@@ -8,6 +8,7 @@
 .sp .ln{font-size:22px;line-height:1.45;color:var(--muted);margin-top:24px;max-width:30em}
 .facts4{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin:36px 0 0;max-width:560px}.facts4 div{border-top:1px solid var(--line);padding:14px 0 18px}.facts4 dt{font-size:13px;color:var(--muted)}.facts4 dd{margin:3px 0 0;font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.015em}
 .fine{font-size:14px;line-height:1.5;color:var(--muted);max-width:34em}
+.real{margin-top:16px}.real a{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .sp .ac{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .sk{position:relative;border:1px solid var(--line);border-radius:12px;background-color:var(--soft);overflow:hidden}
 .sk svg,.scene svg,.md .sk svg{display:block;width:100%;height:auto}
