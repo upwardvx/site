@@ -119,17 +119,26 @@
     ['pointerup','pointercancel'].forEach(function(n){addEventListener(n,function(){down=false;if(mail.value)setTimeout(look,60)},true)});
     mail.addEventListener('change',function(){if(!down)look()});
 
-    /* the receipt: the day it arrives, and a calendar file made here in the browser. audit.js works out the day */
+    /* the receipt: the day it arrives, and a way into their own calendar. audit.js works out the day */
     function two(n){return('0'+n).slice(-2)}
     function ymd(d){return''+d.getFullYear()+two(d.getMonth()+1)+two(d.getDate())}
     function file(d){var next=new Date(d);next.setDate(next.getDate()+1);
       return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//UpwardVX//Free audit//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:audit-'+ymd(d)+'-'+Math.random().toString(36).slice(2,10)+'@upwardvx.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(next),'SUMMARY:Free audit from UpwardVX arrives','DESCRIPTION:It comes by email from siddharth@upwardvx.com.','TRANSP:TRANSPARENT','END:VEVENT','END:VCALENDAR',''].join('\r\n')}
+    /* only the date and our own words go in the link, never what the visitor typed */
+    function google(d){var next=new Date(d);next.setDate(next.getDate()+1);
+      return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Free audit from UpwardVX arrives')+'&dates='+ymd(d)+'/'+ymd(next)+'&details='+encodeURIComponent('It comes by email from siddharth@upwardvx.com.')}
+    /* computers, and Safari on an iPhone, open the file in the calendar they already use. Android goes to Google Calendar, and so do
+       other iPhone browsers, which only save the file. Safari alone has Version/ and none of the other browsers' names */
+    var ua=navigator.userAgent,own=!/android/i.test(ua)&&(!/iPhone|iPad|iPod/.test(ua)||/Version\/[\d.]+.* Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|Brave|Comet|Perplexity|YaBrowser|Instagram|FBA[NV]/i.test(ua));
+    function link(text,to){var a=document.createElement('a');a.textContent=text;a.href=to;return a}
+    function toGoogle(text,d){var a=link(text,google(d)),s=document.createElement('span');s.className='sr';s.textContent=' (opens in a new tab)';a.append(s);a.target='_blank';a.rel='noopener';return a}
     function receipt(){
       if(!f.classList.contains('done')||!f.dueOn||f.querySelector('.day'))return;
-      var d=f.dueOn(),row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd'),a=document.createElement('a');
+      var d=f.dueOn(),row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd'),a;
       row.className='day';dt.textContent='Arrives\u00a0by';dd.textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}).replace(/ (\d+)$/,'\u00a0$1');
-      a.textContent='Add to calendar';a.download='upwardvx-free-audit.ics';a.href=URL.createObjectURL(new Blob([file(d)],{type:'text/calendar;charset=utf-8'}));
-      dd.appendChild(a);row.append(dt,dd);f.querySelector('dl').appendChild(row)}
+      if(own){a=link('Add to\u00a0calendar',URL.createObjectURL(new Blob([file(d)],{type:'text/calendar;charset=utf-8'})));a.download='upwardvx-free-audit.ics';dd.append(a,toGoogle('Use Google\u00a0Calendar',d))}
+      else dd.append(toGoogle('Add to Google\u00a0Calendar',d));
+      row.append(dt,dd);f.querySelector('dl').appendChild(row)}
     new MutationObserver(receipt).observe(f,{attributes:true,attributeFilter:['class']});
   })();
 
