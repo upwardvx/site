@@ -13,8 +13,8 @@ const HEX = /#(?:[0-9a-f]{6}|[0-9a-f]{3})\b(?![0-9a-z;-])|#(?:[0-9a-f]{6}|[0-9a-
 const allowed = new Set((fs.readFileSync(path.join(root, 'DESIGN.md'), 'utf8').match(HEX) || []).map(long));
 allowed.add('#000000'); // masks and shadows only
 const WORDS = /\b(busywork|office work|chores?|hand off|evenings back|chasing|quotes?|invoices?|paperwork|agents?)\b|—/i;
-// "quote" stands on the plumbing page because that text is copied word for word from a test run
-const SAMPLES = { 'plumbing/index.html': /\bquotes?\b/gi };
+// "quote" and "invoice" stand on the plumbing page because that text is copied word for word from a test run
+const SAMPLES = { 'plumbing/index.html': /\b(quotes?|invoices?)\b/gi };
 const errors = [];
 
 const files = fs.readdirSync(pub, { recursive: true }).filter(f => /\.(html|css|js)$/.test(f) && !f.startsWith('vendor')); // vendor/ is other people's code
@@ -45,7 +45,7 @@ const TEMPLATES = {
   home: [['index.html'], '0121010'],
   service: [['digital-presence', 'workflow-automation', 'ai-assistants', 'ai-consulting'], '001010'],
   caseStudy: [['case-studies/sales-demos'], '010100'],
-  demo: [['plumbing', 'accounting', 'agencies'], '001010'],
+  demo: [['plumbing', 'hvac', 'accounting', 'agencies'], '001010'],
 };
 const order = {
   home: /<section class="hero|<section class="x[^"]*"|<section class="works[^"]*"|<div class="end\b/g,
