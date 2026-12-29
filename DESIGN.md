@@ -72,12 +72,12 @@ Two stacked words in `text`, arrow badge in `accent`, from `public/brand/logos/l
 - **Home:** opening with one sample: a website request at 9:02 PM with an automatic reply, then one 7:30 AM message to the owner (approved by Sidd, 26 December 2026; keep it this simple, and keep the calls example on `/plumbing`). Four small labels under the box (Contractor, Accountant, Ad agency, Salon) show the same story for that business. It changes only on a click, never by itself; only the words move, and the box and the headline stay the same size and place. The first is a plumbing job because its link opens the plumbing example, services, how it works, tools, pricing, questions, closing. Services are a line of four boxes; pointing at one opens it, and on phones, tablets and with reduced motion all four are open. Tools are two rows of six-sided shapes, grey until pointed at, named above the top row and below the bottom row. The heading is "Keep the tools you already use", never "partner", "client" or "integrations". Pricing is three equal boxes: Free audit (the only one with a strong 2px border), I build it, AI Consulting. The closing is "We've reached cruising altitude." beside a plane window.
 - **Service pages:** one layout for four pages. Name, one line, four facts and small print beside a small drawing; what it does beside one big sample, with the promise card overlapping it; three cards; how it works in four steps; questions; tools (Digital Presence: the free audit); free call; next service. About 4,000px long at 1280 and 5,500px at 375. One paragraph after the lead, 3 to 5 questions, 4 steps, 3 cards. A fact appears once. To add something, take something out. On phones the three cards slide sideways with the next one showing.
 - **About:** Sidd's photo on the left (the one from the personal site, our own copy, `/brand/sidd.jpg`; approved 26 December 2026), name and short text on the right, one number, one free-call button, then two questions. It never links to the personal site, which names the current employer.
-- **Case studies:** the list is `/case-studies/` and the first is `/case-studies/sales-demos/`. The whole recipe is in "Case studies" below.
+- **Case studies:** the list is `/case-studies/` and it holds four stories. The whole recipe is in "Case studies" below.
 - **Demo pages** (`/plumbing`, `/hvac`, `/accounting`, `/agencies`): one tabbed panel each, three or four examples: what came in, what it did, what's left for you.
 - Space above and below every section is one variable, `--room`: 92px, 56px on phones. Home's dark section gets 20px more.
 
 ## Case studies
-The full recipe for `/case-studies/` and every page in it. Read it before starting one. Updated 28 December 2026, when Sidd asked for every case study to sell instead of report: it opens on what was being lost, and the work is the proof. `sales-demos/` and `slack-assistant/` are the pages to copy, and both follow the same order.
+The full recipe for `/case-studies/` and every page in it. Read it before starting one. Updated 28 December 2026, when Sidd asked for every case study to sell instead of report: it opens on what was being lost, and the work is the proof. All four pages follow the same order. Copy the nearest one.
 
 **Before writing**
 - Pick one true story with a problem any owner knows and a clear ending. One story per page. A second project gets its own page.
@@ -85,18 +85,32 @@ The full recipe for `/case-studies/` and every page in it. Read it before starti
 - Real work is a "case study". A made-up business is a "sample", and stays out of the menu. Samples are linked from the opening sample on home, the service pages and one line under the case studies list that says the businesses are made up.
 
 **One loss per case study**
-- Each page owns one thing a business loses without noticing. Deal flow is the next customer, the Slack assistant is money, and the Customer Success Engine will be the customers it already has. A new page needs its own.
+- Each page owns one thing a business loses without noticing. Deal flow is the next customer, the Slack assistant is money, `customer-success/` is the customers it already has, and `working-demo/` is the customer who needs to see it before saying yes. A new page needs its own.
 - The page is about that loss and what it's worth to stop it. The tool is only how.
 
 **Story order**
-1. Opening: what was being lost and what stopped it, in three or four short sentences, then "Book a free call", the money-back line with its link to the promise, and the note about whose work it was. Beside it, one drawing of the loss, the same one that's on the card. Under both, the messages that show it, in one still row.
+1. Opening: the result as the headline, then what the company needed, what was built and what changed, in two to four short sentences. Then "Book a free call", the money-back line with its link to the promise, and the note about whose work it was. Beside it, one picture of what the team sees, the same one that is on the card. Under both, how it works in four short steps, or one question and its answer. No dates, days or clock times.
 2. The reader's own version: a question as the heading ("Who's waiting on you?"), a small table of three everyday examples from ordinary trades, and what it takes to pay for itself.
-3. A second proof, with what the reader gets out of it as the heading.
-4. "You make the call": three short points on what stays with a person.
-5. "What you get, from $2,000": what's built, the guarantee, the fixes, what it was made with in one line, and the expected running costs in writing.
-6. Closing box: the same question again, about the reader.
+3. One section of its own: what stays with a person, in three short points, or real pictures of the thing. Never both.
+4. "What you get, from $2,000": what's built, the guarantee, the fixes, what it was made with in one line, and the expected running costs in writing.
+5. Closing box: the same question again, about the reader.
 
-Tell the story once, in the opening. Don't repeat it as a timeline. No row of tool logos and no "set it up yourself" section. The backgrounds for this order are in "Page templates". Changing the order needs Sidd's yes, then a change there and in `scripts/check-design.js`.
+The list opens with the strongest result. The list opens with the strongest result. No row of tool logos and no "set it up yourself" section. The backgrounds for this order are in "Page templates". Changing the order needs Sidd's yes, then a change there and in `scripts/check-design.js`.
+
+**Same frame, different page**
+- The same on every page: the opening, the price block, the closing box, the buttons and the small print. Repeat those word for word.
+- Different on every page: the shape of the headline, the heading over each section, the page's own section, and which side the picture is on. The table sits left on the first and third story and right on the second and fourth. Phones keep one order.
+- Read all the pages in one sitting before adding a new one. If a line would fit on two of them, rewrite it.
+
+**Someone who wasn't there**
+- Before it ships, give the page to a reader who knows nothing about it. They must be able to say who had the problem, what it cost, what was built and what changed. Any line they have to guess at gets rewritten.
+- Lead with the story that matches what is being sold. A second story goes lower down.
+
+**Sell me this pen**
+- Get the reader to notice they need one before showing it. Open on what was slipping away, ask the question about their own business, and only then say what was built.
+- If a sentence describes the tool before the reader has a reason to want it, move it down or cut it.
+- Run the wording through the humanizer rules and the styling through de-ai-ify before anyone sees it. The usual slips: pairs of clipped sentences, a line that repeats the one above it, groups of three, "isn't the same as", and one sign-off used on every page.
+- Cut first. A section that could go with nothing lost goes.
 
 **What it's worth**
 - Every section answers "why would someone pay for this?" (Sidd, 28 December 2026). Never add a separate section about value: Sidd called that "bolted on". If a section only describes the tool, rewrite it or cut it.
@@ -106,18 +120,20 @@ Tell the story once, in the opening. Don't repeat it as a timeline. No row of to
 - When a part was carried over from earlier work, say what that does for the reader: it can start from parts that already work. Never write "scalable" or "repeatable systems"; owners read it as "not made for me". Keep it to one line, and don't say again that the work was unpaid: the line under the opening already covers the whole page.
 
 **How to open**
-- The headline is the loss in two short sentences ("50,000 views had earned $0. One question found out why."), or the loss and what found it ("24 deals had gone cold. A daily check found them."). Up to 52px, 36px on phones, with one marker underline.
-- Tell the moment, not a report: who asked, what they found, what changed. Use one exact number. Lead with what was being lost and what was protected, never with "a daily reminder" (Sidd, 29 December 2026).
+- The headline is the result, or the loss and what found it ("A quiet customer started buying again.", "More than 10 companies signed after seeing their own demo."). Up to 52px, 36px on phones, with one marker underline.
+- Say what was built, what it does for the business, and one number to remember (Sidd, 29 December 2026: "we don't have to give so much away but enough"). Leave out the day-by-day story. If a detail makes a reader ask a question that doesn't help sell the work, it goes.
 - The company comes in the third person, as one kind of business.
-- The opening has to survive "why did it take that long?" Don't lead with how late something was noticed.
+- Lead with the win and the problem it fixed, never with how bad things had got. "24 deals had gone cold" pointed at holes in the system, so it went (Sidd, 29 December 2026).
+- The opening has to survive "why did it take that long?" Don't lead with how late something was noticed. A headline about 17 days made the system look slow, so it went. A follow-up is called a follow-up, never a deal won, and nothing says the tool caused a sale.
 - Sell with what's true. Leave out what doesn't help the reader decide, such as how often it was used. Don't add, round up or suggest anything that didn't happen.
 - If the work isn't a client's, one small line under the button says so, and the list says it too. Say a system is in use only while it is. Otherwise write in the past tense, and don't suggest it's running.
 
 **The overview tile**
 - The card shows the drawing its page opens on, so a click lands on the same picture. Every case study gets its own drawing; two cards never share one (Sidd, 29 December 2026).
 - Its link says "Read the story" (Sidd, 29 December 2026) with the logo's arrow. The text covers both halves of the page, not only the opening.
-- Cards match in size: a headline of two short lines, then three sentences of about 40 words, the same number of lines on a computer. Every drawing ends in the same white bar that says what happened. Extra facts go on the page (Sidd, 29 December 2026).
-- Its headline is the page's own headline, word for word, and its text comes from the page's opening paragraphs. Finished ones sit two to a row, and the one still being built goes under them at full width.
+- Rows match in height: the headline, then two or three sentences of about 30 words. Extra facts go on the page.
+- The drawing, the headline and the text each do a different job (Sidd, 29 December 2026). The drawing shows the real thing the story is about, so someone who sees only the picture could say what it is: a list of customers waiting, an ad on a page, a screen being filled in. Never abstract shapes, bars or rings. Its few words are the ones that thing would carry, and it never repeats the number in the headline. Names in it are made up. Test each one on someone who sees the picture without the words. The headline gives the number. The text says who it was and what happened next, and never repeats the headline. The same goes for a page's opening paragraph.
+- Its headline is the page's own headline, word for word, and its text comes from the page's opening paragraphs. Each story is one full-width row, drawing on one half and words on the other: left on the first and third, right on the second and fourth. On phones each one stacks, drawing first.
 - Something still being built gets a dashed box marked "Coming soon", with no link.
 - The matching service page links to the case study in one line under its buttons. "In real use" is only for something in use.
 
@@ -181,7 +197,7 @@ Backgrounds change edge to edge when the subject changes. White is the default; 
 |---|---|---|
 | Home | `index.html` | opening: white; services: tint; how it works: dark; tools: tint; pricing: white; questions: tint; closing box: white |
 | Service | `ai-assistants/index.html` | opening and main story: white; what you get plus how it works: one tint; questions: white; tools or free audit: tint; closing box and next service: white |
-| Case study | `case-studies/sales-demos/index.html` | opening: white; the reader’s own version: tint; second proof: white; “you make the call”: tint; what you get and the closing box: white |
+| Case study | `case-studies/sales-demos/index.html` | opening: white; the reader’s own version: tint; the page’s own section, what you get and the closing box: white |
 | Playable demo | `truck-repair/index.html` | opening: white; their own shop: tint; two more places: white; price and questions: tint; closing box: white |
 | About | `about/index.html` | all white |
 | Reading (terms, privacy, sample audit) | `terms/index.html` | all white, one 760px column |
@@ -225,7 +241,7 @@ Updated 27 December 2026, when Sidd approved eleven new pieces. Motion explains 
 
 Demo, example and reading pages get the marker, menu, buttons and questions. They get the step line only if they show the four steps. The stairs, the tool order and the opening sample stay on home, so home keeps its own moments.
 
-**Case study graphics.** Up to two moving graphics per page, the opening drawing and one more, and they show only that project: no other jobs, trades or demos. The list card uses the same drawing as the page. Phone pictures stay still. The shared marker, step line, menu and buttons move as they do on every page. It never shows a result we can't prove. Made-up names or games in it are called made up in the line below. Draw the finished picture first, then animate up to it, so it's complete without the script, with reduced motion and in print. A drawing gets an `aria-label` that tells the whole story, and on the list the picture is `aria-hidden`. Its words show from the start. Use no text smaller than 11px on a phone.
+**Case study graphics.** Up to two moving graphics per page, the opening drawing and one more, and they show only that project: no other jobs, trades or demos. The list card uses the same drawing as the page. Phone pictures stay still. A message with a green left edge was sent by the system; one without was sent by a person. The shared marker, step line, menu and buttons move as they do on every page. It never shows a result we can't prove. Made-up names or games in it are called made up in the line below. Draw the finished picture first, then animate up to it, so it's complete without the script, with reduced motion and in print. A drawing gets an `aria-label` that tells the whole story, and on the list the picture is `aria-hidden`. Its words show from the start. Use no text smaller than 11px on a phone.
 
 There is no scroll marker (Sidd took the altitude counter off, 26 December 2026). `scripts/check-design.js` fails if a page doesn't load the four shared files last.
 

@@ -33,20 +33,14 @@
 .ge.cgo:not(.wait) .tk{animation:cg-pop .4s calc(var(--t) + var(--c) + .2s) both cubic-bezier(.3,1.5,.5,1)}
 @keyframes cg-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes cg-in2{from{opacity:0}to{opacity:1}}@keyframes cg-fill{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
 
-/* the openings, the same drawing on the card and its page. Deal flow: 24 deals are listed, then 10 turn green. Slack assistant: a full bar above an empty one */
-:is(.gc,.gb) text{font-family:inherit;fill:var(--text);font-weight:400}:is(.gc,.gb) .bd{font-weight:600}:is(.gc,.gb) .mu{fill:var(--muted)}:is(.gc,.gb) .bg{font-weight:600;letter-spacing:-.03em}
-:is(.gc,.gb) .ac{fill:var(--accent)}.sp .cg svg .wt{fill:none;stroke:var(--on);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.sp .cg svg .cdx{fill:var(--card);stroke:var(--line);stroke-width:1.5}
-.stud .pic.one:has(:is(.gc,.gb)){background:var(--soft);border-bottom:1px solid var(--line)}.stud .pic.one .cg:is(.gc,.gb)>svg{max-width:490px}
-.gc .bs{fill:var(--mark)}.sp .cg.gc svg .fi{fill:var(--accent);stroke:var(--accent);stroke-width:2.5}.gc .gn{fill:var(--accent)}.sp .cg.gc svg .bg{letter-spacing:-.04em}
-.gc.cgo .bs,.gc.cgo .fo,.gc.cgo .nx{opacity:0}.gc.cgo:not(.wait) .bs{animation:cg-in .3s calc(.1s + var(--i)*.06s) both}.gc.cgo:not(.wait) .fo{animation:cg-in .3s calc(2.6s + var(--g)*.14s) both}.gc.cgo:not(.wait) .nx{animation:cg-in .4s 4.1s both}@keyframes cg-in{from{opacity:0}to{opacity:1}}
-.cgo .pp{opacity:0}.gc.cgo:not(.wait) .pp{animation:cg-pop .45s 1.8s both cubic-bezier(.3,1.5,.5,1)}
+/* the openings, the same picture on the card and its page. Each shows the real thing: a list, an ad on a page, a calendar, two phones. Every part that arrives has .st (fades in) or .pop (lands) and its own start time, --t */
+:is(.gc,.gb,.gq,.gf) text{font-family:inherit;fill:var(--text);font-weight:400}:is(.gc,.gb,.gq,.gf) .bd{font-weight:600}:is(.gc,.gb,.gq,.gf) .mu{fill:var(--muted)}:is(.gc,.gb,.gq,.gf) .bg{font-weight:600;letter-spacing:-.03em}
+:is(.gc,.gb,.gq,.gf) .ac{fill:var(--accent)}.sp .cg svg .wt{fill:none;stroke:var(--on);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.stud .pic.one:has(:is(.gc,.gb,.gq,.gf)){background:var(--soft);border-bottom:1px solid var(--line)}.stud .pic.one .cg:is(.gc,.gb,.gq,.gf)>svg{max-width:490px}
 .cg .mv{transform-box:fill-box;transform-origin:center}
-.gb .tr{fill:var(--card);stroke:var(--line);stroke-width:1.5}.gb .ba{fill:var(--accent)}.sp .cg svg .em{fill:var(--card);stroke:var(--muted);stroke-width:2;stroke-dasharray:6 6}
-.gb.cgo .ba{clip-path:inset(0 100% 0 0 round 12px)}.gb.cgo:not(.wait) .ba{animation:c-bar 2.4s .2s both cubic-bezier(.3,.1,.2,1)}@keyframes c-bar{from{clip-path:inset(0 100% 0 0 round 12px)}to{clip-path:inset(0 0 0 0 round 12px)}}.gb.cgo:not(.wait) .pp{animation:cg-pop .45s 3.3s both cubic-bezier(.3,1.5,.5,1)}
 
-@media(min-width:861px){.hc.two .pic.one:has(.gc,.gb){height:385px}.cs .hd .cg:is(.gc,.gb){padding:6px 0}}
-@media(max-width:860px){.cg:is(.gc,.gb) :is([font-size="16"],[font-size="17"],[font-size="18"]){font-size:19.5px}}
+@media(min-width:861px){.hc.two .pic.one:has(.gc,.gb,.gq,.gf){height:385px}.cs .hd .cg:is(.gc,.gb,.gq,.gf){padding:6px 0}}
+@media(max-width:860px){.cg:is(.gc,.gb,.gq,.gf) :is([font-size="16"],[font-size="17"],[font-size="18"]){font-size:19.5px}}
 .stud b.wa{display:inline-flex;align-items:center;gap:8px}.stud .wa svg{width:14px;height:14px}
 .hd:has(+.strip){padding-bottom:36px}.strip{padding-bottom:72px}.strip .ms{padding:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}.strip .n4x{grid-template-columns:repeat(4,minmax(0,1fr))}.strip mark{white-space:nowrap}
 @media(max-width:1080px){.strip .n4x{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:860px){.strip{padding-bottom:56px}.strip .ms.ms{grid-template-columns:minmax(0,1fr);gap:10px}}
@@ -61,3 +55,6 @@
 @media(min-width:861px){.pair.qa{row-gap:0}.pair.qa figure{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}.cs .hd{align-items:start}.cs .hd>div+div{padding-top:52px}}
 .auto>div>p.cgn{font-size:14px;line-height:1.5;margin-top:12px}.cs .pair+.under{margin-top:28px}
 @media(max-width:860px){.jobs{padding:8px 16px}.jobs>div{gap:12px}}.hub{padding-bottom:0}
+
+.cg :is(.st,.pop){transform-box:fill-box;transform-origin:center}.cg.cgo :is(.st,.pop){opacity:0}.cg.cgo:not(.wait) .st{animation:cg-in2 .35s var(--t) both}.cg.cgo:not(.wait) .pop{animation:cg-pop .45s var(--t) both cubic-bezier(.3,1.5,.5,1)}
+.hd .cg:is(.gc,.gb,.gq,.gf) .rep{right:0;bottom:-42px}.hd .cg:is(.gc,.gb,.gq,.gf){overflow:visible}
