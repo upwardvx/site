@@ -95,7 +95,7 @@ The full recipe for `/case-studies/` and every page in it. Read it before starti
 4. "What you get, from $2,000": what's built, the guarantee, the fixes, what it was made with in one line, and the expected running costs in writing.
 5. Closing box: the same question again, about the reader.
 
-The list opens with the strongest result. The list opens with the strongest result. No row of tool logos and no "set it up yourself" section. The backgrounds for this order are in "Page templates". Changing the order needs Sidd's yes, then a change there and in `scripts/check-design.js`.
+The list opens with the strongest result. No row of tool logos and no "set it up yourself" section. The backgrounds for this order are in "Page templates". Changing the order needs Sidd's yes, then a change there and in `scripts/check-design.js`.
 
 **Same frame, different page**
 - The same on every page: the opening, the price block, the closing box, the buttons and the small print. Repeat those word for word.
