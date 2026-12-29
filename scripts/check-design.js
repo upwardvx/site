@@ -44,7 +44,7 @@ for (const f of files) {
 const TEMPLATES = {
   home: [['index.html'], '0121010'],
   service: [['digital-presence', 'workflow-automation', 'ai-assistants', 'ai-consulting'], '001010'],
-  caseStudy: [['case-studies/sales-demos'], '010100'],
+  caseStudy: [['case-studies/sales-demos', 'case-studies/slack-assistant'], '01010'],
   demo: [['plumbing', 'hvac', 'accounting', 'agencies'], '001010'],
 };
 const order = {
