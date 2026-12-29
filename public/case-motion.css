@@ -1,0 +1,63 @@
+/* case study graphics: each is complete and still without case-motion.js. The script adds .cgo while it plays and .wait until it is seen.
+   A new graphic gets its own class next to .cg and its own block of rules below, using these keyframes */
+.cg{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--soft);overflow:hidden}
+.rep{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;opacity:.65;transition:opacity .2s}.cg:hover .rep,.rep:focus-visible{opacity:1}.rep svg{width:20px;height:20px}.rep:hover{color:var(--text)}
+@media(hover:none){.rep{opacity:1}}.cgo .rep{visibility:hidden}
+.cg svg{display:block;width:100%;height:auto}
+.cg svg .fx,.cg svg .mv{transform-box:fill-box;transform-origin:center}
+.cgn{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}
+.sp .cg svg .ds{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 6;stroke-linecap:round}
+.sp .cg svg .hi{fill:var(--mark)}
+
+@keyframes cg-pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes cg-lit{to{opacity:1}}
+@keyframes cg-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* sales demos: one blank demo, three games. Set up slowly once, then each game fills in fast */
+.ge .rep{right:2px;bottom:0}@media(max-width:860px){.ge .rep{right:-3px;bottom:-7px}.ge .rep svg{width:18px;height:18px}}
+.ge .of{fill:var(--mark)}.ge .bt{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round}
+.ge .nt5{fill:var(--text)}.ge .p3 .cd{fill:var(--text)}
+.ge .dt{fill:var(--accent);stroke:var(--accent);stroke-width:2.5}
+.ge .ph5 .ds{opacity:.75}
+.ge .fl{fill:var(--mark);stroke:var(--mark);stroke-width:3}.ge .p2 .fl{fill:var(--accent);stroke:var(--accent)}.ge .p3 .fl{fill:var(--text);stroke:var(--text)}
+.ge .ik{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ge .p2 .ik{stroke:var(--on)}.ge .p3 .ik{stroke:var(--bg)}.ge .p2 .wh{fill:var(--accent)}
+.ge.cgo :is(.b4,.dt,.tk){opacity:0}.ge.cgo .ph5{opacity:.22}.ge.cgo .oo{opacity:0}.ge.cgo .rt5{stroke-dasharray:1;stroke-dashoffset:1}.ge.cgo .pc{clip-path:inset(100% 0 0 0)}
+.ge .k0{--t:1.6s;--d:.35s;--c:1.35s}.ge .k1{--t:3.7s;--d:.2s;--c:.65s}.ge .k2{--t:4.25s;--d:.2s;--c:.65s}
+.ge.cgo:not(.wait) .b4{animation:cg-up .45s 1s both cubic-bezier(.3,.9,.3,1)}
+.ge.cgo:not(.wait) .rt5{animation:cg-draw .5s var(--t) both cubic-bezier(.4,.1,.2,1)}
+.ge.cgo:not(.wait) .ph5{animation:cg-lit .35s calc(var(--t) + var(--d)) both}
+.ge.cgo:not(.wait) .oo{animation:cg-in2 .3s calc(var(--t) + var(--d)) both}
+.ge.cgo:not(.wait) .d1{animation:cg-pop .3s calc(var(--t) + .15s) both}
+.ge.cgo:not(.wait) .pc{animation:cg-fill .5s calc(var(--t) + var(--d)) both cubic-bezier(.3,.8,.3,1)}
+.ge.cgo:not(.wait) .d2{animation:cg-pop .3s calc(var(--t) + var(--c)) both}
+.ge.cgo:not(.wait) .tk{animation:cg-pop .4s calc(var(--t) + var(--c) + .2s) both cubic-bezier(.3,1.5,.5,1)}
+@keyframes cg-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes cg-in2{from{opacity:0}to{opacity:1}}@keyframes cg-fill{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+
+/* the openings, the same drawing on the card and its page. Deal flow: 24 deals are listed, then 10 turn green. Slack assistant: a full bar above an empty one */
+:is(.gc,.gb) text{font-family:inherit;fill:var(--text);font-weight:400}:is(.gc,.gb) .bd{font-weight:600}:is(.gc,.gb) .mu{fill:var(--muted)}:is(.gc,.gb) .bg{font-weight:600;letter-spacing:-.03em}
+:is(.gc,.gb) .ac{fill:var(--accent)}.sp .cg svg .wt{fill:none;stroke:var(--on);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sp .cg svg .cdx{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.stud .pic.one:has(:is(.gc,.gb)){background:var(--soft);border-bottom:1px solid var(--line)}.stud .pic.one .cg:is(.gc,.gb)>svg{max-width:490px}
+.gc .bs{fill:var(--mark)}.sp .cg.gc svg .fi{fill:var(--accent);stroke:var(--accent);stroke-width:2.5}.gc .gn{fill:var(--accent)}.sp .cg.gc svg .bg{letter-spacing:-.04em}
+.gc.cgo .bs,.gc.cgo .fo,.gc.cgo .nx{opacity:0}.gc.cgo:not(.wait) .bs{animation:cg-in .3s calc(.1s + var(--i)*.06s) both}.gc.cgo:not(.wait) .fo{animation:cg-in .3s calc(2.6s + var(--g)*.14s) both}.gc.cgo:not(.wait) .nx{animation:cg-in .4s 4.1s both}@keyframes cg-in{from{opacity:0}to{opacity:1}}
+.cgo .pp{opacity:0}.gc.cgo:not(.wait) .pp{animation:cg-pop .45s 1.8s both cubic-bezier(.3,1.5,.5,1)}
+.cg .mv{transform-box:fill-box;transform-origin:center}
+.gb .tr{fill:var(--card);stroke:var(--line);stroke-width:1.5}.gb .ba{fill:var(--accent)}.sp .cg svg .em{fill:var(--card);stroke:var(--muted);stroke-width:2;stroke-dasharray:6 6}
+.gb.cgo .ba{clip-path:inset(0 100% 0 0 round 12px)}.gb.cgo:not(.wait) .ba{animation:c-bar 2.4s .2s both cubic-bezier(.3,.1,.2,1)}@keyframes c-bar{from{clip-path:inset(0 100% 0 0 round 12px)}to{clip-path:inset(0 0 0 0 round 12px)}}.gb.cgo:not(.wait) .pp{animation:cg-pop .45s 3.3s both cubic-bezier(.3,1.5,.5,1)}
+
+@media(min-width:861px){.hc.two .pic.one:has(.gc,.gb){height:385px}.cs .hd .cg:is(.gc,.gb){padding:6px 0}}
+@media(max-width:860px){.cg:is(.gc,.gb) :is([font-size="16"],[font-size="17"],[font-size="18"]){font-size:19.5px}}
+.stud b.wa{display:inline-flex;align-items:center;gap:8px}.stud .wa svg{width:14px;height:14px}
+.hd:has(+.strip){padding-bottom:36px}.strip{padding-bottom:72px}.strip .ms{padding:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}.strip .n4x{grid-template-columns:repeat(4,minmax(0,1fr))}.strip mark{white-space:nowrap}
+@media(max-width:1080px){.strip .n4x{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:860px){.strip{padding-bottom:56px}.strip .ms.ms{grid-template-columns:minmax(0,1fr);gap:10px}}
+.gc .rep{bottom:-6px}@media(max-width:860px){.gc .rep{right:0;bottom:-11px}.gc .rep svg{width:18px;height:18px}}
+
+/* on the list card */
+.stud .pic.one:has(.ge){background:var(--soft);border-bottom:1px solid var(--line)}
+.stud .pic.one{display:block;padding:0;background:var(--mark)}.stud .pic.one .cg{border:0;border-radius:0;background:none;cursor:inherit}
+.stud .pic.one svg{width:100%;height:auto;margin:0;transform:none}.stud .pic.one .cg>svg{max-width:460px;margin:0 auto}
+@media(max-width:860px){.sp .hd .cg{width:100%;max-width:524px;margin-inline:auto}}
+@media print{.cg{break-inside:avoid}.rep{display:none!important}}
+@media(min-width:861px){.pair.qa{row-gap:0}.pair.qa figure{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}.cs .hd{align-items:start}.cs .hd>div+div{padding-top:52px}}
+.auto>div>p.cgn{font-size:14px;line-height:1.5;margin-top:12px}.cs .pair+.under{margin-top:28px}
+@media(max-width:860px){.jobs{padding:8px 16px}.jobs>div{gap:12px}}.hub{padding-bottom:0}

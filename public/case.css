@@ -8,7 +8,7 @@
 .tray{background:var(--mark);border-radius:14px;padding:28px 26px}
 
 /* opening: the reader's jobs, and what changes each time */
-.jobs{background:var(--bg);border-radius:14px;padding:10px 26px;font-size:17px;line-height:1.4}
+.jobs{background:var(--card);border-radius:14px;padding:10px 26px;font-size:17px;line-height:1.4}
 .jobs>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:18px;padding:17px 0;border-top:1px solid var(--line)}
 .jobs>.jhd{border:0;font-size:14px;color:var(--muted);padding:12px 0}
 .jobs b{font-weight:600}.jobs .me{color:var(--accent)}
@@ -19,12 +19,12 @@
 .big3 dt{font-size:15px}.big3 dd{margin:6px 0 0;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.025em}
 
 /* the job, then the same screen blank, filled in and on another phone */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:26px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:26px}.duo a{white-space:nowrap}
 .duo p{font-size:18px;line-height:1.6;color:var(--muted)}.duo p+p{margin-top:16px}
 .duo h3{font-size:24px;margin-bottom:10px}.duo a{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
 .pair figure{margin:0}.pair img,.andr img{display:block;width:100%;height:auto}
-.pair figure div{background:var(--mark);border-radius:14px;padding:44px 28px}
+.pair figure>div{background:var(--mark);border-radius:14px;padding:44px 28px}
 .pair figcaption{margin-top:12px;font-size:15px}
 .andr{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
 .andr>div:first-child{background:var(--mark);border-radius:14px;padding:40px 36px}.andr img{border-radius:10px}
@@ -57,9 +57,8 @@
 @media(max-width:860px){.cs h1{font-size:42px}.tray{padding:16px 14px}.jobs{padding:8px 18px;font-size:16px}
 .big3{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 20px}.big3 dd{font-size:27px;margin-top:2px}
 .duo,.pair,.auto,.andr{grid-template-columns:minmax(0,1fr);gap:26px}.duo>div+div>p:first-child{margin-top:-10px}.cs .hw{margin-top:32px}.cs .hw li{padding-right:0}
-.pair figure div,.andr>div:first-child{padding:24px 12px}.andr{gap:16px}.andr>div+div{padding-left:0}.andr h3{font-size:21px}
+.pair figure>div,.andr>div:first-child{padding:24px 12px}.andr{gap:16px}.andr>div+div{padding-left:0}.andr h3{font-size:21px}
 .cs .auto h2{font-size:30px}.kit{grid-template-columns:minmax(0,1fr);gap:28px}.kit li{grid-template-columns:42px 1fr;gap:14px;padding:10px 0}.kit span{width:42px;height:46px}.kit svg{width:20px;height:20px}.kit li b{font-size:16px}.kit li p{font-size:15px;line-height:1.4}.cs .cl{padding-bottom:128px}}
-@media(max-width:385px){.cs.sp h1{font-size:40px!important}}
 @media print{.duo,.auto{display:block}.duo>div+div{margin-top:16px}.tray,.jobs,.big3,.msg,.pair figure,.andr,.kit li,.cs .hw li,.cs p{break-inside:avoid}.big3{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pair,.kit,.andr{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px!important}.cs h2,.cs h3{break-after:avoid}}
 
 /* the list of case studies: finished ones are cards you can open, unfinished ones are a dashed box with no link */
@@ -75,3 +74,28 @@
 .smp{margin-top:32px;font-size:16px;line-height:1.55;color:var(--muted)}.smp a{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:860px){.hub{padding-top:28px}.hc{grid-template-columns:minmax(0,1fr)}.stud .pic{padding:24px 20px 20px;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center}.stud .pic svg{margin:0;transform:rotate(90deg)}.stud img{margin-bottom:8px}.hub h2{font-size:24px}.stud .tx,.soon{padding:20px}}
 @media print{.hc{grid-template-columns:1fr 1fr!important}.stud,.soon{break-inside:avoid}}
+
+/* the opening is a question, so it can be longer than a name */
+.cs .hd h1{font-size:52px;line-height:1.04}.cs .hd .ac+.ln{margin-top:20px}
+.cs .auto .tray{align-self:center}
+/* messages in a team chat: the assistant's have the green edge */
+.ms{padding:20px;display:grid;gap:10px;text-align:left}.sm1{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;position:relative}
+.sm1.as{border-left:4px solid var(--accent)}.sm1 small{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;color:var(--text)}.sm1 small span{font-weight:400;color:var(--muted)}
+.sm1 p{font-size:16px;line-height:1.45;margin-top:3px;color:var(--text)}.sm1 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 3px}.sm1.ok1 p{padding-right:40px}.sm1.as{padding-left:13px}
+.sm1 .ck{position:absolute;right:16px;bottom:10px;margin:0!important;width:26px!important;height:26px!important}.ck circle{fill:var(--accent)}.ck path{fill:none;stroke:var(--on);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cs .pair{margin-top:44px}.pair.qa figure{display:flex;flex-direction:column}.pair.qa figure>.ms{flex:1;align-content:start}.pair.qa figure>.ms{padding:20px}
+.hc.two{grid-template-columns:1fr 1fr}.hc.two .soon{grid-column:1/-1}.hc.two .stud{display:flex;flex-direction:column}.hc.two .pic.one{grid-template-columns:minmax(0,1fr)}.sm1 p{font-weight:400}
+@media(min-width:861px){.hc.two .pic.one{height:430px;display:grid!important;align-content:center}}
+@media(max-width:860px){.cs.sp .hd h1{font-size:36px!important}.hc.two{grid-template-columns:minmax(0,1fr)}.ms,.pair.qa figure>.ms{padding:14px}}
+@media print{.sm1{break-inside:avoid}}
+.hc.two{align-items:stretch}.hc.two>*{margin:0;align-self:stretch}@media(min-width:861px){.hc.two .pic.one .ge>svg{max-width:420px}.hc.two .pic.one{height:450px}}
+.cs .under,.cs .yours,.smp{max-width:760px}.hc.two .tx{flex:1;display:flex;flex-direction:column;align-items:flex-start}.hc.two .tx b{margin-top:auto;padding-top:16px}
+.cs .offer{padding-bottom:0}.cs .offer h3{font-size:30px;line-height:1.12}
+@media(min-width:861px){.cs .auto{align-items:center}.cs .auto h2{font-size:52px;line-height:1.03}.andr>div+div{padding-left:0}.kit li{min-height:103px}}
+@media(max-width:860px){.cs .offer h3{font-size:26px}}
+.row4 h2+.intro{margin-bottom:32px}.auto>div>p.pays{color:var(--text)}
+.prom{font-size:16px;font-weight:600;line-height:1.5;margin-top:18px}.prom a{font-weight:400;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.auto .tray p.exs{font-size:14px;line-height:1.5;color:var(--text);margin:12px 0 -8px}.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:44px}.tri li{border-top:6px solid var(--accent);padding-top:20px}.tri b{font-size:21px;line-height:1.25;font-weight:600;display:block}.tri p{font-size:17px;line-height:1.55;color:var(--muted);margin-top:8px}
+.cs .last{padding-bottom:0}.last .duo{margin-top:0}.last .duo p a{white-space:nowrap}@media(max-width:860px){.tri{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:30px}}@media print{.tri{grid-template-columns:repeat(3,minmax(0,1fr))!important}.tri li{break-inside:avoid}}
+.cs .rev+.pair{margin-top:56px}.tri b{text-wrap:balance}
+@media(max-width:480px){.cs h1 .nw{display:block;white-space:normal;text-wrap:balance}}

@@ -32,6 +32,7 @@ Hanken Grotesk, self-hosted in `public/fonts/`. Nothing else, and never a serif.
 | | Computer | Phone | |
 |---|---|---|---|
 | h1, service pages | 80px | 46px | weight 600, tight |
+| h1, case study | 52px | 36px | weight 600, tight |
 | h1, every other page | 58 to 60px | about 37 to 42px | weight 600, tight |
 | h2, home | 52px | 30px | weight 600 |
 | h2, service pages | 52px, smaller ones 30px | up to 36px, smaller ones 26px | weight 600 |
@@ -71,10 +72,85 @@ Two stacked words in `text`, arrow badge in `accent`, from `public/brand/logos/l
 - **Home:** opening with one sample: a website request at 9:02 PM with an automatic reply, then one 7:30 AM message to the owner (approved by Sidd, 26 December 2026; keep it this simple, and keep the calls example on `/plumbing`). Four small labels under the box (Contractor, Accountant, Ad agency, Salon) show the same story for that business. It changes only on a click, never by itself; only the words move, and the box and the headline stay the same size and place. The first is a plumbing job because its link opens the plumbing example, services, how it works, tools, pricing, questions, closing. Services are a line of four boxes; pointing at one opens it, and on phones, tablets and with reduced motion all four are open. Tools are two rows of six-sided shapes, grey until pointed at, named above the top row and below the bottom row. The heading is "Keep the tools you already use", never "partner", "client" or "integrations". Pricing is three equal boxes: Free audit (the only one with a strong 2px border), I build it, AI Consulting. The closing is "We've reached cruising altitude." beside a plane window.
 - **Service pages:** one layout for four pages. Name, one line, four facts and small print beside a small drawing; what it does beside one big sample, with the promise card overlapping it; three cards; how it works in four steps; questions; tools (Digital Presence: the free audit); free call; next service. About 4,000px long at 1280 and 5,500px at 375. One paragraph after the lead, 3 to 5 questions, 4 steps, 3 cards. A fact appears once. To add something, take something out. On phones the three cards slide sideways with the next one showing.
 - **About:** Sidd's photo on the left (the one from the personal site, our own copy, `/brand/sidd.jpg`; approved 26 December 2026), name and short text on the right, one number, one free-call button, then two questions. It never links to the personal site, which names the current employer.
-- **Case studies list:** `/case-studies/`, a card for each finished one with a real picture that shows that story's main idea (the first: a blank demo, an arrow, the filled-in one), and a dashed box marked "Coming soon", with no link, for one being built. Real work is a "case study"; made-up businesses are "samples" and stay out of the menu. They're linked from the opening sample on home, the service pages and one line under the list that says they're made up. A service page links the matching case study in one line under its buttons ("In real use").
-- **Each case study:** `/case-studies/sales-demos/` is the first. The reader's own repeat jobs come first, in the opening and the table beside it; the company comes in after that, as the proof, in the third person. If the work isn't a client's, a line right under the opening says so ("This is a working system the company uses. It isn't a paid client project."). Results are three large numbers, with a line under them saying whose estimate they are and how small the sample is. Never set a demo beside a signed deal in a way that suggests one caused the other. Phone pictures come from the real iPhone and Android simulators; the caption says it's a sample and what a person did by hand, and never calls a web page an app. Each page has "How it was done": every tool gets a row with the job it does first and its name in the line below, on home's six-sided shape in the tool's own color, standing still. Real messages may be cut, never reworded, with names removed. Say what went wrong. A headline up to 60px, and no motion beyond what every page has.
+- **Case studies:** the list is `/case-studies/` and the first is `/case-studies/sales-demos/`. The whole recipe is in "Case studies" below.
 - **Demo pages** (`/plumbing`, `/hvac`, `/accounting`, `/agencies`): one tabbed panel each: what came in, what it did, what's left for you.
 - Space above and below every section is one variable, `--room`: 92px, 56px on phones. Home's dark section gets 20px more.
+
+## Case studies
+The full recipe for `/case-studies/` and every page in it. Read it before starting one. Updated 28 December 2026, when Sidd asked for every case study to sell instead of report: it opens on what was being lost, and the work is the proof. `sales-demos/` and `slack-assistant/` are the pages to copy, and both follow the same order.
+
+**Before writing**
+- Pick one true story with a problem any owner knows and a clear ending. One story per page. A second project gets its own page.
+- Show Sidd a one-page plan with two or three opening lines, and wait for the pick. Someone who hasn't seen the work reads the plan before Sidd does, and later the page.
+- Real work is a "case study". A made-up business is a "sample", and stays out of the menu. Samples are linked from the opening sample on home, the service pages and one line under the case studies list that says the businesses are made up.
+
+**One loss per case study**
+- Each page owns one thing a business loses without noticing. Deal flow is the next customer, the Slack assistant is money, and the Customer Success Engine will be the customers it already has. A new page needs its own.
+- The page is about that loss and what it's worth to stop it. The tool is only how.
+
+**Story order**
+1. Opening: what was being lost and what stopped it, in three or four short sentences, then "Book a free call", the money-back line with its link to the promise, and the note about whose work it was. Beside it, one drawing of the loss, the same one that's on the card. Under both, the messages that show it, in one still row.
+2. The reader's own version: a question as the heading ("Who's waiting on you?"), a small table of three everyday examples from ordinary trades, and what it takes to pay for itself.
+3. A second proof, with what the reader gets out of it as the heading.
+4. "You make the call": three short points on what stays with a person.
+5. "What you get, from $2,000": what's built, the guarantee, the fixes, what it was made with in one line, and the expected running costs in writing.
+6. Closing box: the same question again, about the reader.
+
+Tell the story once, in the opening. Don't repeat it as a timeline. No row of tool logos and no "set it up yourself" section. The backgrounds for this order are in "Page templates". Changing the order needs Sidd's yes, then a change there and in `scripts/check-design.js`.
+
+**What it's worth**
+- Every section answers "why would someone pay for this?" (Sidd, 28 December 2026). Never add a separate section about value: Sidd called that "bolted on". If a section only describes the tool, rewrite it or cut it.
+- Say what the work saved, earned or stopped losing. How fast it answers only matters if the wait was costing something.
+- Use a real figure if we have one. If we don't, don't estimate a client's money.
+- Show when it pays for itself in one sum the reader can check, from our real price: one missed job, or one deal, that leaves them that much.
+- When a part was carried over from earlier work, say what that does for the reader: it can start from parts that already work. Never write "scalable" or "repeatable systems"; owners read it as "not made for me". Keep it to one line, and don't say again that the work was unpaid: the line under the opening already covers the whole page.
+
+**How to open**
+- The headline is the loss in two short sentences ("It looked busy. It was earning $0."), or the loss and what found it ("24 deals had gone cold. A daily check found them."). Up to 52px, 36px on phones, with one marker underline.
+- The company comes in the third person, as one kind of business.
+- The opening has to survive "why did it take that long?" Don't lead with how late something was noticed.
+- Sell with what's true. Leave out what doesn't help the reader decide, such as how often it was used. Don't add, round up or suggest anything that didn't happen.
+- If the work isn't a client's, one small line under the button says so, and the list says it too. Say a system is in use only while it is. Otherwise write in the past tense, and don't suggest it's running.
+
+**The overview tile**
+- The card shows the drawing its page opens on, so a click lands on the same picture. Every case study gets its own drawing; two cards never share one (Sidd, 29 December 2026).
+- Its link says "Read the story" (Sidd, 29 December 2026) with the logo's arrow. The text covers both halves of the page, not only the opening.
+- Its headline is the page's own headline, word for word, and its text comes from the page's opening paragraphs. Finished ones sit two to a row, and the one still being built goes under them at full width.
+- Something still being built gets a dashed box marked "Coming soon", with no link.
+- The matching service page links to the case study in one line under its buttons. "In real use" is only for something in use.
+
+**Tools**
+- One line in "What you get" says what it was made with and what that is ("Claude, an AI tool like ChatGPT"). Name a tool only if it was really used.
+
+**Phone and screen pictures**
+- Phone pictures come from the real iPhone and Android simulators. Never draw a phone frame, and never call a web page an app.
+- A redrawn screen uses made-up names and figures, and its caption says it's a sample.
+- The captions, or the line under the pictures, say it's a sample and what a person did by hand.
+- A real message may be cut, never reworded. Its caption says it's real, shortened, and that names and dates are removed. One that's redrawn or reworded is captioned as a sample.
+- Every picture on the page has a width, a height and a description, and can be read at 375px. The tile's picture has an empty description, because the tile's words already say it.
+
+**Numbers**
+- Every number has a source we can open again. Keep the source in Sidd's private notes, not in this public file.
+- The line under the numbers says whose estimate each one is, how many examples it comes from if they were counted, and anything that flatters the number.
+- A single example is called one. It's never written as an average.
+- Time saved is either measured or Sidd's own estimate, and labelled as that. With neither, say nothing about it. The same goes for sales.
+- Never set a demo or a message beside a signed deal in a way that suggests one caused the other.
+- Sidd approves every number.
+
+**What went wrong**
+- It doesn't need its own section. Say it when leaving it out would mislead someone about what they'd be buying, and say what was changed. Keep the full list for the call.
+
+**Never reveal**
+- The name of the company, its customers, partners, products or people, or a tool's own name if it can be searched for. Say only what kind of business it is.
+- Sales figures, account numbers, or anything that would let someone recognize an open deal.
+- A link to any site that names the company.
+- Sidd's private notes list what else to leave out. Check them before writing.
+
+**Before it ships**
+- Keep it out of search and the sitemap for now. Add it to the list at the top of `lost.js`, to the case studies list, and to `caseStudy` in `scripts/check-design.js` so its order is checked. Add its link to every page's footer.
+- Motion follows the "Motion" section.
+- `node scripts/check-design.js` and `node scripts/check-prices.js` pass. Look at it at 1280px and 375px, light and dark.
+- Live only on Sidd's "ship it".
 
 ## Page templates
 Sidd asked for these on 26 December 2026. **A new page starts as a copy of the page named here**, keeps the order, and changes only words and drawings.
@@ -90,7 +166,7 @@ Backgrounds change edge to edge when the subject changes. White is the default; 
 |---|---|---|
 | Home | `index.html` | opening: white; services: tint; how it works: dark; tools: tint; pricing: white; questions: tint; closing box: white |
 | Service | `ai-assistants/index.html` | opening and main story: white; what you get plus how it works: one tint; questions: white; tools or free audit: tint; closing box and next service: white |
-| Case study | `case-studies/sales-demos/index.html` | opening and three numbers: white; the job and the phones: tint; what changed: white; the message: tint; how it was done, the offer, then the closing box: white |
+| Case study | `case-studies/sales-demos/index.html` | opening: white; the reader’s own version: tint; second proof: white; “you make the call”: tint; what you get and the closing box: white |
 | Demo | `plumbing/index.html` | opening and demo panel: white; what to build: tint; pricing: white; questions: tint; closing box: white |
 | About | `about/index.html` | all white |
 | Reading (terms, privacy, sample audit) | `terms/index.html` | all white, one 760px column |
@@ -129,9 +205,12 @@ Updated 27 December 2026, when Sidd approved eleven new pieces. Motion explains 
 | Box to page | the clicked box's title and drawing carry over to its page; the title then skips its wave | home to a service page, and Next service | `.opn a` or `.nx`, arriving at `.sp h1` |
 | One order | the tool row holds still and one example order travels from Shopify to Slack, HubSpot and QuickBooks, about six seconds, once | home only | the tool row |
 | Opening sample | waits until it's seen on phones; the marker slides between the four businesses | home only | `#sample` |
+| Case study graphic | explains that project's one idea in about six seconds, once, then stays still; a small button plays it again. On the list, a mouse over the card replays it | the opening of each case study, and its card on the list | `<div class="cg" data-ms="5900">` around one `svg`, with the graphic's own class and its rules in `case-motion.css`. `case-motion.css` and `case-motion.js` load just before the four shared files |
 | Audit receipt | the barcode is scanned while it sends, then the lines come up one by one | the audit form | `#pass` |
 
 Demo, example and reading pages get the marker, menu, buttons and questions. They get the step line only if they show the four steps. The stairs, the tool order and the opening sample stay on home, so home keeps its own moments.
+
+**Case study graphics.** Up to two moving graphics per page, the opening drawing and one more, and they show only that project: no other jobs, trades or demos. The list card uses the same drawing as the page. Phone pictures stay still. The shared marker, step line, menu and buttons move as they do on every page. It never shows a result we can't prove. Made-up names or games in it are called made up in the line below. Draw the finished picture first, then animate up to it, so it's complete without the script, with reduced motion and in print. A drawing gets an `aria-label` that tells the whole story, and on the list the picture is `aria-hidden`. Its words show from the start. Use no text smaller than 11px on a phone.
 
 There is no scroll marker (Sidd took the altitude counter off, 26 December 2026). `scripts/check-design.js` fails if a page doesn't load the four shared files last.
 
