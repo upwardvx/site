@@ -1,0 +1,63 @@
+/* playable demo pages: the visitor is the customer, then sees what the owner gets. Loads before motion.css */
+.th.pg{max-width:1160px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:56px;align-items:center;padding-top:56px;padding-bottom:0}
+.pg .lede{max-width:480px}
+.play-w{padding-top:0;padding-bottom:var(--room)}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.pl{display:flex;flex-direction:column;min-height:584px}html:not(.js) .pl{min-height:0}.pl-h{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}.pl-h b{font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
+/* the road: night while you're the driver, morning once you're the owner */
+.sky{flex:none;position:relative;overflow:hidden;height:138px;background:#111412;color:#fff;transition:height .7s cubic-bezier(.3,.9,.3,1),background .8s}.sky .rd{position:absolute;left:0;bottom:0}.sky:has([data-s=clear]),.sky:has([data-s=wait]){background:#BDEBD2}
+.js .pl.first .sky{height:440px}.js .pl.early .sky{height:200px}.js .pl:not(.first) .sky p{opacity:0;visibility:hidden;transition:none}.sky p{position:absolute;left:24px;right:24px;top:26px;font-size:31px;line-height:1.14;font-weight:600;letter-spacing:-.028em;text-wrap:balance;transition:opacity .4s .3s}html:not(.js) .sky{height:auto}html:not(.js) .sky circle[r="1.500"]{display:none}html:not(.js) .mo .ok{display:none}html:not(.js) .th.pg{align-items:start}html:not(.js) .sky p{position:static;padding:24px 20px 0}html:not(.js) .sky .rd{position:static}
+.rd{display:block;overflow:visible;width:100%;height:auto;color:#fff;--f:#0A6B47;--w:#111412;transition:background .8s,color .8s}
+.rd *{vector-effect:non-scaling-stroke}.rd g,.rd .sun,.rd .moon{transition:opacity .7s,transform 1.4s cubic-bezier(.3,.9,.3,1)}
+.rd text{font:700 15px "Hanken Grotesk","Hanken Fallback",sans-serif;fill:currentColor;stroke:none;text-anchor:middle}
+.rd .van{transform:translateX(-130px)}.rd .sun{opacity:0;transform:translateY(40px)}
+.rd[data-s=help] .van{transform:translateX(-10px)}.rd[data-s=clear] .van{transform:translateX(190px)}.sky:has([data-s=clear]),.sky:has([data-s=wait]){height:100px}.tall .sky:has([data-s=clear]),.tall .sky:has([data-s=wait]){height:120px}.tall .sky:has([data-s=clear]) .rd,.tall .sky:has([data-s=wait]) .rd{width:86%;left:7%}
+.rd[data-s=clear],.rd[data-s=wait]{color:#111412;--w:#fff}.rd[data-s=clear] .moon,.rd[data-s=wait] .moon{opacity:0}.rd[data-s=clear] .sun,.rd[data-s=wait] .sun{opacity:1;transform:translate(-384px,42px)}
+.rd[data-s=clear] .rig,.rd[data-s=clear] .tri{opacity:0}
+/* .s start only, .h once help comes, .e at the end */
+.rd .h,.rd .e,.rd[data-s=clear] .s,.rd[data-s=wait] .s{opacity:0}.rd[data-s=help] .h,.rd[data-s=clear] .h,.rd[data-s=clear] .e,.rd[data-s=wait] .e{opacity:1}
+/* .c only at the good end, .nc until then; .tall keeps the whole drawing in view at the end */
+.rd .c,.rd[data-s=clear] .nc{opacity:0}.rd[data-s=clear] .c{opacity:1}
+.rd[data-art] .spray,.rd[data-s=heat] .spray,.rd[data-s=dry] .spray,.rd[data-s=dry] .pool{opacity:0}
+.rd .hw,.rd[data-art=hw] .sk{opacity:0}.rd[data-art=hw] .hw{opacity:1}
+.rd .hz{fill:#4AC78F;stroke:none}
+@media(prefers-reduced-motion:no-preference){.rd[data-s=down] .hz,.rd[data-s=help] .hz{animation:hz .9s steps(1) 5}}@keyframes hz{50%{opacity:.15}}
+/* the conversation keeps one height, so nothing below it moves */
+.pl-b{display:flex;flex-direction:column;flex:1;min-height:0}.pl.first .pl-l{display:none}.pl.first .pl-o{margin:auto 0;border:0;padding-top:18px}
+.pl-l{flex:1 1 0;min-height:200px;outline-offset:-4px;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;scrollbar-width:thin}.pl-l>:first-child{margin-top:0}.pl-l.sc{-webkit-mask:linear-gradient(transparent,#000 26px);mask:linear-gradient(transparent,#000 26px)}
+.pl-l .b{flex:none;font-size:16px}
+.pl-n{flex:none;margin-top:10px;font-size:16px;line-height:1.45;font-weight:600;text-wrap:balance}.pl-n.big{font-size:23px;line-height:1.25;letter-spacing:-.02em}
+.pl-t{flex:none;margin-top:10px;border:1px solid var(--accent);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.4}.pl-t b{display:block;font-size:14px;color:var(--accent)}
+.pl-o{flex:none;display:grid;gap:8px;padding:12px 18px 18px;border-top:1px solid var(--line)}.pl-o:empty{border-color:transparent}
+.pl-o button,.pl-o a,.yr button{font-family:inherit;font-size:16px;line-height:1.3;font-weight:600;min-height:46px;padding:9px 18px;border-radius:23px;border:1px solid var(--muted);background:var(--card);color:var(--text);cursor:pointer;text-align:left;display:flex;align-items:center;transition:border-color .15s,background .15s,transform .2s}
+.pl-o .go1{background:var(--accent);border-color:var(--accent);color:var(--on);justify-content:center}.pl-o .mid{justify-content:center;text-align:center}.pl-o:has(.mid){grid-template-columns:3fr 2fr}
+.pl-o button:active,.yr button:active{transform:scale(.98)}
+@media(hover:hover){.pl-o button:hover,.pl-o a:hover,.yr button:hover{border-color:var(--accent)}.pl-o .go1:hover{background:var(--hover)}}
+.pl-l .dt{display:flex;gap:5px;padding:14px}.dt i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.pl .kv{font-size:16px;gap:6px 16px}.pl .do{margin-top:12px;padding:12px 16px}.pl .cmp{margin-top:8px;font-size:15px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.pl-l .new{animation:in .35s both cubic-bezier(.2,.7,.2,1)}.dt i{animation:dt 1s infinite}.dt i:nth-child(2){animation-delay:.15s}.dt i:nth-child(3){animation-delay:.3s}}@keyframes dt{30%{transform:translateY(-4px)}60%{transform:none}}
+.js .pl-s{display:none}.pl-s{padding:16px 18px}.pl-s h3{margin-top:18px}.pl-s h3:first-child{margin-top:0}
+html:not(.js) .pl-b,html:not(.js) .js-only{display:none!important}
+.pg .prov{grid-column:2;margin-top:-40px}
+/* your shop: a question, then their own number */
+.two.ys{align-items:start;gap:56px}
+.yr{margin-top:26px}.yr li+li{margin-top:14px}.yr li p{color:var(--muted);margin-top:4px}
+.yr .ch{display:grid;gap:10px;max-width:440px}.yr button{min-height:54px;font-size:18px;padding:12px 22px;border-radius:27px}.yr button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.yr .an{margin-top:20px;font-size:19px;line-height:1.5;min-height:4.6em;max-width:500px}
+.mt{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:26px 28px}.mt label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:600;font-size:17px;line-height:1.35}.mt label output{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mt input{width:100%;height:44px;margin:6px 0 0;accent-color:var(--accent);cursor:pointer}
+.mt .rs{margin-top:14px;padding-top:18px;border-top:1px solid var(--line);font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.mt .tk{display:flex;flex-wrap:wrap;gap:6px 8px;min-height:58px;align-content:flex-start;margin-top:14px;color:var(--accent)}.mt .tk svg{width:43px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.mt small{display:block;font-size:15px;line-height:1.5;color:var(--muted);margin-top:6px}
+/* two more places */
+.mo .src{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:12px}.mo .bx1>.b{align-self:flex-end;margin-bottom:16px}#more .prov{margin-top:28px}.mo .mb p+p{margin-top:10px}
+.mo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;margin-top:40px}.mo>div{display:flex;flex-direction:column}.mo h3{font-size:26px;line-height:1.2;letter-spacing:-.022em}.mo h3+p{color:var(--muted);margin:10px 0 22px}.mo .bx1{border:1px solid var(--line);border-radius:14px;padding:18px;flex:1;display:flex;flex-direction:column}.mo .bx1>.kv{margin-bottom:14px}.mo .do{margin-top:auto}.mo .mail,.mo .cv{margin-bottom:16px}.mo .mail{flex:1}.mo .mail p{font-size:16px;line-height:1.5}
+.mo small{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:14px}
+@media(max-width:1100px){.th.pg{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:36px}.pg h1{font-size:44px}.pg .prov{margin-top:-20px}}
+@media(max-width:860px){.pg h1{font-size:40px}.th.pg{grid-template-columns:minmax(0,1fr);gap:36px;max-width:640px}.pg .prov{grid-column:1;margin-top:-20px}}@media(max-width:980px){.mo,.two.ys{gap:44px}}
+@media(max-width:760px){.pl .kv{gap:3px 12px}.pl .do{margin-top:9px;padding:10px 14px}.th.pg{padding-top:36px;gap:28px}.pg .prov{margin-top:-14px}.pl{--ph:clamp(470px,calc(100svh - 82px),620px);min-height:var(--ph)}.js .pl{height:var(--ph)}.js .pl.first .sky{height:calc(var(--ph) - 150px)}.js .pl.early .sky{height:calc(var(--ph) - 388px)}.pl-l{min-height:0}.sky p{font-size:28px;left:16px;right:16px;top:20px}.pl-h,.pl-l,.pl-o{padding-left:14px;padding-right:14px}.mo{grid-template-columns:minmax(0,1fr)}.mt{padding:20px 18px}.yr .an{font-size:17px;min-height:7em}.mo h3{font-size:23px}.mo .bx1{padding:14px}}
+@media(max-width:760px) and (max-height:700px){.tall .sky:has([data-s=clear]),.tall .sky:has([data-s=wait]){height:98px}.tall .sky:has([data-s=clear]) .rd,.tall .sky:has([data-s=wait]) .rd{width:88%;left:6%}}
+@media(max-width:760px) and (max-height:640px){.js .pl.early .sky,.js .pl:not(.first) .sky{height:92px}}
+@media print{.js .pl{height:auto}.pl-b,.js-only{display:none!important}.js .pl-s{display:block!important}.pl{min-height:0!important;overflow:visible!important}.sky{height:auto!important}.sky p{position:static!important;opacity:1!important;visibility:visible!important;padding:24px 20px 0}.sky .rd{position:static!important}}
+
+@media(max-width:340px){.pg h1{font-size:33px}}

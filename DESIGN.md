@@ -73,7 +73,7 @@ Two stacked words in `text`, arrow badge in `accent`, from `public/brand/logos/l
 - **Service pages:** one layout for four pages. Name, one line, four facts and small print beside a small drawing; what it does beside one big sample, with the promise card overlapping it; three cards; how it works in four steps; questions; tools (Digital Presence: the free audit); free call; next service. About 4,000px long at 1280 and 5,500px at 375. One paragraph after the lead, 3 to 5 questions, 4 steps, 3 cards. A fact appears once. To add something, take something out. On phones the three cards slide sideways with the next one showing.
 - **About:** Sidd's photo on the left (the one from the personal site, our own copy, `/brand/sidd.jpg`; approved 26 December 2026), name and short text on the right, one number, one free-call button, then two questions. It never links to the personal site, which names the current employer.
 - **Case studies:** the list is `/case-studies/` and the first is `/case-studies/sales-demos/`. The whole recipe is in "Case studies" below.
-- **Demo pages** (`/plumbing`, `/hvac`, `/accounting`, `/agencies`): one tabbed panel each: what came in, what it did, what's left for you.
+- **Demo pages** (`/plumbing`, `/hvac`, `/accounting`, `/agencies`): one tabbed panel each, three or four examples: what came in, what it did, what's left for you.
 - Space above and below every section is one variable, `--room`: 92px, 56px on phones. Home's dark section gets 20px more.
 
 ## Case studies
@@ -152,6 +152,19 @@ Tell the story once, in the opening. Don't repeat it as a timeline. No row of to
 - `node scripts/check-design.js` and `node scripts/check-prices.js` pass. Look at it at 1280px and 375px, light and dark.
 - Live only on Sidd's "ship it".
 
+## Playable demo pages
+Listed under **Industries** in every footer, never in the top menu.
+On `/truck-repair`, `/plumbing`, `/hvac`, `/accounting` and `/agencies`. Files: `demo.css`, `demo.js`, both loaded before `motion.css`. The visitor feels the loss as the customer, then sees what the owner would get. Order: opening white, their own shop tint, two more places work slips away white, price and questions tint, closing white (`play` in `check-design.js`).
+- **Opening**: the headline names the loss from the customer's side. Beside it, one panel: a drawing, a short scene, then real choices. The first call always goes unanswered; the second is answered. It ends as the owner, with what happened and what's left to do. Eight taps or fewer to the end, nine where a safety question comes first.
+- **Every branch is honest**: at least one ends with something still to do. The assistant says it's an AI in its first line, and safety comes before details.
+- The story is the JSON inside the panel. The same story is also in the page as plain text, for no JavaScript and for printing. Change both.
+- **The drawing**: outline art in the site's colors, dark for night and mint for morning. Nothing in it moves for more than five seconds.
+- The panel keeps one height, so nothing below it jumps. Nothing plays by itself except the drawing. Focus moves to the first choice after each tap. On a phone the whole panel fits below the header, and each tap brings it back into view.
+- **Their shop**: one question with three answers, one of which may say they don't need this. Then one slider: their own number against the price of a build. It says it's their number, not a promise.
+- Each further example opens with a question about the reader's own shop and shows one finished piece of work, labelled "Illustration" or "From a test run".
+- **Straight talk by trade**: say the visit fee before sending anyone, ask renters who approves, ask about gas or heat danger first, and give no time until a person confirms it. The tax page says no client data moves without a written agreement. Each page says when software they already have is enough.
+
+
 ## Page templates
 Sidd asked for these on 26 December 2026. **A new page starts as a copy of the page named here**, keeps the order, and changes only words and drawings.
 
@@ -167,7 +180,7 @@ Backgrounds change edge to edge when the subject changes. White is the default; 
 | Home | `index.html` | opening: white; services: tint; how it works: dark; tools: tint; pricing: white; questions: tint; closing box: white |
 | Service | `ai-assistants/index.html` | opening and main story: white; what you get plus how it works: one tint; questions: white; tools or free audit: tint; closing box and next service: white |
 | Case study | `case-studies/sales-demos/index.html` | opening: white; the reader’s own version: tint; second proof: white; “you make the call”: tint; what you get and the closing box: white |
-| Demo | `plumbing/index.html` | opening and demo panel: white; what to build: tint; pricing: white; questions: tint; closing box: white |
+| Playable demo | `truck-repair/index.html` | opening: white; their own shop: tint; two more places: white; price and questions: tint; closing box: white |
 | About | `about/index.html` | all white |
 | Reading (terms, privacy, sample audit) | `terms/index.html` | all white, one 760px column |
 
@@ -264,7 +277,7 @@ Colors used only on it: `#E5E5E5`, `#CACACA`, `#A0A0A0`, `#6B706D`.
 ## Promises and prices
 `/terms/` is the full version; `scripts/check-prices.js` holds the prices.
 - Built for you from $2,000. Monthly care $500 a month, optional, stop any month, up to three builds. AI Consulting $1,000 a month flat, stop any month.
-- Working within 30 days, or your money back. For Digital Presence, working means the website is live, the Google and social profiles are set up, and the owner has approved all three; waiting on Google's own check doesn't count (Sidd, 27 December 2026). Team training is monthly, so this doesn't cover it. Fixes are free for 30 days after launch.
+- Live within 30 days, or your money back. Then two weeks on the client's real work: if it still breaks a rule in the approved brief when they end, a full refund. Fewer than ten calls or jobs, and test ones are added. The second half is due at the end of the two weeks (Sidd, 29 December 2026). Never go back to "working means twice". For Digital Presence, live means the website is up, the Google and social profiles are set up, and the owner has approved all three; waiting on Google's own check doesn't count (Sidd, 27 December 2026). Team training is monthly, so this doesn't cover it. Fixes are free for 30 days after launch.
 - Care: a reply within one business day, and a short monthly note of what was checked, fixed and changed.
 - Every AI assistant says it's an AI, sends the owner the details of every conversation, and lets people ask for a person. If nobody is free, it takes a message; never say a person is always available. Phone assistants keep the same phone number. Each assistant is its own build. Emails to customers wait for an OK, apart from set replies the owner has approved.
 - Costs from other companies are named the same way everywhere: hosting, software, phone and AI usage fees.

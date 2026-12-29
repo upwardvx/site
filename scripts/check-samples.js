@@ -10,8 +10,8 @@ if (!root) { console.error('usage: node scripts/check-samples.js <agent-fleet/si
 
 const LARKSPUR = '2026-11-03/larkspur', HOLLIS = '2026-11-04/hollis-wren';
 const SAMPLES = {
-  plumbing: [LARKSPUR, ['a-quote-follow-up', 'e-wants-a-better-price', 'b-paid-part-of-it']],
-  accounting: [HOLLIS, ['b-sent-w2-not-1099b', 'd-estimate-ask', 'e-waiting-on-client-spike']],
+  plumbing: [LARKSPUR, ['a-quote-follow-up', 'b-paid-part-of-it']],
+  accounting: [HOLLIS, ['d-estimate-ask', 'e-waiting-on-client-spike']],
 };
 const flat = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
   .replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
