@@ -106,7 +106,8 @@ Tell the story once, in the opening. Don't repeat it as a timeline. No row of to
 - When a part was carried over from earlier work, say what that does for the reader: it can start from parts that already work. Never write "scalable" or "repeatable systems"; owners read it as "not made for me". Keep it to one line, and don't say again that the work was unpaid: the line under the opening already covers the whole page.
 
 **How to open**
-- The headline is the loss in two short sentences ("It looked busy. It was earning $0."), or the loss and what found it ("24 deals had gone cold. A daily check found them."). Up to 52px, 36px on phones, with one marker underline.
+- The headline is the loss in two short sentences ("50,000 views had earned $0. One question found out why."), or the loss and what found it ("24 deals had gone cold. A daily check found them."). Up to 52px, 36px on phones, with one marker underline.
+- Tell the moment, not a report: who asked, what they found, what changed. Use one exact number. Lead with what was being lost and what was protected, never with "a daily reminder" (Sidd, 29 December 2026).
 - The company comes in the third person, as one kind of business.
 - The opening has to survive "why did it take that long?" Don't lead with how late something was noticed.
 - Sell with what's true. Leave out what doesn't help the reader decide, such as how often it was used. Don't add, round up or suggest anything that didn't happen.
@@ -115,6 +116,7 @@ Tell the story once, in the opening. Don't repeat it as a timeline. No row of to
 **The overview tile**
 - The card shows the drawing its page opens on, so a click lands on the same picture. Every case study gets its own drawing; two cards never share one (Sidd, 29 December 2026).
 - Its link says "Read the story" (Sidd, 29 December 2026) with the logo's arrow. The text covers both halves of the page, not only the opening.
+- Cards match in size: a headline of two short lines, then three sentences of about 40 words, the same number of lines on a computer. Every drawing ends in the same white bar that says what happened. Extra facts go on the page (Sidd, 29 December 2026).
 - Its headline is the page's own headline, word for word, and its text comes from the page's opening paragraphs. Finished ones sit two to a row, and the one still being built goes under them at full width.
 - Something still being built gets a dashed box marked "Coming soon", with no link.
 - The matching service page links to the case study in one line under its buttons. "In real use" is only for something in use.
