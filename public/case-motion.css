@@ -50,7 +50,7 @@
 .stud b.wa{display:inline-flex;align-items:center;gap:8px}.stud .wa svg{width:14px;height:14px}
 .hd:has(+.strip){padding-bottom:36px}.strip{padding-bottom:72px}.strip .ms{padding:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}.strip .n4x{grid-template-columns:repeat(4,minmax(0,1fr))}.strip mark{white-space:nowrap}
 @media(max-width:1080px){.strip .n4x{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:860px){.strip{padding-bottom:56px}.strip .ms.ms{grid-template-columns:minmax(0,1fr);gap:10px}}
-.gc .rep{bottom:-6px}@media(max-width:860px){.gc .rep{right:0;bottom:-11px}.gc .rep svg{width:18px;height:18px}}
+.gc .rep,.gb .rep{bottom:-6px}@media(max-width:860px){.gc .rep,.gb .rep{right:0;bottom:-11px}.gc .rep svg,.gb .rep svg{width:18px;height:18px}}
 
 /* on the list card */
 .stud .pic.one:has(.ge){background:var(--soft);border-bottom:1px solid var(--line)}
