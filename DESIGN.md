@@ -62,7 +62,7 @@ The same menu and footer are on every page, demos and legal pages included, styl
 The logo, one line on what we do, Book a free call and the email address. Then three columns: Services, Case studies, UpwardVX (How it works, Pricing, Free audit, FAQ, About). Last, under a rule: the company line, Terms and Privacy. Up to 860px wide the logo part sits above the three columns; up to 760px there are two columns.
 
 ## Sharing and search
-Each service page has its own sharing picture (`/brand/share/`, 1200 by 630) with its own headline. Every other page uses `/brand/og-2026.png`. The service pages and About tell search engines where they sit (Home, then the page). The three demos and the sample audit are linked but kept out of search and the sitemap. The case studies are linked in the menu and footer, and kept out of search and the sitemap for now.
+Each service page has its own sharing picture (`/brand/share/`, 1200 by 630) with its own headline. Every other page uses `/brand/og-2026.png`. The service pages and About tell search engines where they sit (Home, then the page). The three demos and the sample audit are linked but kept out of search and the sitemap. The case studies are linked in the menu and footer, and are in search and the sitemap.
 
 ## Logo
 Two stacked words in `text`, arrow badge in `accent`, from `public/brand/logos/logo.svg#uv`, 36px high. The arrow alone is the browser icon and profile picture. In all writing it's "UpwardVX", spelled exactly that way (Sidd, 26 December 2026). The footer, terms and privacy each say once that it's short for Upward Ventures, so the logo and the name read as one company. The logo's own label says what the logo says.
@@ -149,7 +149,7 @@ Tell the story once, in the opening. Don't repeat it as a timeline. No row of to
 - Sidd's private notes list what else to leave out. Check them before writing.
 
 **Before it ships**
-- Keep it out of search and the sitemap for now. Add it to the list at the top of `lost.js`, to the case studies list, and to `caseStudy` in `scripts/check-design.js` so its order is checked. Add its link to every page's footer.
+- Let it show in search and add it to `sitemap.xml`. Add it to the list at the top of `lost.js`, to the case studies list, and to `caseStudy` in `scripts/check-design.js` so its order is checked. Add its link to every page's footer.
 - Motion follows the "Motion" section.
 - `node scripts/check-design.js` and `node scripts/check-prices.js` pass. Look at it at 1280px and 375px, light and dark.
 - Live only on Sidd's "ship it".
