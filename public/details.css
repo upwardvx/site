@@ -25,8 +25,8 @@ html.uv-sh.uv-up::view-transition-group(uv-rail){animation:uv-rlift .7s cubic-be
 .cpy:hover{color:var(--accent)}.cpy:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .cpy svg{grid-area:1/1;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .15s,scale .25s cubic-bezier(.3,1.5,.5,1)}
 .cpy .t{stroke-width:3;opacity:0;scale:.4}.cpy.ok2{color:var(--accent)}.cpy.ok2 .i{opacity:0;scale:.4}.cpy.ok2 .t{opacity:1;scale:1}
-.cpt{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translate(calc(-50% + var(--dx,0px)),6px);background:var(--text);color:var(--bg);font-size:14px;font-weight:600;line-height:1;letter-spacing:0;padding:9px 11px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s,transform .2s,visibility 0s .2s}
-.cpt::after{content:"";position:absolute;left:calc(50% - var(--dx,0px));top:100%;margin:-5px 0 0 -4px;width:8px;height:8px;background:inherit;rotate:45deg}
+.cpy .cpt{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translate(calc(-50% + var(--dx,0px)),6px);background:var(--text);color:var(--bg);font-size:16px;font-weight:600;line-height:1;letter-spacing:0;padding:9px 11px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s,transform .2s,visibility 0s .2s}
+.cpy .cpt::after{content:"";position:absolute;left:calc(50% - var(--dx,0px));top:100%;margin:-5px 0 0 -4px;width:8px;height:8px;background:inherit;rotate:45deg}
 .cpy.dn .cpt{bottom:auto;top:calc(100% + 5px)}.cpy.dn .cpt::after{top:0}
 .cpy.tipd .cpt{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--dx,0px)),0);transition:opacity .15s,transform .2s}
 
@@ -47,14 +47,14 @@ html.uv-sh.uv-up::view-transition-group(uv-rail){animation:uv-rlift .7s cubic-be
 @media (min-width:1240px){
 .doc:has(.toc){position:relative}.toc{position:absolute;left:100%;top:72px;bottom:20px;width:220px}
 .toc>div{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto;scrollbar-width:none}
-.toc button{display:none}.doc .toc p{display:block;margin:0 0 10px;padding-left:20px;font-size:14px;color:var(--muted)}
-.toc ul{position:relative;border-left:4px solid var(--line)}.toc a{display:block;padding:6px 0 6px 16px;font-size:15px;line-height:1.35;color:var(--muted)}
+.toc button{display:none}.doc .toc p{display:block;margin:0 0 10px;padding-left:20px;font-size:16px;color:var(--muted)}
+.toc ul{position:relative;border-left:4px solid var(--line)}.toc a{display:block;padding:6px 0 6px 12px;margin-right:-12px;font-size:16px;line-height:1.35;color:var(--muted)}
 .toc .bar{position:absolute;left:-4px;top:0;width:4px;height:0;background:var(--accent);transition:transform .35s cubic-bezier(.3,.9,.3,1),height .35s}
 }
 
 /* 3. the free audit: a kind word about a mistyped address, and the day it arrives */
 .pass .dym:empty{display:none}.pass .dym{margin:10px 0 0!important;max-width:none}
-.pass .dym button{all:unset;box-sizing:border-box;display:block;width:100%;min-height:44px;padding:10px 14px;border-radius:10px;background:#BDEBD2;color:#111412;font-size:15px;line-height:24px;font-weight:500;cursor:pointer;overflow-wrap:anywhere;text-wrap:balance}
+.pass .dym button{all:unset;box-sizing:border-box;display:block;width:100%;min-height:44px;padding:10px 14px;border-radius:10px;background:#BDEBD2;color:#111412;font-size:16px;line-height:24px;font-weight:500;cursor:pointer;overflow-wrap:anywhere;text-wrap:balance}
 .pass .dym b{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.pass .dym button:hover b{color:#07543A}.pass .dym button:focus-visible{outline:2px solid #0A6B47;outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.pass .dym button{animation:uv-line .3s cubic-bezier(.2,.8,.2,1) both}.pass.done dl div:nth-child(4){animation-delay:.57s}}
 
