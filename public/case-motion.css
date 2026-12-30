@@ -5,7 +5,7 @@
 @media(hover:none){.rep{opacity:1}}.cgo .rep{visibility:hidden}
 .cg svg{display:block;width:100%;height:auto}
 .cg svg .fx,.cg svg .mv{transform-box:fill-box;transform-origin:center}
-.cgn{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}
+.cgn{margin-top:12px;font-size:16px;line-height:1.5;color:var(--muted)}
 .sp .cg svg .ds{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 6;stroke-linecap:round}
 .sp .cg svg .hi{fill:var(--mark)}
 
@@ -53,7 +53,7 @@
 @media(max-width:860px){.sp .hd .cg{width:100%;max-width:524px;margin-inline:auto}}
 @media print{.cg{break-inside:avoid}.rep{display:none!important}}
 @media(min-width:861px){.pair.qa{row-gap:0}.pair.qa figure{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}.cs .hd{align-items:start}.cs .hd>div+div{padding-top:52px}}
-.auto>div>p.cgn{font-size:14px;line-height:1.5;margin-top:12px}.cs .pair+.under{margin-top:28px}
+.auto>div>p.cgn{font-size:16px;line-height:1.5;margin-top:12px}.cs .pair+.under{margin-top:28px}
 @media(max-width:860px){.jobs{padding:8px 16px}.jobs>div{gap:12px}}.hub{padding-bottom:0}
 
 .cg :is(.st,.pop){transform-box:fill-box;transform-origin:center}.cg.cgo :is(.st,.pop){opacity:0}.cg.cgo:not(.wait) .st{animation:cg-in2 .35s var(--t) both}.cg.cgo:not(.wait) .pop{animation:cg-pop .45s var(--t) both cubic-bezier(.3,1.5,.5,1)}

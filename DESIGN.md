@@ -16,13 +16,13 @@ Variables at the top of `public/site.css`, with a light and a dark set. Pages fo
 | card | #FFFFFF | #1E1E1E | cards |
 | lift | #FFFFFF | #272727 | cards on a tinted section, so they stay visible in dark |
 | text | #111412 | #F3F3F3 | headings and body |
-| muted | #525B56 | #B0B0B0 | supporting text, small labels |
+| muted | #3B443F | #D0D0D0 | supporting text, small labels |
 | line | #DCE2DE | #353535 | borders and rules |
 | accent | #0A6B47 | #4AC78F | buttons, step line, ticks |
 | hover | #07543A | #6CD6A7 | accent, pointed at |
 | mark | #BDEBD2 | #0E8354 | the thick marker, picture panels |
 | in / out | #EDF2EF / #111412 | #2A2A2A / #3D3D3D | chat bubbles |
-| panel | #111412 | #272727 | closing panels, home's promise band and home's dark section (`.night`), text on them #FFFFFF and #BDBDBD |
+| panel | #111412 | #272727 | closing panels, home's promise band and home's dark section (`.night`), text on them #FFFFFF and #D9D9D9 |
 
 Text and arrows on the bright green in dark mode are #0A0A0A. Service boxes on home, left to right: light #DDF3E7, #97D9B8, #0A6B47, #111412; dark #292929, #404040, #0A6B47, #E8E8E8. White buttons on dark panels turn #E8ECE9 when pointed at. Tool logos show their own brand color only when pointed at.
 
@@ -37,8 +37,11 @@ Hanken Grotesk, self-hosted in `public/fonts/`. Nothing else, and never a serif.
 | h2, home | 52px | 30px | weight 600 |
 | h2, service pages | 52px, smaller ones 30px | up to 36px, smaller ones 26px | weight 600 |
 | h2, demo pages | 42px | 30px | weight 600 |
-| body | 16 to 18px | 16px | weight 400 |
-| label above a heading | 14px | 14px | muted, weight 400 |
+| reading text | 18px, openings 20px | 18px, openings 20px | weight 400 |
+| sample messages, forms, buttons | 16px | 16px | |
+| notes and labels | 16px | 16px | muted, weight 400 |
+
+Nothing on a page is smaller than 16px, the footer included. Only the menu bar (14 to 15px) and words inside drawings are (Sidd, 30 December 2026). The guarantee gives each idea its own line (`.pts`), and what a build includes on a trade page is a short list (`.gets`), never one long sentence.
 
 Prices and step numbers are weight 700. No line may end on a single word: headings and short lines use `text-wrap:balance`, paragraphs `pretty`, and `&nbsp;` goes before the last word where that isn't enough.
 
@@ -172,7 +175,7 @@ The list opens with the strongest result. No row of tool logos and no "set it up
 
 ## Playable demo pages
 Listed under **Industries** in every footer, never in the top menu.
-On `/truck-repair`, `/plumbing`, `/hvac`, `/accounting` and `/agencies`. Files: `demo.css`, `demo.js`, both loaded before `motion.css`. The visitor feels the loss as the customer, then sees what the owner would get. Order: opening white, their own shop tint, two more places work slips away white, price and questions tint, closing white (`play` in `check-design.js`).
+On `/truck-repair`, `/plumbing`, `/hvac`, `/accounting` and `/agencies`. Files: `demo.css`, `demo.js`, both loaded before `motion.css`. The visitor feels the loss as the customer, then sees what the owner would get. `/plumbing` has the newer, shorter layout described at the end of this section. Order of the other four: opening white, their own shop tint, two more places work slips away white, price and questions tint, closing white (`play` in `check-design.js`).
 - **Opening**: the headline names the loss from the customer's side. Beside it, one panel: a drawing, a short scene, then real choices. The first call always goes unanswered; the second is answered. It ends as the owner, with what happened and what's left to do. Eight taps or fewer to the end, nine where a safety question comes first.
 - **Every branch is honest**: at least one ends with something still to do. The assistant says it's an AI in its first line, and safety comes before details.
 - The story is the JSON inside the panel. The same story is also in the page as plain text, for no JavaScript and for printing. Change both.
@@ -181,6 +184,8 @@ On `/truck-repair`, `/plumbing`, `/hvac`, `/accounting` and `/agencies`. Files: 
 - **Their shop**: one question with three answers, one of which may say they don't need this. Then one slider: their own number against the price of a build. It says it's their number, not a promise.
 - Each further example opens with a question about the reader's own shop and shows one finished piece of work, labelled "Illustration" or "From a test run".
 - **Straight talk by trade**: say the visit fee before sending anyone, ask renters who approves, ask about gas or heat danger first, and give no time until a person confirms it. The tax page says no client data moves without a written agreement. Each page says when software they already have is enough.
+- **The newer layout, on `/plumbing`** (Sidd, 30 December 2026): nothing to tap except Book a free call. The opening shows the finished call. Then one tinted section, "What else slips in a busy week?", has three examples in one row (`.tri`): the problem, one line, the finished piece of work. Price and questions follow in white, then the closing box (`playOpen` in `check-design.js`).
+- Pages write to the reader and never open with "I’m Sidd, and I build".
 
 
 ## Page templates

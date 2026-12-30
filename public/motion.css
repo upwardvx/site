@@ -59,11 +59,11 @@ html.js.calm-off #how .st+.st::before{background:linear-gradient(to top,var(--ac
 .lgs.hold .lg li{animation:none}
 .lg li.jon{background:var(--c);color:#fff;transform:scale(1.08)}
 .jl{position:absolute;z-index:0;height:6px;margin-top:-3px;border-radius:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s cubic-bezier(.3,.9,.3,1),opacity .3s;pointer-events:none}
-.jt{position:absolute;z-index:2;left:0;top:0;background:var(--text);color:var(--bg);font-size:15px;font-weight:600;line-height:1;padding:10px 13px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;transition:transform .45s cubic-bezier(.3,.9,.3,1),opacity .25s}
+.jt{position:absolute;z-index:2;left:0;top:0;background:var(--text);color:var(--bg);font-size:16px;font-weight:600;line-height:1;padding:10px 13px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;transition:transform .45s cubic-bezier(.3,.9,.3,1),opacity .25s}
 .jt::after{content:"";position:absolute;left:calc(50% + var(--ax,0px));top:100%;margin:-5px 0 0 -5px;width:10px;height:10px;background:inherit;rotate:45deg;transition:left .45s cubic-bezier(.3,.9,.3,1)}
 .lgs.jgo .jt{opacity:1}
 .lgs.jend .jt,.lgs.jend .jl{opacity:0}
-@media (max-width:760px){.jl{height:4px;margin-top:-2px}.jt{font-size:14px;padding:9px 11px}}
+@media (max-width:760px){.jl{height:4px;margin-top:-2px}.jt{font-size:16px;padding:9px 11px}}
 /* from a service box to its page: the title and the drawing carry over */
 @media (prefers-reduced-motion:no-preference){
 @view-transition{navigation:auto}
