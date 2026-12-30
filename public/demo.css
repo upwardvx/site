@@ -68,3 +68,5 @@ html:not(.js) .pl-b,html:not(.js) .js-only{display:none!important}
 @media(max-width:760px){.pl-h{gap:8px}.pl .do{padding:7px 14px;margin-top:6px}.pl .cmp{margin-top:6px;line-height:1.4}}
 .pl.call .sky{height:auto}.pl.call .rd{position:static}.tb .ask{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:14px 0 0}
 @media(min-width:1101px){.gets:has(li:nth-child(6)){display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}
+.tb .kv+.b,.tb .b+.kv{margin-top:14px}.tb .mb>.b:first-child{margin-top:0}.nw{white-space:nowrap}
+@media print{.tri{display:block!important}.tri>div+div{margin-top:36px}.tb .mail{break-inside:avoid}.tb .src{break-after:avoid}.pl.call .sky{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
