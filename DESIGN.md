@@ -173,20 +173,15 @@ The list opens with the strongest result. No row of tool logos and no "set it up
 - `node scripts/check-design.js` and `node scripts/check-prices.js` pass. Look at it at 1280px and 375px, light and dark.
 - Live only on Sidd's "ship it".
 
-## Playable demo pages
-Listed under **Industries** in every footer, never in the top menu.
-On `/truck-repair`, `/plumbing`, `/hvac`, `/accounting` and `/agencies`. Files: `demo.css`, `demo.js`, both loaded before `motion.css`. The visitor feels the loss as the customer, then sees what the owner would get. `/plumbing` has the newer, shorter layout described at the end of this section. Order of the other four: opening white, their own shop tint, two more places work slips away white, price and questions tint, closing white (`play` in `check-design.js`).
-- **Opening**: the headline names the loss from the customer's side. Beside it, one panel: a drawing, a short scene, then real choices. The first call always goes unanswered; the second is answered. It ends as the owner, with what happened and what's left to do. Eight taps or fewer to the end, nine where a safety question comes first.
-- **Every branch is honest**: at least one ends with something still to do. The assistant says it's an AI in its first line, and safety comes before details.
-- The story is the JSON inside the panel. The same story is also in the page as plain text, for no JavaScript and for printing. Change both.
-- **The drawing**: outline art in the site's colors, dark for night and mint for morning. Nothing in it moves for more than five seconds.
-- The panel keeps one height, so nothing below it jumps. Nothing plays by itself except the drawing. Focus moves to the first choice after each tap. On a phone the whole panel fits below the header, and each tap brings it back into view.
-- **Their shop**: one question with three answers, one of which may say they don't need this. Then one slider: their own number against the price of a build. It says it's their number, not a promise.
-- Each further example opens with a question about the reader's own shop and shows one finished piece of work, labelled "Illustration" or "From a test run".
+## Trade pages
+Listed under **Industries** in every footer, never in the top menu. On `/plumbing`, `/hvac`, `/truck-repair`, `/accounting` and `/agencies`, with `demo.css` and `demo.js` loaded before `motion.css`. Replaced the playable version on 30 December 2026 (Sidd: we pitch owners, we don't give them buttons to click). Order: opening white, three examples tint, price and questions white, closing box white (`play` in `check-design.js`).
+- **Nothing to press** except Book a free call and the questions. No Approve buttons, sliders or taps.
+- **Opening**: the headline names the loss. Beside it, one panel (`.pl.call`) shows the finished call or email: a drawing, a few messages, then how it turned out. The assistant says it's an AI in its first line, and safety comes before details.
+- **The drawing**: outline art in the site's colors. Nothing in it moves for more than five seconds.
+- **Three examples in one row** (`.tri`): the problem in a few words, a line or two on what this one caught, then one finished piece of work labelled "Illustration" or "From a test run". Under them, one line says what waits for the owner's yes.
+- The line by the price says how many jobs, hours or months would cover a $2,000 build.
 - **Straight talk by trade**: say the visit fee before sending anyone, ask renters who approves, ask about gas or heat danger first, and give no time until a person confirms it. The tax page says no client data moves without a written agreement. Each page says when software they already have is enough.
-- **The newer layout, on `/plumbing`** (Sidd, 30 December 2026): nothing to tap except Book a free call. The opening shows the finished call. Then one tinted section, "What else slips in a busy week?", has three examples in one row (`.tri`): the problem, one line, the finished piece of work. Price and questions follow in white, then the closing box (`playOpen` in `check-design.js`).
 - Pages write to the reader and never open with "I’m Sidd, and I build".
-
 
 ## Page templates
 Sidd asked for these on 26 December 2026. **A new page starts as a copy of the page named here**, keeps the order, and changes only words and drawings.
@@ -203,7 +198,7 @@ Backgrounds change edge to edge when the subject changes. White is the default; 
 | Home | `index.html` | opening: white; services: tint; how it works: dark; tools: tint; pricing: white; questions: tint; closing box: white |
 | Service | `ai-assistants/index.html` | opening and main story: white; what you get plus how it works: one tint; questions: white; tools or free audit: tint; closing box and next service: white |
 | Case study | `case-studies/sales-demos/index.html` | opening: white; the reader’s own version: tint; the page’s own section, what you get and the closing box: white |
-| Playable demo | `truck-repair/index.html` | opening: white; their own shop: tint; two more places: white; price and questions: tint; closing box: white |
+| Trade page | `plumbing/index.html` | opening: white; three examples: tint; price and questions: white; closing box: white |
 | About | `about/index.html` | all white |
 | Reading (terms, privacy, sample audit) | `terms/index.html` | all white, one 760px column |
 
